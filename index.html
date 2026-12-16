@@ -342,12 +342,12 @@
   .ch-av.pk{background:linear-gradient(140deg,#ffe6f1,#ffd1e4);color:#c04a83;border:1px solid #fbd2e4}
   .ch-av.muse{background:linear-gradient(140deg,#e6faf3,#ece5ff);color:#7a5cd0;border:1px solid #d9f0e6}
   .ch-av.ceo{background:linear-gradient(140deg,#efe8ff,#ffe8f4);color:#7c5cf0;border:1px solid #e5d9fb}
-  .ch-main{display:flex;flex-direction:column;gap:4px;max-width:min(78%,560px);min-width:0}
+  .ch-main{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:min(78%,560px);min-width:0}
   .me .ch-main{align-items:flex-end}
-  .ch-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10px;font-weight:700;color:#a294c2}
+  .ch-meta{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;font-size:10px;font-weight:700;color:#a294c2;white-space:nowrap}
   .me .ch-meta{justify-content:flex-end}
-  .ch-meta .nm{font-size:10.5px;font-weight:800;color:#7a6b96}
-  .ch-meta .tagx{font-size:9px;font-weight:800;padding:1px 6px;border-radius:6px;background:#eef4ff;color:#5169c0}
+  .ch-meta .nm{font-size:10.5px;font-weight:800;color:#7a6b96;overflow:hidden;text-overflow:ellipsis}
+  .ch-meta .tagx{font-size:9px;font-weight:800;padding:1px 6px;border-radius:6px;background:#eef4ff;color:#5169c0;white-space:nowrap;flex:0 0 auto}
   .ch-meta .tagx.req{background:#ffeceb;color:#c14b46}
   .ch-meta .tagx.rep{background:#eafaf3;color:#2f7d63}
   .ch-meta .tm{font-variant-numeric:tabular-nums}
@@ -364,13 +364,14 @@
     border-color:#f4ddf1;box-shadow:0 6px 18px rgba(214,140,190,.16);
   }
   .ch-bubble .at{color:#7c5cf0;font-weight:800}
+  .ch-bbody{position:relative;display:flex}
   .ch-del{
-    position:absolute;top:-5px;right:-3px;border:0;background:#fff;color:#cfc4e4;
+    position:absolute;top:-7px;right:-7px;border:0;background:#fff;color:#cfc4e4;
     width:20px;height:20px;border-radius:50%;font-size:10px;cursor:pointer;padding:0;
-    display:grid;place-items:center;opacity:0;transition:opacity .15s;
+    display:grid;place-items:center;opacity:0;transition:opacity .15s;z-index:2;
     box-shadow:0 2px 7px rgba(124,92,240,.16);
   }
-  .me .ch-del{right:auto;left:-3px}
+  .me .ch-del{right:auto;left:-7px}
   .chat-row:hover .ch-del,.chat-row:focus-within .ch-del{opacity:1}
   .ch-del:hover{color:#e0618f}
   @media(hover:none){.ch-del{opacity:.5}}
@@ -1301,9 +1302,11 @@
             ${m.tag ? `<span class="tagx ${tagCls}">${esc(m.tag)}</span>` : ''}
             <span class="tm">${fmtTime(m.ts)}</span>
           </div>
-          <div class="ch-bubble">${text}</div>
+          <div class="ch-bbody">
+            <div class="ch-bubble">${text}</div>
+            <button class="ch-del" data-del="${esc(m.id)}" title="삭제" aria-label="메시지 삭제">✕</button>
+          </div>
         </div>
-        <button class="ch-del" data-del="${esc(m.id)}" title="삭제" aria-label="메시지 삭제">✕</button>
       </div>`;
     }).join('');
     if (nearBottom || forceScrollChat){ box.scrollTop = box.scrollHeight; forceScrollChat = false; }
