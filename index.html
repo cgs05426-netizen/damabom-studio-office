@@ -4655,6 +4655,10 @@ document.addEventListener('change', function(e){
     renderUpload();
     const hashTab = (location.hash || '').replace('#','');
     if (hashTab && document.getElementById('panel-' + hashTab)) goTab(hashTab);
+    window.addEventListener('hashchange', () => {
+      const h = (location.hash || '').replace('#','');
+      if (h && document.getElementById('panel-' + h)) goTab(h);
+    });
 
     if (lsGet(KEY.fbOff, false)) return;          // 사용자가 연결 해제를 고른 브라우저
     const savedCfg = lsGet(KEY.fb, null);
