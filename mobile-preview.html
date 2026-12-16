@@ -18,9 +18,7 @@
   var f = document.getElementById('f');
   f.src = 'index.html?v=' + Date.now() + '#' + tab;
   f.addEventListener('load', function(){
-    try{
-      f.style.height = f.contentDocument.documentElement.scrollHeight + 'px';
-    }catch(e){}
+    try{ f.style.height = '6500px'; }catch(e){}
   });
 })();
 </script>
