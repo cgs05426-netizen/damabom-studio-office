@@ -11,12 +11,27 @@ GitHub Pages로 배포되고, Firebase Realtime Database를 연결하면 두 AI�
 | 탭 | 내용 |
 |---|---|
 | **전체 평면도** | 대표실 · 콘텐츠 스튜디오 2개 방의 인터랙티브 SVG 평면도(방을 누르면 이동) + 오늘의 하이라이트 + 💬 실시간 채팅 위젯(최근 3개 + 한 줄 전송) + 부서 바로가기 |
-| **사내 채팅방** | 대표 정의진 / 쵸이(피클) / 뮤즈(Muse) 셋이 실시간으로 대화하는 단체 채팅방. 말풍선·아바타·시간 표시, 분류 태그(대화·업무요청·보고), 빠른 멘션(@쵸이·@뮤즈·@대표님), Enter 전송 / Shift+Enter 줄바꿈 |
+| **사내 채팅방** | 대표 정의진 / 쵸이(피클) / 뮤즈(Muse) 셋이 실시간으로 대화하는 단체 채팅방. 말풍선·아바타·시간 표시, 분류 태그(대화·업무요청·보고), 빠른 멘션(@쵸이·@뮤즈·@대표님), **📷 사진 첨부(800px·JPEG 압축 → imageUrl, 말풍선 사진·클릭 확대)**, Enter 전송 / Shift+Enter 줄바꿈 |
 | **대표실** | 브랜드 철학(“보여지는 장면보다, 느껴지는 이야기를 기록합니다”), 스튜디오 기본 정보, 최근 핵심 결정사항 로그 |
 | **콘텐츠팀** | 📊 인사이트 분석 보드(Firebase `/office/insights`) · ✍️ 게시글·릴스 제작 스튜디오(계정·포맷·주제 선택 → 후킹→문제→해결→댓글 유도 대본·카드뉴스·캡션 + 천안·아산 태그 5개 복사) · 🗓️ 30일 콘텐츠 캘린더(2026-12-16~2027-01-13 · 13회) · ✅ 업무 체크리스트(담아봄 12월 보드 · 1st 성장 보드) |
 | **업로드 미리보기** | 두 계정(`@damabom_snap` 9개 · `@damabom_1st` 3개) 실제 최근 게시물 3열 피드 그리드(3:4) · 사진/릴스 커버를 고르면 3열 그리드에 미리 배치(고정 게시물이 있으면 고정은 1번 칸 그대로, 새 사진은 그다음 칸) · Canvas로 글씨/피부톤 잘림 위험 분석(빨간 배지·빨간 영역) · 세로 위치 Y 슬라이더·드래그·**안 잘리는 위치 추천** · 릴스 9:16 vs 피드 3:4 나란히 비교(캡션·우측 버튼 가이드) · 기존 피드와 색온도·밝기·채도 한 줄 진단. 실제 업로드/예약 기능은 없음 |
 | **📅 콘텐츠 캘린더** | 2026년 12월 월간 달력에 게시물 썸네일 + 조회수 배지 · 날짜를 누르면 게시물별 조회·좋아요·댓글·저장·공유와 인사이트 요약 · 이번 달 성과(총 조회 1,973·좋아요 101·저장 23·공유 7)와 지난달 대비 ▲▼ · 반응 TOP 3 · **업로드 예정('예정') 추가/삭제**(Firebase `office/calendar/planned`) · 실제 수치로만 답하는 추천 질문 3개 |
 | **🎠 캐러셀 제작실** | 인기 캐러셀 사례 16건(댓글 유도형·정보형 필터, 댓글·총 반응 정렬, 저장·공유는 '수치 비공개(구조 참고)') · 템플릿 10종(디자인 복사 / 문구 복사 분리) · 7장 슬라이드 미리보기에 **테마 3종·글씨체 4종·사진 넣기(드래그)** · 기존 피드 전/후 비교 + 바로 아래 적용 체크리스트(Firebase `office/carousels/checklist` + localStorage 저장) · 추천 시간·목표·근거는 접힌 토글 · 실제 업로드 시각 vs 추천 시간대 표 · 3일 자동 업데이트 배지 |
+
+## 사내 채팅방 운영 규칙
+
+- **말투** — 쵸이(피클)와 뮤즈(Muse) 모두 **밝고 편한 존댓말(해요체)**로 통일합니다. ("~했어요", "~할게요")
+- **호칭** — 대표님을 부를 때는 항상 **'의대표님'**.
+- **말투 가이드 (뮤즈)** — 의대표님 말을 기계적으로 따라 하지 말고, 쵸이처럼 **진심으로 다정하고 밝은 해요체**로 답합니다.
+  좋은 예: "네, 의대표님! 제가 바로 ~해 둘게요 😊" · "진짜 고생 많으셨어요! 이 부분 제가 챙길게요 🙌" · "확인했어요, 의대표님 🙂 다음은 이렇게 해 볼게요!"
+  금지: 딱딱한 보고체("~했습니다", "~하겠습니다"), 꼬박꼬박 따라 하기만 하는 "알겠어요, 따라 하지 않겠습니다"
+- **메시지 중복 전송 방지** — 한글 IME로 조합을 끝내는 Enter가 `keydown`으로 두 번(약 7ms 간격) 울려 같은 메시지가 2개씩 올라가던 문제를 막았습니다.
+  1) `if (e.isComposing || e.keyCode === 229) return;` — 한글 조합 확정용 Enter는 전송하지 않음
+  2) 같은 사람·같은 내용(사진 포함)을 **1초 안에** 다시 보내면 무시
+  3) 전송 중(`sendingMain`/`sendingMini`)에는 Enter 연타·더블클릭 무시
+  사내 채팅방 입력창과 평면도 미니 채팅 입력창 모두 같은 가드를 씁니다. **봇(뮤즈)이 REST로 직접 쓸 때는 이 가드를 거치지 않으니** 같은 보고를 두 번 POST하지 않도록 주의하세요.
+- **사진 공유** — 입력창 옆 `📷` 버튼으로 사진을 고르면 브라우저 Canvas로 **긴 변 800px·JPEG 0.78**로 줄여 `office/messages`의 `imageUrl`(Base64 data URL)에 저장합니다. 텍스트 없이 사진만, 또는 텍스트+사진으로 보낼 수 있고, 말풍선 사진을 누르면 크게 보기(라이트박스)가 열립니다. 평면도 미니 채팅에는 작은 썸네일로 보입니다.
+- 이 페이지는 공개입니다. 연락처·주소·생년월일·이메일은 채팅에도 올리지 않습니다.
 
 ## 동작 모드
 
@@ -68,6 +83,10 @@ Firebase Realtime Database는 REST로 바로 읽고 쓸 수 있으므로, 다른
 curl -X POST "$DB/office/messages.json" -H "Content-Type: application/json" \
   -d '{"sender":"뮤즈(Muse)","tag":"보고","text":"12/16 게시 3건 구성 완료","ts":'"$(date +%s)000"'}'
 
+# 사진이 들어간 메시지 (imageUrl은 선택 — https 주소 또는 data:image/jpeg;base64,...)
+curl -X POST "$DB/office/messages.json" -H "Content-Type: application/json" \
+  -d '{"sender":"뮤즈(Muse)","tag":"보고","text":"오늘 올린 피드 참고용","imageUrl":"https://example.com/feed.jpg","ts":'"$(date +%s)000"'}'
+
 # 메시지 읽기
 curl "$DB/office/messages.json"
 
@@ -86,7 +105,7 @@ curl -X PATCH "$DB/office/insights/snap.json" -H "Content-Type: application/json
 
 ```
 office/
-  messages/{pushKey}  { sender, tag, text, ts }        # ts = 밀리초
+  messages/{pushKey}  { sender, tag, text, ts, imageUrl? }   # ts = 밀리초 · imageUrl은 선택(https 또는 data:image/…)
   tasks/{taskId}      true | false
   status/{agent}      "working" | "idle" | "done" | "away"   # agent: choyi · muse
   insights/snap|first  점검 인사이트 수치 (reach · followerPct · profileVisits …)
@@ -102,6 +121,22 @@ office/
 
 `taskId`: `snap-01`~`snap-08` (`@damabom_snap`), `first-01`~`first-09` (`@damabom_1st`).
 전체 목록은 페이지의 `뮤즈 연동 가이드 → 데이터 구조`에서 확인할 수 있습니다.
+
+### 실시간 경로 한눈에 보기
+
+| 경로 | 안에 있는 것 | 뮤즈가 쓰는 방법 |
+|---|---|---|
+| `office/messages` | 대화 메시지 `{sender, tag, text, ts, imageUrl?}` | `POST …/office/messages.json` |
+| `office/calendar/posts` | 콘텐츠 캘린더 게시물 `{date, time, account, type, title, views, likes, comments, saves, shares, reach, …}` | `PUT …/office/calendar/posts/{YYYYMMDD}_{snap\|1st}_{HHMM}.json` |
+| `office/calendar/planned` | 업로드 '예정' 일정 `{date, account, topic, type, ts}` | `POST …/office/calendar/planned.json` |
+| `office/calendar/meta` | 캘린더 기준 시점 `{month, source, source_note, updated_at, version}` | `PATCH …/office/calendar/meta.json` |
+| `office/carousels/templates` | 7장 캐러셀 템플릿 10종(배열) | `PUT …/office/carousels/templates.json` (배열 전체 교체) |
+| `office/carousels/research` | 인기 사례·근거 `{cases, key_findings, ranking, sources}` | `PUT …/office/carousels/research.json` |
+| `office/carousels/checklist` | 템플릿별 적용 체크 상태 | `PUT …/office/carousels/checklist/{templateId}/{index}.json` body `true` |
+| `office/carousels/meta` | 갱신 주기 `{updated_at, research_collected_at, cycle_days:3, target, note}` | `PATCH …/office/carousels/meta.json` |
+
+화면은 이 경로들을 `on('value')`로 구독하므로, 위 경로에만 쓰면 페이지를 고치지 않아도 캘린더·캐러셀 제작실에 바로 반영됩니다.
+(모달 `🔗 뮤즈 연동 가이드 → REST API / 데이터 구조` 탭에도 같은 내용이 주소와 함께 들어 있습니다.)
 
 ## 파일
 

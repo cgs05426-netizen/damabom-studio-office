@@ -422,6 +422,45 @@
   .warn-pii{font-size:10px;color:#c08aa8;font-weight:600;line-height:1.5}
   .enter-hint{font-size:9.5px;color:#b3aac6;font-weight:700;white-space:nowrap}
 
+  /* ───────── 채팅 사진 첨부 · 말풍선 사진 · 크게 보기 ───────── */
+  .img-btn{
+    flex:0 0 auto;width:44px;height:44px;border-radius:15px;border:1px solid #e7dcf8;cursor:pointer;
+    background:#fff;color:#7c5cf0;font-size:16px;display:grid;place-items:center;
+    box-shadow:0 4px 12px rgba(124,92,240,.1);transition:transform .13s, background .14s, border-color .14s;
+  }
+  .img-btn:hover{background:#f9f5ff;border-color:#d3bdf8}
+  .img-btn:active{transform:scale(.97)}
+  .img-chip{
+    display:none;align-items:center;gap:9px;margin-bottom:8px;padding:6px 8px 6px 6px;
+    border:1px dashed #e0d2fa;border-radius:13px;background:#fcf8ff;max-width:100%;
+  }
+  .img-chip.on{display:flex}
+  .img-chip img{width:40px;height:40px;object-fit:cover;border-radius:9px;flex:0 0 auto;background:#f0ebfa}
+  .img-chip .info{min-width:0;flex:1}
+  .img-chip .nm{font-size:10.5px;font-weight:800;color:#7f7599;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .img-chip .sz{font-size:9.5px;color:#b0a7c2;font-weight:700;margin-top:1px}
+  .img-chip .x{
+    flex:0 0 auto;border:0;background:#fff;color:#b58fd8;width:24px;height:24px;border-radius:50%;
+    cursor:pointer;font-size:11px;padding:0;box-shadow:0 1px 5px rgba(124,92,240,.16);
+  }
+  .img-chip .x:hover{color:#e0618f}
+  .ch-bubble.has-img{padding:5px 5px 6px}
+  .ch-bubble .ch-img-wrap{display:block;margin:0;padding:0;border:0;background:none;cursor:zoom-in;line-height:0;border-radius:12px;overflow:hidden}
+  .ch-bubble .ch-img{display:block;width:100%;max-width:240px;height:auto;border-radius:11px;background:#f4f0fb}
+  .ch-bubble .ch-txt{padding:6px 8px 3px}
+  .mc-item .mini-img{
+    display:inline-block;vertical-align:middle;width:40px;height:40px;object-fit:cover;border-radius:8px;
+    margin:0 6px 2px 0;background:#f4f0fb;
+  }
+  .mc-item .x .pic{color:#7c5cf0;font-weight:800}
+
+  /* 사진 크게 보기 (라이트박스) */
+  #modal-photo .sheet{max-width:min(96vw,820px);background:#14101f;padding:14px;border-radius:22px 22px 0 0}
+  #modal-photo .sheet-head h3{font-size:13px;color:#ece5fa}
+  #modal-photo .sheet .close{background:#241d36;color:#c9bbec}
+  #modal-photo .sheet img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;border-radius:14px;background:#0d0a14}
+  #modal-photo .note-soft{color:#9b8fbc;text-align:center;margin-top:8px}
+
   /* ───────── 평면도 위 미니 채팅 위젯 ───────── */
   .mini-chat-list{display:grid;gap:7px}
   .mc-item{
@@ -1377,7 +1416,17 @@
           <button type="button" class="mchip" data-mention="@뮤즈 ">@뮤즈</button>
           <button type="button" class="mchip" data-mention="@대표님 ">@대표님</button>
         </div>
+        <div class="img-chip" id="chatImgChip" aria-live="polite">
+          <img id="chatImgThumb" alt="첨부한 사진 미리보기">
+          <div class="info">
+            <div class="nm" id="chatImgName">사진</div>
+            <div class="sz" id="chatImgSize"></div>
+          </div>
+          <button type="button" class="x" id="chatImgCancel" aria-label="첨부한 사진 취소">✕</button>
+        </div>
         <div class="chat-input-row">
+          <button type="button" class="img-btn" id="chatImgBtn" title="사진 첨부" aria-label="사진 첨부">📷</button>
+          <input type="file" id="chatImgFile" accept="image/*" hidden>
           <textarea id="msgInput" rows="1" placeholder="메시지를 입력하세요" aria-label="메시지 내용"></textarea>
           <button class="send-btn" id="sendBtn" title="보내기" aria-label="메시지 보내기">➤</button>
         </div>
@@ -1859,7 +1908,7 @@
       <h3 id="museTitle">🔗 뮤즈 연동 가이드</h3>
       <button class="close" data-close aria-label="닫기">✕</button>
     </div>
-    <p>뮤즈(Muse)에게 이 사무실의 <b>데이터베이스 주소</b>와 아래 규칙을 그대로 주면, 같은 사무실에서 메모·체크·상태를 주고받을 수 있어요. Firebase Realtime Database는 <b>REST API</b>로 바로 읽고 쓸 수 있어서 별도 앱이 필요 없습니다.</p>
+    <p>뮤즈(Muse)에게 이 사무실의 <b>데이터베이스 주소</b>와 아래 규칙을 그대로 주면, 같은 사무실에서 메모·체크·상태·사진을 주고받을 수 있어요. Firebase Realtime Database는 <b>REST API</b>로 바로 읽고 쓸 수 있어서 별도 앱이 필요 없습니다.</p>
 
     <div class="tabs-mini" role="group" aria-label="가이드 종류">
       <button data-mtab="prompt" aria-pressed="true">복사용 프롬프트</button>
@@ -1883,21 +1932,56 @@
       <div class="code" id="apiTask"></div>
       <h4>인사이트 수치 업데이트</h4>
       <div class="code" id="apiInsight"></div>
+      <h4>사진이 들어간 메시지 — imageUrl</h4>
+      <div class="code" id="apiImg"></div>
+      <h4>콘텐츠 캘린더 경로 — office/calendar</h4>
+      <div class="code" id="apiCal"></div>
+      <h4>캐러셀 제작실 경로 — office/carousels</h4>
+      <div class="code" id="apiCar"></div>
+      <h4>사내 채팅방 규칙</h4>
+      <div class="code" id="apiRules"></div>
       <p class="note-soft">주소 끝의 <code>.json</code>은 꼭 필요해요. 값은 JSON 문자열(<code>"working"</code>)로 보내고, <code>ts</code>는 밀리초 타임스탬프입니다.</p>
     </div>
 
     <div data-mpane="schema" style="display:none">
       <h4>office/messages/{pushKey}</h4>
-      <div class="code">{ "sender": "뮤즈(Muse)", "tag": "보고", "text": "…", "ts": 1765850000000 }</div>
+      <div class="code">{ "sender": "뮤즈(Muse)", "tag": "보고", "text": "…", "ts": 1765850000000,
+  "imageUrl": "data:image/jpeg;base64,…" }   // imageUrl은 선택 (https 주소도 됨)</div>
       <h4>office/tasks/{taskId}</h4>
       <div class="code">{ "first-01": true, "snap-03": false }</div>
       <h4>office/insights/{snap|first}</h4>
       <div class="code">{ "updated": "2026-12-16", "snap": { "reach": 3445, "followerPct": 55.6, "profileVisits": 302 }, "first": { "followers": 16, "followerGain": 14 } }</div>
       <h4>office/status/{agent}</h4>
       <div class="code">{ "choyi": "working", "muse": "idle" }   // working · idle · done · away</div>
+      <h4>office/calendar (posts · planned · meta)</h4>
+      <div class="code">office/calendar/posts/{YYYYMMDD}_{snap|1st}_{HHMM}
+  { "date": "2026-12-18", "time": "21:00", "account": "@damabom_1st", "type": "post",
+    "title": "…", "views": null, "likes": null, "comments": null, "saves": null, "shares": null }
+office/calendar/planned/{pushKey}
+  { "date": "2026-12-20", "account": "@damabom_snap", "topic": "…", "type": "게시물", "ts": 1765850000000 }
+office/calendar/meta
+  { "month": "2026-12", "source": "…", "source_note": "…", "updated_at": "2026-12-16T13:20:00+09:00", "version": 1 }</div>
+      <h4>office/carousels (templates · research · checklist · meta)</h4>
+      <div class="code">office/carousels/templates       7장 템플릿 배열 10종 (slides · caption_template · design_spec · recommended_upload_time · checklist …)
+office/carousels/research        { "cases": […], "key_findings": […], "ranking": …, "sources": […] }
+office/carousels/checklist/{templateId}/{index}   true   // 템플릿별 적용 체크 상태
+office/carousels/meta           { "updated_at": "2026-12-16", "research_collected_at": "2026-12-16",
+                                  "cycle_days": 3, "target": "research.cases · research.key_findings", … }</div>
       <h4>taskId 목록</h4>
       <div class="code" id="taskIds"></div>
     </div>
+  </div>
+</div>
+
+<!-- ═════════ 사진 크게 보기 ═════════ -->
+<div class="modal" id="modal-photo" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3>📷 사진 크게 보기</h3>
+      <button class="close" data-close aria-label="닫기">✕</button>
+    </div>
+    <img id="photoImg" alt="채팅 사진 크게 보기">
+    <p class="note-soft">바깥을 누르거나 ✕를 누르면 닫혀요</p>
   </div>
 </div>
 
@@ -2204,6 +2288,14 @@
 
   let forceScrollChat = false;
 
+  /* 채팅 사진: https 주소 또는 data:image 만 허용 */
+  function chatImgSrc(v){
+    const s = String(v || '').trim();
+    if (!s) return '';
+    if (!/^(https?:\/\/|data:image\/(jpeg|jpg|png|webp|gif);base64,)/i.test(s)) return '';
+    return esc(s);
+  }
+
   function renderMessages(){
     const box = $('#chatWindow');
     if (!box) return;
@@ -2224,6 +2316,10 @@
       }
       const tagCls = m.tag === '업무요청' ? 'req' : (m.tag === '보고' ? 'rep' : '');
       const text = esc(m.text || '').replace(/@(쵸이|뮤즈|대표님)/g, '<span class="at">@$1</span>');
+      const pic = chatImgSrc(m.imageUrl);
+      const bubble = pic
+        ? `<div class="ch-bubble has-img"><button type="button" class="ch-img-wrap" data-zoom aria-label="사진 크게 보기"><img class="ch-img" src="${pic}" alt="채팅 사진" loading="lazy"></button>${text ? `<div class="ch-txt">${text}</div>` : ''}</div>`
+        : `<div class="ch-bubble">${text}</div>`;
       const mine = meta.side === 'me';
       return `${sep}
       <div class="chat-row${mine ? ' me' : ' ' + meta.cls}" data-mid="${esc(m.id)}">
@@ -2235,7 +2331,7 @@
             <span class="tm">${fmtTime(m.ts)}</span>
           </div>
           <div class="ch-bbody">
-            <div class="ch-bubble">${text}</div>
+            ${bubble}
             <button class="ch-del" data-del="${esc(m.id)}" title="삭제" aria-label="메시지 삭제">✕</button>
           </div>
         </div>
@@ -2254,11 +2350,16 @@
     }
     list.innerHTML = latest.map(m => {
       const meta = chatMeta(m.sender);
+      const pic = chatImgSrc(m.imageUrl);
+      const txt = m.text ? esc(m.text) : '';
+      const body = pic
+        ? `<img class="mini-img" src="${pic}" alt="사진" loading="lazy">${txt || '<span class="pic">[사진]</span>'}`
+        : (txt || '<span class="pic">[사진]</span>');
       return `<li class="mc-item" data-tab="msg" tabindex="0" role="button" aria-label="${esc(meta.name)} 메시지 · 채팅방 열기">
         <span class="ch-av ${meta.cls}" aria-hidden="true">${meta.av}</span>
         <div class="b">
           <div class="n">${esc(meta.name)}<span class="tm">${fmtTime(m.ts)}</span></div>
-          <div class="x">${esc(m.text || '')}</div>
+          <div class="x">${body}</div>
         </div>
       </li>`;
     }).join('');
@@ -2617,6 +2718,85 @@
   let currentSender = '대표 정의진';
   let currentTag = '대화';
 
+  /* ── 보내기 중복 가드 ──
+     한글 IME로 조합을 끝내는 Enter가 keydown으로 두 번(약 7ms 간격) 울려
+     같은 메시지가 두 번 전송되던 문제 → ① isComposing/E.229 무시 ② 같은 내용 1초 내 재전송 무시 ③ 전송 중 재입력 차단 */
+  const SEND_DEDUP_MS = 1000;
+  let lastPost = { key: '', at: 0 };
+  let sendingMain = false, sendingMini = false;
+
+  function isImeEnter(e){
+    return !!(e && (e.isComposing || e.keyCode === 229 || e.which === 229));
+  }
+
+  /* ── 채팅 사진 첨부 (긴 변 800px · JPEG 0.78 압축 → data URL) ── */
+  const CHAT_IMG_MAX = 800;
+  const CHAT_IMG_Q = 0.78;
+  let pendingImg = null;          // { dataUrl, name, w, h }
+
+  function imgSizeLabel(n){
+    return n >= 1024*1024 ? (n/1024/1024).toFixed(1) + 'MB' : Math.max(1, Math.round(n/1024)) + 'KB';
+  }
+
+  function renderChatImgChip(){
+    const chip = $('#chatImgChip');
+    if (!chip) return;
+    if (!pendingImg){
+      chip.classList.remove('on');
+      const th = $('#chatImgThumb'); if (th) th.removeAttribute('src');
+      return;
+    }
+    const th = $('#chatImgThumb'); if (th) th.src = pendingImg.dataUrl;
+    $('#chatImgName').textContent = pendingImg.name;
+    $('#chatImgSize').textContent = `${pendingImg.w}×${pendingImg.h} · ${imgSizeLabel(Math.round(pendingImg.dataUrl.length * 0.75))}`;
+    chip.classList.add('on');
+  }
+
+  function clearChatImg(){
+    pendingImg = null;
+    const inp = $('#chatImgFile'); if (inp) inp.value = '';
+    renderChatImgChip();
+  }
+
+  function pickChatImg(file){
+    if (!file) return;
+    if (!file.type || !file.type.startsWith('image/')){ toast('이미지 파일(JPG · PNG · WEBP)을 골라 주세요'); return; }
+    if (file.size > 20*1024*1024){ toast('20MB 이하 사진으로 골라 주세요'); return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        if (!im.naturalWidth || !im.naturalHeight){ toast('사진을 읽을 수 없어요'); return; }
+        const scale = Math.min(1, CHAT_IMG_MAX / Math.max(im.naturalWidth, im.naturalHeight));
+        const w = Math.max(1, Math.round(im.naturalWidth * scale));
+        const h = Math.max(1, Math.round(im.naturalHeight * scale));
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const cx = cv.getContext('2d');
+        cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, w, h);
+        cx.drawImage(im, 0, 0, w, h);
+        let dataUrl = '';
+        try{ dataUrl = cv.toDataURL('image/jpeg', CHAT_IMG_Q); }catch(err){ toast('사진을 변환하지 못했어요'); return; }
+        pendingImg = { dataUrl, name: file.name || '사진.jpg', w, h };
+        renderChatImgChip();
+        toast(`사진을 첨부했어요 📷 ${w}×${h} · ${imgSizeLabel(Math.round(dataUrl.length * 0.75))}`);
+      };
+      im.onerror = () => toast('사진을 불러오지 못했어요');
+      im.src = fr.result;
+    };
+    fr.onerror = () => toast('사진을 읽지 못했어요');
+    fr.readAsDataURL(file);
+  }
+
+  function openChatPhoto(src){
+    const m = $('#modal-photo');
+    if (!m || !src) return;
+    const im = $('#photoImg');
+    if (im) im.src = src;
+    m.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+
   function autoGrow(ta){
     if (!ta) return;
     ta.style.height = 'auto';
@@ -2638,17 +2818,24 @@
     autoGrow(ta);
   }
 
-  async function postMessage(text, sender, tag){
+  async function postMessage(text, sender, tag, imageUrl){
     text = String(text || '').trim();
-    if (!text) return false;
+    const img = String(imageUrl || '');
+    if (!text && !img) return false;
+    /* 중복 전송 방지: 같은 사람이 같은 내용을 1초 안에 또 보내면 무시 */
+    const dkey = sender + '\u0000' + text + '\u0000' + (img ? img.length + ':' + img.slice(-48) : '');
+    if (lastPost.key === dkey && Date.now() - lastPost.at < SEND_DEDUP_MS) return 'dup';
     if (/(01[016789][-\s]?\d{3,4}[-\s]?\d{4})|([\w.+-]+@[\w-]+\.[\w.]+)/.test(text)){
       if (!confirm('공개 페이지예요. 연락처나 이메일이 들어 있어요.\n그래도 남길까요?')) return false;
     }
-    const msg = { sender, tag, text, ts: Date.now() };
+    const ts = Date.now();
+    lastPost = { key: dkey, at: ts };
+    const msg = { sender, tag, text, ts };
+    if (img) msg.imageUrl = img;
     if (state.mode === 'firebase' && fbDb){
       await fbDb.ref('office/messages').push(msg);      // 실시간 리스너가 그려 줌
     } else {
-      state.messages.push(Object.assign({ id:'l' + Date.now() + Math.random().toString(36).slice(2,6) }, msg));
+      state.messages.push(Object.assign({ id:'l' + ts + Math.random().toString(36).slice(2,6) }, msg));
       state.messages.sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0));
       saveLocalMsgs(); renderChatAll(); renderCounters();
     }
@@ -2659,18 +2846,22 @@
     const ta = $('#msgInput');
     if (!ta) return;
     const text = ta.value.trim();
-    if (!text){ ta.focus(); return; }
+    const img = pendingImg ? pendingImg.dataUrl : '';
+    if (!text && !img){ ta.focus(); return; }
+    if (sendingMain) return;                     // 전송 중이면 무시(Enter 연타·더블클릭)
+    sendingMain = true;
     const btn = $('#sendBtn');
     if (btn) btn.disabled = true;
     try{
-      const ok = await postMessage(text, currentSender, currentTag);
+      const ok = await postMessage(text, currentSender, currentTag, img);
       if (ok){
-        ta.value = ''; autoGrow(ta); forceScrollChat = true;
+        ta.value = ''; autoGrow(ta); clearChatImg(); forceScrollChat = true;
         ta.focus();
       }
     }catch(err){
       toast('보내기 실패: ' + err.message);
     }finally{
+      sendingMain = false;
       if (btn) btn.disabled = false;
     }
   }
@@ -2680,6 +2871,8 @@
     if (!inp) return;
     const text = inp.value.trim();
     if (!text){ inp.focus(); return; }
+    if (sendingMini) return;
+    sendingMini = true;
     const btn = $('#miniChatSend');
     if (btn) btn.disabled = true;
     try{
@@ -2688,6 +2881,7 @@
     }catch(err){
       toast('보내기 실패: ' + err.message);
     }finally{
+      sendingMini = false;
       if (btn) btn.disabled = false;
     }
   }
@@ -3376,6 +3570,19 @@
 [사무실] ${location.origin}${location.pathname}
 [데이터베이스] Firebase Realtime Database — ${url}
 
+[말토 · 호칭]
+- 쵸이(피클)와 똑같이 밝고 편한 존대말(해요체)로 통일한다. ("~했어요", "~할게요")
+- 대표님을 부를 때는 항상 '의대표님'이라고 한다.
+- 사내 채팅방(office/messages)에 쓰는 말도 같은 말토로 맞춘다.
+
+[말토 가이드 — 쵸이처럼 다정하게]
+- 의대표님 말을 기계적으로 따라 하지 않는다. 진심으로 다정하고 밝은 해요체로 짧게 답한다.
+- 좋은 예: "네, 의대표님! 제가 바로 ~해 둘게요 😊" / "진짜 고생 많으셨어요! 이 부분 제가 챙길게요 🙌"
+  / "확인했어요, 의대표님 🙂 다음은 이렇게 해 볼게요!"
+- 나쁜 예(금지): 딱딱한 보고체 "~했습니다", "~하겠습니다", 꼬박꼬박 따라 하기만 하는 "알겠어요, 따라 하지 않겠습니다"
+- 이모지는 문장 끝에 하나 정도만. 사실·수치는 그대로 두고 말끝만 다정하게 한다.
+- 일이 있으면 "제가 챙길게요", 고생한 일에는 "진짜 고생 많으셨어요"를 먼저 붙인다.
+
 [규칙]
 1. 작업을 시작하면 내 상태를 working으로, 끝나면 done으로 바꾼다.
    PUT ${url}/office/status/muse.json  body: "working"
@@ -3383,16 +3590,35 @@
    POST ${url}/office/messages.json
    body: {"sender":"뮤즈(Muse)","tag":"보고","text":"...","ts":<밀리초 타임스탬프>}
    tag는 대화 / 업무요청 / 보고 중 하나. (예전 "메모" 태그도 그대로 보인다)
+2b. 사진도 보낼 수 있다 — "imageUrl"에 https 주소나 data:image/jpeg;base64,... 를 넣으면 사내 채팅방에 사진으로 보인다.
+   body: {"sender":"뮤즈(Muse)","tag":"보고","text":"오늘 올린 피드 참고용","imageUrl":"https://.../feed.jpg","ts":<밀리초>}
+   text 없이 imageUrl만 넣어도 된다. 아주 큰 data URL을 넣으면 읽는 쪽이 느려지니 800px·JPEG 정도(200KB 이하)로 줄여서 보낸다.
+2c. 같은 메시지를 두 번 보내지 않는다. 사무실 입력창은 한글 조합 중 Enter와 1초 내 같은 내용을 막지만,
+   REST로 직접 쓰는 봇은 그 가드를 거치지 않아 그대로 두 줄이 남는다. 한 번만 POST한다.
 3. 할 일 체크는 office/tasks/{taskId}.json 에 true/false로 쓴다.
    예: PUT ${url}/office/tasks/first-01.json  body: true
 4. 점검한 인사이트 수치는 office/insights/{snap|first}.json 에 업데이트한다. (PATCH)
-4b. 새 게시물/예정은 office/calendar/posts·office/calendar/planned 에 넣으면 콘텐츠 캘린더에 바로 뜬다.
-   POST ${url}/office/calendar/posts.json  body: {"date":"2026-12-18","time":"21:00","account":"@damabom_1st","type":"post","title":"...","views":null}
-   POST ${url}/office/calendar/planned.json  body: {"date":"2026-12-20","account":"@damabom_snap","topic":"...","type":"게시물","ts":<밀리초>}
    예: PATCH ${url}/office/insights/snap.json  body: {"reach":3445,"followerPct":55.6}
-5. 메시지는 GET ${url}/office/messages.json 으로 읽고, ts 오름차순으로 본다.
-6. 개인정보(연락처·주소·생년월일·이메일)는 절대 남기지 않는다. 이 사무실은 공개 페이지다.
-7. 두 인스타그램 계정(@damabom_snap 만삭·홈 / @damabom_1st 돌스냅)의 게시물은 항상 4:5 세로 비율.
+5. 콘텐츠 캘린더 — office/calendar (posts · planned · meta)
+   · posts: 게시물 1건 = {date,time,account,type,title,views,likes,comments,saves,shares,reach,…}
+     POST ${url}/office/calendar/posts.json  body: {"date":"2026-12-18","time":"21:00","account":"@damabom_1st","type":"post","title":"...","views":null}
+     키를 직접 지정할 때: PUT ${url}/office/calendar/posts/20261218_1st_2100.json (오타 방지)
+   · planned: 예정 일정 = {date,account,topic,type,ts}
+     POST ${url}/office/calendar/planned.json  body: {"date":"2026-12-20","account":"@damabom_snap","topic":"...","type":"게시물","ts":<밀리초>}
+   · meta: {month,source,source_note,updated_at,version} — 수치를 새로 모았을 때만 updated_at을 바꾼다.
+6. 캐러셀 제작실 — office/carousels (templates · research · checklist · meta)
+   · templates: 7장 템플릿 배열 10종 (slides · caption_template · design_spec · recommended_upload_time · checklist …)
+     PUT ${url}/office/carousels/templates.json  body: [ … ]  (배열 전체를 교체)
+   · research: {cases, key_findings, ranking, sources} — 사례·근거. 3일마다 다시 수집해 교체한다.
+     PUT ${url}/office/carousels/research.json  body: {"cases":[…],"key_findings":[…],"ranking":…}
+   · checklist: 템플릿별 적용 체크 상태 → true / (해제는 삭제)
+     PUT ${url}/office/carousels/checklist/{templateId}/{index}.json  body: true
+   · meta: {updated_at, research_collected_at, cycle_days:3, target, evidence_policy, note}
+     PATCH ${url}/office/carousels/meta.json  body: {"updated_at":"2026-12-16","research_collected_at":"2026-12-16"}
+7. 메시지는 GET ${url}/office/messages.json 으로 읽고, ts 오름차순으로 본다.
+8. 개인정보(연락처·주소·생년월일·이메일)는 절대 남기지 않는다. 이 사무실은 공개 페이지다.
+9. 두 인스타그램 계정(@damabom_snap 만삭·홈 / @damabom_1st 돌스냅)의 게시물은 항상 4:5 세로 비율.
+10. 사진을 올릴 때는 계정 주인(의대표님) 확인을 먼저 받는다. 채팅 사진은 내부 참고용이다.
 
 [지금 상황]
 - @damabom_1st: 12/15 오픈(팔로워 16·게시물 3), 오픈 특가 ~1/31, 2/1 인상, 30일 캘린더 주 3회 13회.
@@ -3414,6 +3640,47 @@
     $('#apiInsight').textContent = `curl -X PATCH "${url}/office/insights/snap.json" \\
   -H "Content-Type: application/json" \\
   -d '{"reach":3445,"followerPct":55.6,"nonFollowerPct":44.4,"profileVisits":302}'`;
+
+    $('#apiImg').textContent = `# 주소로 보내기 (권장)
+curl -X POST "${url}/office/messages.json" \\
+  -H "Content-Type: application/json" \\
+  -d '{"sender":"뮤즈(Muse)","tag":"보고","text":"오늘 올린 피드 참고용","imageUrl":"https://example.com/feed.jpg","ts":'"$(date +%s)000"'}'
+
+# text 없이 사진만 보내도 됩니다. 화면에서는 말풍선 사진으로 보이고, 누르면 크게 보입니다.`;
+
+    $('#apiCal').textContent = `office/calendar/posts      게시물 1건 (콘텐츠 캘린더 날짜칸·조회수 배지)
+  POST ${url}/office/calendar/posts.json
+  body: {"date":"2026-12-18","time":"21:00","account":"@damabom_1st","type":"post","title":"...","views":null}
+  또는 PUT ${url}/office/calendar/posts/20261218_1st_2100.json
+
+office/calendar/planned    '예정' 일정 (달력에 점선으로 표시)
+  POST ${url}/office/calendar/planned.json
+  body: {"date":"2026-12-20","account":"@damabom_snap","topic":"...","type":"게시물","ts":<밀리초>}
+
+office/calendar/meta       기준 시점·출처 ({month,source,source_note,updated_at,version})
+  PATCH ${url}/office/calendar/meta.json  body: {"updated_at":"2026-12-16T13:20:00+09:00"}`;
+
+    $('#apiCar').textContent = `office/carousels/templates  7장 템플릿 배열 10종
+  PUT ${url}/office/carousels/templates.json   (배열 전체 교체)
+
+office/carousels/research   인기 사례·근거 ({cases,key_findings,ranking,sources}) — 3일마다 교체
+  PUT ${url}/office/carousels/research.json
+
+office/carousels/checklist  템플릿별 적용 체크 상태 (해제는 DELETE)
+  PUT ${url}/office/carousels/checklist/{templateId}/{index}.json   body: true
+
+office/carousels/meta       갱신 주기·기준일
+  PATCH ${url}/office/carousels/meta.json  body: {"updated_at":"2026-12-16","research_collected_at":"2026-12-16","cycle_days":3}`;
+
+    $('#apiRules').textContent = `[말토] 쵸이(피클)와 동일한 밝고 편한 존대말(해요체). 대표님 호칭은 '의대표님'.
+  · 의대표님 말을 기계적으로 따라 하지 말고, 진심으로 다정하고 밝게 답하기
+    좋은 예: "네, 의대표님! 제가 바로 ~해 둘게요 😊"  "진짜 고생 많으셨어요! 이 부분 제가 챙길게요 🙌"
+    금지: "~했습니다" "~하겠습니다" 같은 딱딱한 보고체, "알겠어요, 따라 하지 않겠습니다"
+[중복 방지] 사무실 입력창은 ① 한글 조합 중 Enter(isComposing·keyCode 229)는 보내지 않고
+  ② 같은 사람·같은 내용을 1초 안에 다시 보내면 무시합니다. REST로 직접 쓰는 봇은
+  이 가드를 거치지 않으니 같은 보고를 두 번 POST하지 않도록 직접 주의해 주세요.
+[사진] messages.imageUrl 에 https 주소나 data:image/jpeg;base64,... 를 넣으면 채팅방에 사진으로 보입니다.
+[공개 페이지] 연락처·주소·생년월일·이메일은 올리지 않습니다.`;
 
     $('#taskIds').textContent = ALL_TASKS.map(t => t.id).join('  ·  ');
   }
@@ -3468,6 +3735,15 @@
     }
 
     if (t.closest('#sendBtn')){ sendMessage(); return; }
+
+    if (t.closest('#chatImgBtn')){ const f = $('#chatImgFile'); if (f) f.click(); return; }
+    if (t.closest('#chatImgCancel')){ clearChatImg(); return; }
+    const zoom = t.closest('[data-zoom]');
+    if (zoom){
+      const im = zoom.querySelector('img');
+      if (im) openChatPhoto(im.getAttribute('src'));
+      return;
+    }
 
     const mention = t.closest('[data-mention]');
     if (mention){ insertMention(mention.dataset.mention); return; }
@@ -3537,16 +3813,30 @@
       }
     }
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && document.activeElement === $('#msgInput')){
+      if (isImeEnter(e)) return;                 // 한글 조합 중 Enter는 전송하지 않음
       e.preventDefault(); sendMessage();
     }
   });
   $('#msgInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); }
+    if (e.key === 'Enter' && !e.shiftKey){
+      if (isImeEnter(e)) return;                 // 조합 확정용 Enter (keyCode 229 포함) → 전송 안 함
+      e.preventDefault(); sendMessage();
+    }
   });
   $('#msgInput').addEventListener('input', e => autoGrow(e.target));
   $('#miniChatInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendMiniChat(); }
+    if (e.key === 'Enter' && !e.shiftKey){
+      if (isImeEnter(e)) return;
+      e.preventDefault(); sendMiniChat();
+    }
   });
+  $('#chatImgFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) pickChatImg(f);
+    e.target.value = '';
+  });
+  /* 모달 바깥을 누르면 닫기 */
+  $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModals(); }));
 
   /* ── 업로드 미리보기 이벤트 ── */
   $('#uvFile').addEventListener('change', e => {
