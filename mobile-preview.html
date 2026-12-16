@@ -20,11 +20,12 @@
   var f = document.getElementById('f');
   f.style.width = w + 'px';
   f.src = 'index.html?v=' + Date.now() + '#' + tab;
+  var sel = q.get('sel') || '.cr-check';
   f.addEventListener('load', function(){
     setTimeout(function(){
       try{
-        var el = f.contentDocument.querySelector('.cr-check');
-        if (el) el.scrollIntoView({block:'center'});
+        var el = f.contentDocument.querySelector(sel);
+        if (el) el.scrollIntoView({block:'start'});
       }catch(e){}
     }, 1500);
   });
