@@ -16,7 +16,16 @@ GitHub Pages로 배포되고, Firebase Realtime Database를 연결하면 두 AI�
 | **콘텐츠팀** | 📊 인사이트 분석 보드(Firebase `/office/insights`) · ✍️ 게시글·릴스 제작 스튜디오(계정·포맷·주제 선택 → 후킹→문제→해결→댓글 유도 대본·카드뉴스·캡션 + 천안·아산 태그 5개 복사) · 🗓️ 30일 콘텐츠 캘린더(2026-12-16~2027-01-13 · 13회) · ✅ 업무 체크리스트(담아봄 12월 보드 · 1st 성장 보드) |
 | **업로드 미리보기** | 두 계정(`@damabom_snap` 9개 · `@damabom_1st` 3개) 실제 최근 게시물 3열 피드 그리드(3:4) · 사진/릴스 커버를 고르면 3열 그리드에 미리 배치(고정 게시물이 있으면 고정은 1번 칸 그대로, 새 사진은 그다음 칸) · Canvas로 글씨/피부톤 잘림 위험 분석(빨간 배지·빨간 영역) · 세로 위치 Y 슬라이더·드래그·**안 잘리는 위치 추천** · 릴스 9:16 vs 피드 3:4 나란히 비교(캡션·우측 버튼 가이드) · 기존 피드와 색온도·밝기·채도 한 줄 진단. 실제 업로드/예약 기능은 없음 |
 | **📅 콘텐츠 캘린더** | 2026년 12월 월간 달력에 게시물 썸네일 + 조회수 배지 · 날짜를 누르면 게시물별 조회·좋아요·댓글·저장·공유와 인사이트 요약 · 이번 달 성과(총 조회 1,973·좋아요 101·저장 23·공유 7)와 지난달 대비 ▲▼ · 반응 TOP 3 · **업로드 예정('예정') 추가/삭제**(Firebase `office/calendar/planned`) · 실제 수치로만 답하는 추천 질문 3개 |
-| **🎠 캐러셀 제작실** | 인기 캐러셀 사례 16건(댓글 유도형·정보형 필터, 댓글·총 반응 정렬, 저장·공유는 '수치 비공개(구조 참고)') · 템플릿 10종(디자인 복사 / 문구 복사 분리) · 7장 슬라이드 미리보기에 **테마 3종·글씨체 4종·사진 넣기(드래그)** · 기존 피드 전/후 비교 + 바로 아래 적용 체크리스트(Firebase `office/carousels/checklist` + localStorage 저장) · 추천 시간·목표·근거는 접힌 토글 · 실제 업로드 시각 vs 추천 시간대 표 · 3일 자동 업데이트 배지 |
+| **🎠 캐러셀 제작실** | 인기 캐러셀 사례 16건(댓글 유도형·정보형 필터, 댓글·총 반응 정렬, 저장·공유는 '수치 비공개(구조 참고)') · 사례마다 **`인스타 보기 ↗`(계정 핸들)·`원문 사례 보기 ↗`(출처 링크)·`이 구조로 변형 ↗`** 버튼 · **🚫 그대로 따라 하기 금지** 원칙 배너 · **📷 우리 사진 넣고 담아봄스 스타일로 변형하기**(여러 장 사진 첨부·드래그, 레퍼런스별 '가져올 구조 / 버릴 것 / 담아봄스 변형 포인트' 가이드, 뮤즈 요청 문구 복사·사내 채팅방 제작 요청 전송) · 템플릿 10종(디자인 복사 / 문구 복사 분리) · 7장 슬라이드 미리보기에 **테마 3종·글씨체 4종·사진 넣기(드래그)** · **✏️ 글씨 직접 수정**(장별 제목·본문·캡션 → 미리보기·전/후 시안·문구 복사에 즉시 반영, Firebase `office/carousels/custom` + localStorage 자동 저장, `원본으로 되돌리기`) · 기존 피드 전/후 비교 + 바로 아래 적용 체크리스트(Firebase `office/carousels/checklist` + localStorage 저장) · 추천 시간·목표·근거는 접힌 토글 · 실제 업로드 시각 vs 추천 시간대 표 · 3일 자동 업데이트 배지 |
+
+## 참고 사례 운영 원칙
+
+- **인기 캐러셀 사례는 절대 그대로 복제하지 않습니다.** 구조(훅 → 전개 → 마지막 행동 하나)만 레퍼런스로 삼고,
+  반드시 **담아봄스 고유의 따뜻한 스냅 감성(가족 시선 중심·여백·감성 문구·확인된 가격·천안·아산 출장비 무료)**으로 변형해 제작합니다.
+- 사례의 **문장·이미지·계정 이름**과 **공구·추첨·어그로·숫자 자랑 문구**는 가져오지 않습니다.
+- 캐러셀 제작실의 `📷 우리 사진 넣고 담아봄스 스타일로 변형하기`는 이 원칙을 화면에서 지키게 돕는 도구입니다.
+  카드의 `이 구조로 변형 ↗`을 누르면 그 사례의 **가져올 구조 / 버릴 것 / 담아봄스 변형 포인트**가 나오고,
+  `💬 사내 채팅방에 뮤즈 제작 요청 보내기`로 그 원칙이 포함된 요청을 뮤즈에게 그대로 전달합니다.
 
 ## 사내 채팅방 운영 규칙
 
@@ -117,9 +126,10 @@ office/
   carousels/templates  7장 캐러셀 템플릿 10종 (slides·caption_template·design_spec·recommended_upload_time·checklist …)
   carousels/research   { cases(16) · key_findings · ranking · sources }  # 3일마다 갱신
   carousels/checklist/{templateId}/{index}  true        # 적용 체크 상태
+  carousels/custom/{templateId}  { slides:[{title,body}], caption }   # 대표님이 직접 수정한 문구 (없으면 원본)
 ```
 
-`taskId`: `snap-01`~`snap-08` (`@damabom_snap`), `first-01`~`first-09` (`@damabom_1st`).
+`taskId`: `snap-01`~`snap-08` (`@damabom_snap`), `first-01`~`first-10` (`@damabom_1st`).
 전체 목록은 페이지의 `뮤즈 연동 가이드 → 데이터 구조`에서 확인할 수 있습니다.
 
 ### 실시간 경로 한눈에 보기
@@ -133,6 +143,7 @@ office/
 | `office/carousels/templates` | 7장 캐러셀 템플릿 10종(배열) | `PUT …/office/carousels/templates.json` (배열 전체 교체) |
 | `office/carousels/research` | 인기 사례·근거 `{cases, key_findings, ranking, sources}` | `PUT …/office/carousels/research.json` |
 | `office/carousels/checklist` | 템플릿별 적용 체크 상태 | `PUT …/office/carousels/checklist/{templateId}/{index}.json` body `true` |
+| `office/carousels/custom` | 대표님이 수정한 템플릿 문구 `{templateId: {slides:[{title,body}], caption}}` | `PUT …/office/carousels/custom/{templateId}.json` (되돌리기는 `DELETE`) |
 | `office/carousels/meta` | 갱신 주기 `{updated_at, research_collected_at, cycle_days:3, target, note}` | `PATCH …/office/carousels/meta.json` |
 
 화면은 이 경로들을 `on('value')`로 구독하므로, 위 경로에만 쓰면 페이지를 고치지 않아도 캘린더·캐러셀 제작실에 바로 반영됩니다.

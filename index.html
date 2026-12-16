@@ -980,6 +980,46 @@
 .cr-link.src:hover{background:#e2f8ee;border-color:#a9e0cb;color:#20614c}
 .cr-link .lh{font-weight:700;color:#9488b3;font-size:9px}
 .cr-link.src .lh{color:#7fa899}
+.cr-link.ref{color:#7a4fd0;background:#fff;border-color:#d9c6fb;cursor:pointer;font-family:inherit}
+.cr-link.ref:hover{background:#f6f1ff;border-color:#bda2f5}
+.cr-rule{font-size:11px;line-height:1.6;font-weight:700;color:#8a4b5f;background:#fff5f7;border:1px solid #f6d3dc;border-radius:12px;padding:9px 11px;margin:3px 0 8px}
+.cr-rule b{color:#c0395a}
+.cr-remix-sel{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:4px 0 0}
+.cr-remix-sel select{font-family:inherit;font-size:11.5px;font-weight:800;color:#5b4d80;border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:6px 8px;max-width:100%}
+.cr-remix-sel .cr-seg{margin:0}
+.cr-remix-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px;margin-top:10px}
+.cr-remix-photo{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cr-drop{border:1.5px dashed #d9c6fb;border-radius:12px;padding:11px 10px;text-align:center;font-size:10.5px;font-weight:700;color:#9a90b4;background:#fbf9ff;line-height:1.5}
+.cr-drop.over{border-color:#a78bfa;background:#f4ecff;color:#6b4fd0}
+.cr-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}
+.cr-ph{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f4f1fa;position:relative;aspect-ratio:4/5;margin:0}
+.cr-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cr-ph button{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:99px;border:0;background:rgba(20,14,38,.62);color:#fff;font-size:10px;line-height:1;cursor:pointer;padding:0}
+.cr-guide{border:1px solid var(--line-2);border-radius:14px;background:#fff;padding:10px 11px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cr-g-row{font-size:10.5px;line-height:1.62;color:#6b6187;min-width:0;word-break:break-word}
+.cr-g-row>b{display:block;font-size:9.5px;font-weight:900;color:#9a90b4;letter-spacing:.02em;margin-bottom:2px}
+.cr-g-row.keep>b{color:#2f7d63}
+.cr-g-row.drop>b{color:#c0395a}
+.cr-g-row.tone>b{color:#6b4fd0}
+.cr-g-row ul{margin:0;padding-left:15px}
+.cr-g-row li{margin:2px 0}
+.cr-remix-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.cr-edit{margin-top:11px;border:1px solid var(--line-2);border-radius:14px;background:#fcfaff}
+.cr-edit>summary{cursor:pointer;list-style:none;padding:10px 12px;font-size:11.5px;font-weight:900;color:#5b4d80;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cr-edit>summary::-webkit-details-marker{display:none}
+.cr-edit>summary::before{content:"▸";font-size:10px;color:#b09ff0;transition:transform .15s;display:inline-block}
+.cr-edit[open]>summary::before{transform:rotate(90deg)}
+.cr-editstate{font-size:9px;font-weight:800;color:#8b7fae;background:#f3ecff;border-radius:99px;padding:2px 7px}
+.cr-editstate.on{color:#2f7d63;background:#eafaf3}
+.cr-edit-body{padding:0 12px;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.cr-erow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:5px 8px;align-items:start;border-top:1px dashed var(--line-2);padding-top:8px}
+.cr-erow:first-child{border-top:0;padding-top:0}
+.cr-eno{font-size:9.5px;font-weight:900;color:#9a90b4;line-height:1.5;padding-top:5px}
+.cr-ein{font-family:inherit;font-size:11px;line-height:1.5;color:#4b4265;background:#fff;border:1px solid var(--line-2);border-radius:9px;padding:6px 8px;width:100%;box-sizing:border-box;resize:vertical}
+.cr-ein:focus{outline:none;border-color:#b79cf5;box-shadow:0 0 0 3px #f1e9ff}
+.cr-erow.cap{grid-template-columns:64px minmax(0,1fr)}
+.cr-erow.cap textarea{min-height:96px;font-size:10.5px}
+.cr-edit-actions{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px}
 
 .cr-tpls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
 .cr-tpl{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:7px;cursor:pointer;transition:.15s;min-width:0}
@@ -1108,6 +1148,7 @@
   .cc-ans{padding:11px 12px;font-size:11.5px}
   .cr-check .hd{flex-direction:column;align-items:flex-start;gap:2px}
   .cr-check .cr-prog{font-size:9.5px;white-space:normal}
+  .cr-remix-grid{grid-template-columns:1fr}
   .cr-table-wrap{position:relative}
 }
 
@@ -1474,6 +1515,7 @@
           <div class="fact"><span class="k">경력</span><span class="v">포토이즘 리터칭 약 3년</span></div>
           <div class="fact"><span class="k">계정</span><span class="v">@damabom_snap (만삭·홈) · @damabom_1st (돌스냅)</span></div>
           <div class="fact"><span class="k">원칙</span><span class="v">모든 게시물 4:5 세로 비율</span></div>
+          <div class="fact"><span class="k">레퍼런스</span><span class="v">인기 캐러셀 사례는 <b>절대 그대로 복제하지 않고</b>, 구조만 레퍼런스로 삼아 반드시 담아봄스 고유의 따뜻한 스냅 감성으로 변형 제작</span></div>
         </div>
       </article>
 
@@ -1486,6 +1528,7 @@
           <div class="tl"><span class="d">12/14</span><span class="c">예약 게시 대신 <b>대표님이 직접 업로드</b> — 준비물(사진·캡션·하이라이트)은 사무실에서 만들어 전달.</span></div>
           <div class="tl"><span class="d">12/15</span><span class="c"><b>@damabom_1st 오픈</b> (19:00 · 20:00 · 21:00 3건). 오픈 특가는 <b>~1/31</b>, <b>2/1부터 인상</b>.</span></div>
           <div class="tl"><span class="d">12/15</span><span class="c">도달 0이던 파일럿 릴스는 접고, 대신 <b>해시태그 노출 회복</b>과 사진 카드 중심으로 간다.</span></div>
+          <div class="tl"><span class="d">12/16</span><span class="c">인기 캐러셀 사례는 <b>그대로 따라 하지 않는다</b> — 구조만 레퍼런스로 삼아 <b>담아봄스 느낌(따뜻한 가족 시선·스냅 사진 중심)으로 변형</b>해 쓴다.</span></div>
         </div>
       </article>
     </div>
@@ -1789,6 +1832,7 @@
           <h3>🔥 인기 캐러셀 사례 모아보기</h3>
           <span class="hint" id="crCaseCount">—</span>
         </div>
+        <div class="cr-rule" role="note">🚫 <b>그대로 따라 하기 금지</b> — 구조만 레퍼런스로 삼아 담아봄스 느낌(따뜻한 가족 시선·스냅 사진 중심)으로 변형해 사용합니다</div>
         <div class="cr-seg" id="crCat" role="group" aria-label="사례 분류">
           <button type="button" data-cr-cat="all" aria-pressed="true">전체</button>
           <button type="button" data-cr-cat="댓글 유도형" aria-pressed="false">댓글 유도형</button>
@@ -1802,6 +1846,33 @@
         </div>
         <div class="cc-hint" id="crSortNote" style="margin-top:7px"></div>
         <div class="cr-cases" id="crCases"></div>
+      </article>
+
+      <!-- 우리 사진 넣고 담아봄스 스타일로 변형 -->
+      <article class="card" id="crRemixCard">
+        <div class="card-head">
+          <h3>📷 우리 사진 넣고 담아봄스 스타일로 변형하기</h3>
+          <span class="hint">레퍼런스는 구조만 · 문구·디자인은 우리 톤으로</span>
+        </div>
+        <div class="cr-remix-sel" id="crRemixSel"></div>
+        <div class="cr-remix-grid">
+          <div class="cr-remix-photo">
+            <input type="file" id="crRemixFile" accept="image/*" multiple hidden>
+            <button type="button" class="btn solid" id="crRemixPick">📤 스냅 사진 넣기 (여러 장)</button>
+            <button type="button" class="btn mini" id="crRemixClear" hidden>사진 모두 빼기</button>
+            <div class="cr-drop" id="crRemixDrop">여기로 스냅 사진을 끌어다 놓아도 돼요 · 사진은 이 브라우저에만 있어요</div>
+            <div class="cr-photos" id="crRemixPhotos"></div>
+          </div>
+          <div class="cr-remix-guide-wrap">
+            <div class="cr-guide" id="crRemixGuide"></div>
+          </div>
+        </div>
+        <div class="cr-remix-actions">
+          <button type="button" class="btn" id="crRemixCopy">📋 뮤즈 요청 문구 복사</button>
+          <button type="button" class="btn solid" id="crRemixSend">💬 사내 채팅방에 뮤즈 제작 요청 보내기</button>
+        </div>
+        <pre class="cr-pre" id="crRemixText"></pre>
+        <div class="cc-hint">사례의 <b>문장·이미지·계정 이름</b>은 가져오지 않아요. 순서와 장치만 가져와 우리 사진·우리 말투로 다시 씁니다. 사진은 이 기기 안에서만 미리보기로 쓰이고 어디에도 올라가지 않아요.</div>
       </article>
 
       <!-- 템플릿 10종 -->
@@ -1828,6 +1899,15 @@
         </div>
         <div class="cr-slides" id="crSlides"></div>
         <div class="cr-note">슬라이드마다 <b>사진 넣기</b>를 눌러(또는 끌어다 놓아) 내 스냅 사진을 얹어 보세요. 사진은 이 기기 안에서만 미리보기로 쓰이고 어디에도 올라가지 않아요.</div>
+
+        <details class="cr-edit" id="crEditWrap" open>
+          <summary>✏️ 글씨 직접 수정 (장별 제목·본문·캡션) <span class="cr-editstate" id="crEditState">원본</span></summary>
+          <div class="cr-edit-body" id="crEditBody"></div>
+          <div class="cr-edit-actions">
+            <span class="cc-hint" id="crEditHint">수정하면 미리보기·전/후 시안·문구 복사에 바로 반영되고, Firebase에 자동 저장돼 새로고침해도 남아요.</span>
+            <button type="button" class="btn mini" id="crEditReset">↩ 원본으로 되돌리기</button>
+          </div>
+        </details>
 
         <div class="sec-label" style="margin-top:16px"><span>🔁 내 기존 디자인 전 / 후</span><span class="sec-hint">최근 피드 1장 vs 템플릿 표지 시안</span></div>
         <div class="cr-ba" id="crBA"></div>
@@ -2704,6 +2784,14 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
       CR.checks = snap.val() || {};
       lsSet(CC_KEY_CRCHK, CR.checks);
       renderCrTemplates(); renderCrCheck();
+    });
+    fbDb.ref('office/carousels/custom').on('value', snap => {
+      CR.custom = snap.val() || {};
+      lsSet(CC_KEY_CRCUSTOM, CR.custom);
+      const a = document.activeElement;
+      const editing = a && $('#crEditBody') && $('#crEditBody').contains(a);
+      if (!editing) renderCrEdit();
+      renderCrSlides(); renderCrBA(); renderCrTemplates();
     });
 
     state.mode = 'firebase';
@@ -3635,6 +3723,9 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
 8. 개인정보(연락처·주소·생년월일·이메일)는 절대 남기지 않는다. 이 사무실은 공개 페이지다.
 9. 두 인스타그램 계정(@damabom_snap 만삭·홈 / @damabom_1st 돌스냅)의 게시물은 항상 4:5 세로 비율.
 10. 사진을 올릴 때는 계정 주인(의대표님) 확인을 먼저 받는다. 채팅 사진은 내부 참고용이다.
+11. 인기 캐러셀 사례는 절대 그대로 복제하지 않는다. 구조(훅 → 전개 → 마지막 행동 하나)만 레퍼런스로 삼고,
+   반드시 담아봄스 고유의 따뜻한 스냅 감성(가족 시선·여백·감성 문구·확인된 가격/출장비)으로 변형해 만든다.
+   사례의 문장·이미지·계정 이름·공구/어그로/숫자 자랑 문구는 가져오지 않는다.
 
 [지금 상황]
 - @damabom_1st: 12/15 오픈(팔로워 16·게시물 3), 오픈 특가 ~1/31, 2/1 인상, 30일 캘린더 주 3회 13회.
@@ -3696,7 +3787,10 @@ office/carousels/meta       갱신 주기·기준일
   ② 같은 사람·같은 내용을 1초 안에 다시 보내면 무시합니다. REST로 직접 쓰는 봇은
   이 가드를 거치지 않으니 같은 보고를 두 번 POST하지 않도록 직접 주의해 주세요.
 [사진] messages.imageUrl 에 https 주소나 data:image/jpeg;base64,... 를 넣으면 채팅방에 사진으로 보입니다.
-[공개 페이지] 연락처·주소·생년월일·이메일은 올리지 않습니다.`;
+[공개 페이지] 연락처·주소·생년월일·이메일은 올리지 않습니다.
+[레퍼런스 원칙] 인기 캐러셀 사례는 절대 그대로 복제하지 않습니다. 구조만 레퍼런스로 삼아 반드시 담아봄스 고유의
+  따뜻한 스냅 감성(가족 시선 중심·여백·감성 문구·확인된 가격·출장비 무료)으로 변형해 제작합니다.
+  사례의 문장·이미지·계정 이름, 공구·어그로·숫자 자랑 문구는 쓰지 않습니다.`;
 
     $('#taskIds').textContent = ALL_TASKS.map(t => t.id).join('  ·  ');
   }
@@ -3922,6 +4016,7 @@ const CC_WD = ['일', '월', '화', '수', '목', '금', '토'];
 const CC_KEY_PLAN = 'damabom.office.cal.planned.v1';
 const CC_KEY_CRPRE = 'damabom.office.cr.pref.v1';
 const CC_KEY_CRCHK = 'damabom.office.cr.check.v1';
+const CC_KEY_CRCUSTOM = 'damabom.office.cr.custom.v1';
 
 const ccNum = v => (v === null || v === undefined || v === '' || isNaN(Number(v))) ? null : Number(v);
 const ccN = v => (v === null || v === undefined || v === '') ? '—' : Number(v).toLocaleString('ko-KR');
@@ -4456,7 +4551,12 @@ const CR = {
   theme: CAR_DS.default_theme || 'iphone_white_blue',
   font: ((CAR_DS.fonts || {}).options || [{ name: 'Pretendard' }])[0].name,
   photos: {},
-  checks: lsGet(CC_KEY_CRCHK, {}) || {}
+  checks: lsGet(CC_KEY_CRCHK, {}) || {},
+  custom: lsGet(CC_KEY_CRCUSTOM, {}) || {},   // { templateId: { slides:[{title,body}], caption } } — 직접 수정한 문구
+  /* 사례 레퍼런스 → 담아봄스 변형 */
+  ref: null,
+  remixAcct: 'snap',
+  remixPhotos: []
 };
 
 (function initCrPref(){
@@ -4516,6 +4616,134 @@ function crSourceById(id){
   return list.find(s => String(s.id) === String(id)) || null;
 }
 
+/* ── 사례 → 담아봄스 변형 ───────────────────────────────── */
+const CR_REMIX_ACCT = { snap: '@damabom_snap', first: '@damabom_1st' };
+const CR_REMIX_PRICE = '만삭·홈 25만(이벤트 20만) · 돌 35만→오픈특가 30만(최대 25만, ~2027-01-31) · 천안·아산 출장비 무료';
+
+function crRefCase(id){
+  const list = crArr((CR.research || {}).cases);
+  if (!id) return list[0] || null;
+  return list.find(c => String(c.id) === String(id)) || list[0] || null;
+}
+
+function crRemixDrop(c){
+  const out = [];
+  if (c.do_not_copy) out.push('복사 금지: ' + c.do_not_copy);
+  const s = String((c.cta_type || '') + ' ' + (c.hook_structure || ''));
+  if (/공구|추첨|이벤트|핫딜|할인|알림방|품절/.test(s)) out.push('공구·추첨·한정 특가·오픈 알림방 같은 판매 압박 장치는 뺀다');
+  if (/키워드|DM/.test(s)) out.push('키워드 댓글 요구는 “궁금한 점은 편하게 댓글로 남겨 주세요” 정도의 부드러운 질문으로 바꾼다');
+  if (/힘든|우울|불안|불편|자극/.test(s)) out.push('불안·자극형 훅은 쓰지 않는다 (아이와 부모에게 남는 말이라 더 조심)');
+  out.push('계정 이름·숫자 자랑·최상급 표현은 옮기지 않는다');
+  return out;
+}
+
+const CR_REMIX_TONE = [
+  '사진이 주인공 — 표지·마지막 장은 우리 스냅 사진, 한 장에 글자는 2줄 이내·여백 20% 이상',
+  '문구는 담아봄스 말투 — “기다림·첫 장면·가족의 하루”처럼 담는 문장, 감탄·최상급·숫자 강조 없이',
+  '가족 시선 먼저 — 아이 단독컷보다 부모와 아이가 서로를 보는 컷을 표지·마지막에 (Stories Beyond the Frame)',
+  '정보는 확인된 값만 — ' + CR_REMIX_PRICE,
+  '마무리 행동은 하나만 — 예약·문의는 오픈카카오톡이나 프로필 링크로 조용하게'
+];
+
+function crRemixLayout(c){
+  const n = CR.remixPhotos.length;
+  const slides = Number(c && c.slides) || 7;
+  if (!n) return '사진을 넣으면 장별 배치를 제안해요 (기본 ' + slides + '장: 표지 · 본문 ' + Math.max(1, slides - 2) + ' · CTA 1)';
+  if (n === 1) return '1장이면 표지에만 크게 쓰고, 안쪽 장은 여백·문구 카드로 채워요';
+  const inner = Math.max(1, Math.min(n - 2, slides - 2));
+  return `사진 ${n}장 → 표지 1장 · 안쪽 본문 ${inner}장 · 마지막 CTA 1장 (남는 사진은 접어 두거나 다음 게시물로)`;
+}
+
+function crRemixText(c){
+  if (!c) return '';
+  const n = CR.remixPhotos.length;
+  const acct = CR_REMIX_ACCT[CR.remixAcct] || CR_REMIX_ACCT.snap;
+  return [
+    '[뮤즈 제작 요청 · 담아봄스 변형]',
+    `레퍼런스: ${c.id} · ${c.account || ''} · ${c.category || ''}${c.cta_type ? ' · ' + c.cta_type : ''}`,
+    `가져올 구조: ${c.hook_structure || '-'}`,
+    `복사 금지: ${c.do_not_copy || '-'} · 공구·어그로·숫자 자랑 문구 금지`,
+    '담아봄스 변형: 여백·감성 문구·가족 시선 중심, 가격·출장비는 확인된 값만',
+    `계정: ${acct} · 4:5 세로 · 카드 7장(표지 + 본문 5 + CTA 1)`,
+    n ? `사진: 우리 스냅 사진 ${n}장을 캐러셀 제작실 '우리 사진' 칸에 올려 뒀어요 (${CR.remixPhotos.map(p => p.name).slice(0, 3).join(', ')}${n > 3 ? ' 외 ' + (n - 3) + '장' : ''})` : '사진: 아직 안 올렸어요 — 올리면 장별 배치도 같이 정해요',
+    '',
+    '이 구조만 참고해서 담아봄스 톤의 새 캐러셀 7장(장별 문구 + 디자인 스펙 + 캡션)을 만들어 주세요. 사례의 문장·이미지는 그대로 쓰지 말아 주세요.'
+  ].join('\n');
+}
+
+function renderCrRemix(){
+  const selEl = $('#crRemixSel'); if (!selEl) return;
+  const list = crArr((CR.research || {}).cases);
+  const c = crRefCase(CR.ref);
+  CR.ref = c ? c.id : null;
+
+  selEl.innerHTML = '<span class="ctl-lbl" style="margin:0">레퍼런스 사례</span>' +
+    '<select id="crRemixCase" aria-label="레퍼런스 사례 선택">' +
+    (list.length ? list.map(x => `<option value="${esc(x.id)}"${x.id === CR.ref ? ' selected' : ''}>${esc(x.id)} · ${esc(x.account || '')} · ${esc(x.category || '')}</option>`).join('') : '<option value="">사례 없음</option>') +
+    '</select>' +
+    '<div class="cr-seg" id="crRemixAcctSeg" role="group" aria-label="계정 선택" style="margin:0">' +
+      `<button type="button" data-cr-racct="snap" aria-pressed="${CR.remixAcct === 'snap'}">📷 @damabom_snap</button>` +
+      `<button type="button" data-cr-racct="first" aria-pressed="${CR.remixAcct === 'first'}">🎈 @damabom_1st</button>` +
+    '</div>';
+
+  const guideEl = $('#crRemixGuide');
+  if (guideEl){
+    if (!c){ guideEl.innerHTML = '<div class="cr-g-row">레퍼런스 사례를 불러오지 못했어요.</div>'; }
+    else {
+      guideEl.innerHTML =
+        `<div class="cr-g-row keep"><b>가져올 것 · 구조만</b>${esc(c.hook_structure || '-')}<br><span style="color:#9a90b4">행동 유도: ${esc(c.cta_type || '없음')} — 순서와 장치만 가져옵니다</span></div>` +
+        `<div class="cr-g-row drop"><b>버릴 것 · 그대로 따라 하지 않기</b><ul>${crRemixDrop(c).map(x => '<li>' + esc(x) + '</li>').join('')}</ul></div>` +
+        `<div class="cr-g-row tone"><b>담아봄스 스타일 변형 포인트</b><ul>${CR_REMIX_TONE.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></div>` +
+        `<div class="cr-g-row"><b>사진 배치</b>${esc(crRemixLayout(c))}</div>`;
+    }
+  }
+
+  const phEl = $('#crRemixPhotos');
+  const clearBtn = $('#crRemixClear');
+  if (clearBtn) clearBtn.hidden = !CR.remixPhotos.length;
+  if (phEl){
+    phEl.innerHTML = CR.remixPhotos.map((p, i) =>
+      `<figure class="cr-ph"><img src="${p.dataUrl}" alt="${esc(p.name)} 미리보기" loading="lazy"><button type="button" data-cr-rphoto="${i}" aria-label="${esc(p.name)} 빼기">✕</button></figure>`
+    ).join('') || '<div class="cc-hint" style="margin:0">아직 넣은 사진이 없어요 — 위 버튼이나 끌어다 놓기로 스냅 사진을 넣어 주세요.</div>';
+  }
+
+  const txtEl = $('#crRemixText');
+  const txt = crRemixText(c);
+  if (txtEl) txtEl.textContent = txt;
+  const copyBtn = $('#crRemixCopy'), sendBtn = $('#crRemixSend');
+  if (copyBtn) copyBtn.disabled = !c;
+  if (sendBtn) sendBtn.disabled = !c;
+}
+
+function crRemixAddFiles(files){
+  const list = Array.from(files || []).filter(f => f && f.type && f.type.startsWith('image/')).slice(0, 12 - CR.remixPhotos.length);
+  if (!list.length){ toast('이미지 파일(JPG · PNG · WEBP)을 골라 주세요'); return; }
+  let pending = list.length;
+  list.forEach(f => {
+    if (f.size > 30 * 1024 * 1024){ toast('30MB 이하 이미지만 넣어 주세요'); if (--pending === 0) renderCrRemix(); return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      CR.remixPhotos.push({ name: f.name, dataUrl: fr.result });
+      if (--pending === 0){ renderCrRemix(); toast(CR.remixPhotos.length + '장 넣었어요 — 사진은 이 브라우저에만 있어요 📷'); }
+    };
+    fr.onerror = () => { if (--pending === 0) renderCrRemix(); };
+    fr.readAsDataURL(f);
+  });
+}
+
+async function crSendMuseRequest(){
+  const c = crRefCase(CR.ref);
+  if (!c) return;
+  const txt = crRemixText(c);
+  if (!confirm('사내 채팅방에 이 제작 요청을 뮤즈에게 보낼까요?\n\n' + txt)) return;
+  try{
+    const r = await postMessage(txt, '대표 정의진', '업무요청');
+    if (r === 'dup') toast('방금 같은 요청을 보냈어요 — 사내 채팅방을 확인해 주세요');
+    else if (r) toast('뮤즈에게 제작 요청을 보냈어요 💬');
+    else toast('보내지 못했어요 — Firebase 연결을 확인해 주세요');
+  }catch(err){ toast('보내기 실패: ' + err.message); }
+}
+
 function crNormTemplate(t){
   const o = Object.assign({}, t || {});
   o.slides = crArr(o.slides);
@@ -4524,8 +4752,107 @@ function crNormTemplate(t){
   return o;
 }
 
-function crTpl(){
+function crTplRaw(){
   return CR.templates.find(t => t.id === CR.sel) || CR.templates[0] || null;
+}
+
+/* 대표님이 직접 수정한 문구를 입힌 “지금 보이는 템플릿” — 미리보기·전/후·문구 복사가 모두 이걸 쓴다 */
+function crTpl(){
+  const t = crTplRaw();
+  if (!t) return null;
+  const cu = (CR.custom || {})[t.id];
+  if (!cu) return t;
+  const out = Object.assign({}, t);
+  if (Array.isArray(cu.slides)){
+    out.slides = (t.slides || []).map((s, i) => Object.assign({}, s, cu.slides[i] || {}));
+  }
+  if (typeof cu.caption === 'string') out.caption_template = cu.caption;
+  return out;
+}
+function crIsEdited(id){
+  const cu = (CR.custom || {})[id];
+  if (!cu) return false;
+  if (typeof cu.caption === 'string') return true;
+  return Array.isArray(cu.slides) && cu.slides.some(s => s && (typeof s.title === 'string' || typeof s.body === 'string'));
+}
+
+/* ── 글씨 직접 수정 패널 ──────────────────────────────── */
+function renderCrEdit(){
+  const body = $('#crEditBody'); if (!body) return;
+  const raw = crTplRaw();
+  if (!raw){ body.innerHTML = ''; return; }
+  const t = crTpl();
+  const st = $('#crEditState');
+  if (st){
+    const on = crIsEdited(raw.id);
+    st.textContent = on ? '수정됨 · 자동 저장' : '원본';
+    st.classList.toggle('on', on);
+  }
+  const resetBtn = $('#crEditReset');
+  if (resetBtn) resetBtn.disabled = !crIsEdited(raw.id);
+  body.innerHTML = (t.slides || []).map((s, i) =>
+    `<div class="cr-erow">
+      <span class="cr-eno">${i + 1}장${s.role ? ' · ' + esc(s.role) : ''}</span>
+      <div style="display:flex;flex-direction:column;gap:5px;min-width:0">
+        <input class="cr-ein" data-cr-etitle="${i}" value="${esc(s.title || '')}" aria-label="${i + 1}장 제목">
+        <textarea class="cr-ein" data-cr-ebody="${i}" rows="2" aria-label="${i + 1}장 본문">${esc(s.body || '')}</textarea>
+      </div>
+    </div>`
+  ).join('') +
+  `<div class="cr-erow cap">
+    <span class="cr-eno">캡션</span>
+    <textarea class="cr-ein" data-cr-ecap rows="6" aria-label="캡션 문구">${esc(t.caption_template || '')}</textarea>
+  </div>`;
+}
+
+let crSaveTimer = null;
+function crEditInput(el){
+  const raw = crTplRaw(); if (!raw) return;
+  const cu = CR.custom[raw.id] || (CR.custom[raw.id] = { slides: [] });
+  if (el.hasAttribute('data-cr-ecap')){
+    cu.caption = el.value;
+  } else {
+    const isTitle = el.hasAttribute('data-cr-etitle');
+    const i = Number(el.getAttribute(isTitle ? 'data-cr-etitle' : 'data-cr-ebody'));
+    cu.slides = Array.isArray(cu.slides) ? cu.slides : [];
+    cu.slides[i] = cu.slides[i] || {};
+    cu.slides[i][isTitle ? 'title' : 'body'] = el.value;
+  }
+  const st = $('#crEditState');
+  if (st){ st.textContent = '수정됨 · 저장 중…'; st.classList.add('on'); }
+  renderCrSlides();
+  renderCrBA();
+  clearTimeout(crSaveTimer);
+  crSaveTimer = setTimeout(() => crSaveCustom(raw.id), 500);
+}
+
+async function crSaveCustom(id){
+  const cu = CR.custom[id] || null;
+  lsSet(CC_KEY_CRCUSTOM, CR.custom);
+  const st = $('#crEditState');
+  if (st){
+    st.textContent = cu ? '수정됨 · 저장됨' : '원본';
+    st.classList.toggle('on', !!cu);
+  }
+  const resetBtn = $('#crEditReset');
+  if (resetBtn) resetBtn.disabled = !crIsEdited(id);
+  renderCrTemplates();
+  if (state.mode === 'firebase' && fbDb){
+    try{
+      if (cu) await fbDb.ref('office/carousels/custom/' + id).set(cu);
+      else await fbDb.ref('office/carousels/custom/' + id).remove();
+    }catch(err){ toast('문구 저장 실패: ' + err.message); }
+  }
+}
+
+function crEditReset(){
+  const raw = crTplRaw(); if (!raw) return;
+  delete CR.custom[raw.id];
+  renderCrEdit();
+  renderCrSlides();
+  renderCrBA();
+  crSaveCustom(raw.id);
+  toast('원본 템플릿 문구로 되돌렸어요 ↩');
 }
 
 function crCaptionText(t){
@@ -4601,7 +4928,8 @@ function renderCrCases(){
     const igHandles = crInstaHandles(c.account);
     const src = crSourceById(c.source_id);
     const linkBtns = igHandles.map(h => `<a class="cr-link ig" href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener noreferrer" title="@${esc(h)} 인스타그램 열기">인스타 보기 ↗${igHandles.length > 1 ? ' <span class="lh">@' + esc(h) + '</span>' : ''}</a>`).join('')
-      + (src && src.url ? `<a class="cr-link src" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer" title="${esc(src.id || '')} · ${esc(src.name || '')}">원문 사례 보기 ↗ <span class="lh">${esc(src.id || '')}</span></a>` : '');
+      + (src && src.url ? `<a class="cr-link src" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer" title="${esc(src.id || '')} · ${esc(src.name || '')}">원문 사례 보기 ↗ <span class="lh">${esc(src.id || '')}</span></a>` : '')
+      + `<button type="button" class="cr-link ref" data-cr-ref="${esc(c.id || '')}">이 구조로 변형 ↗</button>`;
     return `
       <article class="cr-case">
         <div class="top">
@@ -4631,6 +4959,7 @@ function renderCrTemplates(){
           <span class="id">${esc(t.id)}</span>
           <span class="cc-pill ${t.category === '정보형' ? 'mt' : 'pk'}">${esc(t.category || '')}</span>
           <span class="cc-pill mute">${esc(t.target_account || '')}</span>
+          ${crIsEdited(t.id) ? '<span class="cc-pill mt">✏️ 수정됨</span>' : ''}
         </div>
         <div class="ttl">${esc(t.title)}</div>
         <div class="hook">${esc(t.hook_line || '')}</div>
@@ -4657,6 +4986,7 @@ function renderCrStudio(){
   renderCrCheck();
   renderCrDetails();
   renderCrCompare();
+  renderCrEdit();
 }
 
 function renderCrControls(){
@@ -4811,6 +5141,7 @@ function renderCarouselAll(){
   try{
     renderCrTop();
     renderCrCases();
+    renderCrRemix();
     renderCrTemplates();
     renderCrStudio();
   }catch(err){ console.warn('carousel render', err); }
@@ -4961,10 +5292,41 @@ document.addEventListener('click', function(e){
     renderCrCases();
     return;
   }
+
+  /* 사례 → 담아봄스 변형 */
+  const refBtn = t.closest('[data-cr-ref]');
+  if (refBtn){
+    CR.ref = refBtn.getAttribute('data-cr-ref');
+    renderCrRemix();
+    const card = $('#crRemixCard');
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  const rAcct = t.closest('[data-cr-racct]');
+  if (rAcct){ CR.remixAcct = rAcct.getAttribute('data-cr-racct'); renderCrRemix(); return; }
+  if (t.closest('#crRemixPick')){ const f = $('#crRemixFile'); if (f) f.click(); return; }
+  if (t.closest('#crRemixClear')){ CR.remixPhotos = []; renderCrRemix(); return; }
+  const rDel = t.closest('[data-cr-rphoto]');
+  if (rDel){ CR.remixPhotos.splice(Number(rDel.getAttribute('data-cr-rphoto')), 1); renderCrRemix(); return; }
+  if (t.closest('#crRemixCopy')){ crCopy($('#crRemixText').textContent || '', t.closest('#crRemixCopy')); return; }
+  if (t.closest('#crRemixSend')){ crSendMuseRequest(); return; }
+  if (t.closest('#crEditReset')){ crEditReset(); return; }
+});
+
+document.addEventListener('input', function(e){
+  const el = e.target;
+  if (!el || !el.matches) return;
+  if (el.matches('[data-cr-etitle], [data-cr-ebody], [data-cr-ecap]')) crEditInput(el);
 });
 
 document.addEventListener('change', function(e){
   const inp = e.target;
+  if (inp && inp.matches && inp.matches('#crRemixCase')){ CR.ref = inp.value; renderCrRemix(); return; }
+  if (inp && inp.matches && inp.matches('#crRemixFile')){
+    crRemixAddFiles(inp.files);
+    inp.value = '';
+    return;
+  }
   if (inp && inp.matches && inp.matches('[data-cr-photo]')){
     const no = Number(inp.getAttribute('data-cr-photo'));
     const f = inp.files && inp.files[0];
@@ -4992,6 +5354,20 @@ document.addEventListener('change', function(e){
     c.classList.remove('over');
     const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     if (f) crSetPhoto(Number(c.getAttribute('data-cr-slidecard')), f);
+  });
+})();
+
+/* 우리 사진(레퍼런스 변형) 드래그 앤 드롭 — 여러 장 */
+(function initCrRemixDrop(){
+  const zone = $('#crRemixDrop');
+  if (!zone) return;
+  ['dragenter','dragover'].forEach(ev => zone.addEventListener(ev, e => {
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') >= 0){ e.preventDefault(); zone.classList.add('over'); }
+  }));
+  ['dragleave','drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('over'); }));
+  zone.addEventListener('drop', e => {
+    const fs = e.dataTransfer && e.dataTransfer.files;
+    if (fs && fs.length) crRemixAddFiles(fs);
   });
 })();
 
