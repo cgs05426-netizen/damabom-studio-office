@@ -574,6 +574,95 @@
   .tabs-mini button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 11px;font-size:11px;font-weight:700;color:#7f7599;cursor:pointer}
   .tabs-mini button[aria-pressed="true"]{background:#f3ecff;border-color:#d9c6fb;color:#6b4fd0}
 
+  /* ───────── 업로드 미리보기 (upload preview) ───────── */
+  .uv-safety{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:19px;
+    background:linear-gradient(135deg,#fff7e8,#ffeef4);border:1px solid #ffd9c4;box-shadow:var(--shadow-sm)}
+  .uv-safety .ico{font-size:20px;line-height:1.25;flex:0 0 auto}
+  .uv-safety b{display:block;font-size:13px;font-weight:900;color:#9a3b2f;letter-spacing:-.01em;line-height:1.5}
+  .uv-safety .sub{display:block;margin-top:3px;font-size:11.5px;color:#a07766;font-weight:600;line-height:1.55}
+  .uv-top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .uv-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .uv-fileinfo{font-size:11px;color:#9a8fb5;font-weight:700;word-break:break-all}
+  .uv-drop{margin-top:10px;border:1.5px dashed #dccdf6;border-radius:14px;padding:10px 12px;text-align:center;
+    font-size:11.5px;font-weight:700;color:#8f81b3;background:#fcfaff;transition:all .15s}
+  .uv-drop span{color:#b6a8d2;font-weight:600}
+  .uv-drop.over{border-color:#a78bfa;background:#f4ecff;color:#6b4fd0}
+  .uv-yrow,.uv-xrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+  .uv-ylbl{font-size:11px;font-weight:800;color:#7f739e;min-width:70px}
+  .uv-ylbl b{color:#7c5cf0}
+  .uv-yrow input[type=range],.uv-xrow input[type=range]{flex:1;min-width:110px;accent-color:#9d7bf5;height:24px}
+  .uv-yval{font-size:11.5px;font-weight:900;color:#5b3fa8;font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+  .uv-rec{background:linear-gradient(135deg,#fff2dc,#ffe6f2)!important;border-color:#ffd3bd!important;color:#a2553a!important}
+  .uv-rec:disabled{opacity:.45;cursor:default}
+  .uv-crop-summary{margin-top:12px;padding:10px 12px;border-radius:13px;background:#f9f6ff;border:1px solid #eee4fb;
+    font-size:11.5px;font-weight:700;color:#655885;line-height:1.65}
+  .uv-crop-summary b{color:#5b3fa8}
+  .uv-crop-summary.alert{background:#fff1f3;border-color:#ffc7d1;color:#b4233f}
+  .uv-crop-summary.alert b{color:#c81e3f}
+  .uv-warn-list{display:grid;gap:6px;margin-top:8px}
+  .uv-warn{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:12px;
+    background:#fff1f3;border:1px solid #ffc0cc;font-size:11.5px;font-weight:700;color:#b4233f;line-height:1.6}
+  .uv-warn .ico{flex:0 0 auto}
+  .uv-warn b{color:#a1172f}
+  .uv-warn.ok{background:#eefaf4;border-color:#c6efdf;color:#2f7d63}
+  .uv-profilehead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .uv-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;
+    background:linear-gradient(140deg,#ffe6f1,#efe4ff);border:1.5px solid #f3d4ea;flex:0 0 auto}
+  .uv-avatar.mt{background:linear-gradient(140deg,#e6faf3,#ece5ff);border-color:#cfeee2}
+  .uv-pname{font-size:13px;font-weight:900;color:#4b4265}
+  .uv-pmeta{font-size:11px;color:#8d84a3;font-weight:600;margin-top:1px}
+  .uv-pcounts{display:flex;gap:13px;margin-left:auto;font-size:10px;color:#8d84a3;font-weight:700;text-align:center}
+  .uv-pcounts b{display:block;font-size:12.5px;font-weight:900;color:#4b4265;font-variant-numeric:tabular-nums}
+  .uv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .uv-cell{position:relative;margin:0;aspect-ratio:3/4;border-radius:5px;overflow:hidden;background:#f2edf8}
+  .uv-cell img{display:block;width:100%;height:100%;object-fit:cover}
+  .uv-cell.uv-new{outline:3px solid #c07af0;outline-offset:-3px;z-index:1;box-shadow:0 6px 18px rgba(160,110,230,.35)}
+  .uv-cell.uv-new.risk{outline-color:#e11d48}
+  .uv-cell-tag{position:absolute;left:5px;top:5px;background:linear-gradient(135deg,#9d7bf5,#e87ab8);color:#fff;
+    font-size:9px;font-weight:900;padding:2px 7px;border-radius:999px;letter-spacing:.02em;box-shadow:0 2px 6px rgba(124,92,240,.35)}
+  .uv-cell-warn{position:absolute;right:5px;top:5px;background:#e11d48;color:#fff;font-size:11px;font-weight:900;
+    width:21px;height:21px;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 6px rgba(225,29,72,.4)}
+  .uv-cell-date{position:absolute;left:0;right:0;bottom:0;padding:12px 4px 3px;font-size:8.5px;font-weight:800;color:#fff;
+    background:linear-gradient(180deg,transparent,rgba(40,25,60,.55));text-align:right}
+  .uv-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .uv-stage-wrap{display:grid;justify-items:center;gap:6px;min-width:0}
+  .uv-stage-label{font-size:11px;font-weight:800;color:#7f739e;letter-spacing:.01em;text-align:center}
+  .uv-stage-label b{color:#7c5cf0}
+  .uv-frame{position:relative;width:100%;max-width:270px;border-radius:18px;overflow:hidden;
+    background:#f3eef9;box-shadow:0 10px 24px rgba(124,92,240,.14);border:1px solid #eadff8;touch-action:none}
+  .uv-frame canvas{display:block;width:100%;height:auto}
+  .uv-frame-feed{cursor:ns-resize}
+  .uv-frame-feed.uv-h{cursor:ew-resize}
+  .uv-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;
+    font-size:11px;font-weight:700;color:#ab9fc7;line-height:1.6;
+    background:repeating-linear-gradient(135deg,#faf7ff,#faf7ff 10px,#f5f0fd 10px,#f5f0fd 20px)}
+  .uv-feed-badge{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;
+    background:#e11d48;color:#fff;font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:999px;
+    box-shadow:0 4px 12px rgba(225,29,72,.45);letter-spacing:.01em}
+  .uv-feed-newtag{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.92);color:#7c5cf0;font-size:9px;
+    font-weight:900;padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(80,50,140,.18)}
+  .uv-stage-note{font-size:10px;font-weight:700;color:#a294c2;text-align:center;line-height:1.55}
+  .uv-maprow{display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:14px;align-items:center;margin-top:16px;
+    padding-top:14px;border-top:1px dashed var(--line-2)}
+  .uv-map{position:relative;border-radius:14px;overflow:hidden;background:#f6f2fb;border:1px solid #eadff8;min-width:120px;display:grid;place-items:center}
+  .uv-map canvas{display:block;max-height:230px;width:auto;height:auto;max-width:100%}
+  .uv-maplegend{font-size:11px;color:#7a6f96;font-weight:600;line-height:1.75}
+  .uv-maplegend .lg{display:inline-flex;align-items:center;gap:5px;margin-right:10px;font-weight:800;white-space:nowrap}
+  .uv-maplegend .sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:0 0 auto}
+  .uv-maplegend .sw.red{background:repeating-linear-gradient(45deg,#e11d48,#e11d48 3px,#ff8ba0 3px,#ff8ba0 6px)}
+  .uv-maplegend .sw.gray{background:#cfc6df}
+  .uv-maplegend .sw.win{background:#fff;border:2px solid #7c5cf0}
+  .uv-mood-line{margin-top:4px;padding:13px 15px;border-radius:15px;background:linear-gradient(135deg,#f7f2ff,#fff3f8);
+    border:1px solid #eadcf8;font-size:13px;font-weight:800;color:#4b3a6b;line-height:1.65}
+  .uv-mood-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .uv-chip{border:1px solid var(--line);border-radius:13px;padding:9px 10px;background:#fcfaff;min-width:0}
+  .uv-chip .k{font-size:10px;font-weight:800;color:#9a8fb5;letter-spacing:.02em}
+  .uv-chip .v{font-size:12.5px;font-weight:900;color:#4b4265;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.4}
+  .uv-chip .d{font-size:10.5px;font-weight:800;color:#7c5cf0;margin-top:1px;font-variant-numeric:tabular-nums}
+  .uv-chip .d.warm{color:#d1603d}
+  .uv-chip .d.cool{color:#3f7fc9}
+  .uv-grid-acct{font-size:12px;font-weight:800;color:#7c5cf0;margin-left:4px}
+
   /* ───────── toast ───────── */
   .toast{
     position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:80;
@@ -628,6 +717,13 @@
     .chat-tools{gap:5px}
     .mini-seg button{padding:4px 8px;font-size:10px}
     .mchip{padding:3px 9px;font-size:10px}
+    .uv-compare{gap:8px}
+    .uv-pcounts{width:100%;margin-left:0;justify-content:flex-start}
+    .uv-maprow{grid-template-columns:1fr;justify-items:center}
+    .uv-mood-line{font-size:12px;padding:11px 12px}
+    .uv-chip{padding:8px 8px}
+    .uv-chip .v{font-size:11px}
+    .uv-ylbl{min-width:56px}
     .sheet{border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
   }
   @media(prefers-reduced-motion:reduce){
@@ -675,6 +771,7 @@
     <button class="tab" role="tab" data-tab="msg" aria-selected="false">사내 채팅방 <span class="n" id="tabMsgN"></span></button>
     <button class="tab" role="tab" data-tab="ceo" aria-selected="false">대표실</button>
     <button class="tab" role="tab" data-tab="content" aria-selected="false">콘텐츠팀</button>
+    <button class="tab" role="tab" data-tab="upload" aria-selected="false">업로드 미리보기</button>
   </nav>
 
   <!-- ═════════ 전체 평면도 ═════════ -->
@@ -1074,6 +1171,119 @@
     </div>
   </section>
 
+  <!-- ═════════ 업로드 미리보기 ═════════ -->
+  <section class="panel" id="panel-upload" role="tabpanel" aria-label="업로드 미리보기">
+    <div class="content-stack">
+
+      <div class="uv-safety" role="note" aria-label="안전 안내">
+        <span class="ico">🔒</span>
+        <div>
+          <b>대표님이 '업로드해'라고 말씀하시기 전에는 절대 실제로 올리지 않습니다.</b>
+          <span class="sub">이 화면은 브라우저 안에서만 미리 보여주는 도구예요. 실제 인스타그램 업로드·예약 버튼은 없고, 고른 사진은 이 기기 밖으로 나가지 않아요.</span>
+        </div>
+      </div>
+
+      <!-- 1) 사진 선택 + 세로 위치 조절 -->
+      <article class="card">
+        <div class="card-head">
+          <h3>🖼️ 업로드 미리보기</h3>
+          <span class="hint">사진·릴스 커버를 고르면 3열 그리드 맨 앞 칸에 미리 놓여요</span>
+        </div>
+        <div class="uv-top">
+          <div class="ctl">
+            <span class="ctl-lbl">계정</span>
+            <div class="mini-seg" id="uvAcct" role="group" aria-label="미리보기 계정 선택">
+              <button type="button" data-uv-acct="snap" aria-pressed="true">📷 @damabom_snap</button>
+              <button type="button" data-uv-acct="first" aria-pressed="false">🎈 @damabom_1st</button>
+            </div>
+          </div>
+          <div class="uv-pick">
+            <input type="file" id="uvFile" accept="image/*" hidden>
+            <button type="button" class="btn solid" id="uvPick">📤 사진 · 릴스 커버 선택</button>
+            <button type="button" class="btn" id="uvClear" hidden>지우기</button>
+            <span class="uv-fileinfo" id="uvFileInfo">선택한 파일 없음 · 이 브라우저에서만 미리 봐요</span>
+          </div>
+        </div>
+        <div class="uv-drop" id="uvDrop">여기로 사진을 끌어다 놓아도 돼요 <span>(JPG · PNG · WEBP)</span></div>
+        <div class="uv-yrow">
+          <span class="uv-ylbl">세로 위치 <b>Y</b></span>
+          <input type="range" id="uvY" min="0" max="100" step="1" value="50" aria-label="세로 위치 Y 0%에서 100%" disabled>
+          <span class="uv-yval" id="uvYVal">50%</span>
+          <button type="button" class="btn mini uv-rec" id="uvRec" disabled>🪄 안 잘리는 위치 추천</button>
+          <button type="button" class="btn mini" id="uvReset" disabled>초기화</button>
+        </div>
+        <div class="uv-xrow" id="uvXRow" hidden>
+          <span class="uv-ylbl">좌우 위치 <b>X</b></span>
+          <input type="range" id="uvX" min="0" max="100" step="1" value="50" aria-label="좌우 위치 X 0%에서 100%">
+          <span class="uv-yval" id="uvXVal">50%</span>
+        </div>
+        <div class="uv-crop-summary" id="uvCropSummary" aria-live="polite">사진을 고르면 3:4 피드 기준으로 잘리는 영역을 계산해 드려요.</div>
+        <div class="uv-warn-list" id="uvWarnList" aria-live="polite"></div>
+      </article>
+
+      <!-- 2) 최근 피드 3열 그리드 (새 사진은 1번 칸) -->
+      <article class="card">
+        <div class="card-head">
+          <h3>📸 최근 피드 3열 그리드 <span class="uv-grid-acct" id="uvGridAcct">@damabom_snap</span></h3>
+          <span class="hint" id="uvGridHint">최근 게시물 9개 · 새 사진은 1번 칸</span>
+        </div>
+        <div class="uv-profilehead" id="uvProfileHead"></div>
+        <div class="uv-grid" id="uvGrid"></div>
+      </article>
+
+      <!-- 3) 릴스 9:16 vs 피드 3:4 나란히 비교 -->
+      <article class="card">
+        <div class="card-head">
+          <h3>📱 릴스 전체 화면 (9:16) vs 피드 그리드 (3:4)</h3>
+          <span class="hint">왼쪽 9:16 · 오른쪽 3:4 — 오른쪽은 드래그로 위아래 조절</span>
+        </div>
+        <div class="uv-compare">
+          <div class="uv-stage-wrap">
+            <div class="uv-stage-label">릴스 전체 화면 <b>9:16</b></div>
+            <div class="uv-frame uv-frame-reel" id="uvReelWrap">
+              <canvas id="uvReel" width="324" height="576" aria-label="릴스 9:16 전체 화면 미리보기"></canvas>
+              <div class="uv-empty" id="uvReelEmpty">사진을 고르면 여기에<br>릴스 9:16 화면이 보여요</div>
+            </div>
+            <div class="uv-stage-note" id="uvReelNote">하단 캡션·우측 좋아요/댓글 버튼 안전 영역 가이드 포함</div>
+          </div>
+          <div class="uv-stage-wrap">
+            <div class="uv-stage-label">피드 그리드 <b>3:4</b></div>
+            <div class="uv-frame uv-frame-feed" id="uvFeedWrap">
+              <canvas id="uvFeed" width="360" height="480" aria-label="피드 3:4 잘림 미리보기"></canvas>
+              <div class="uv-feed-badge" id="uvFeedBadge" hidden>⚠ 잘림 위험</div>
+              <div class="uv-feed-newtag" id="uvFeedNewTag" hidden>NEW · 1번 칸</div>
+              <div class="uv-empty" id="uvFeedEmpty">사진을 고르면 여기에<br>3:4 피드 잘림이 보여요</div>
+            </div>
+            <div class="uv-stage-note" id="uvFeedNote">드래그 또는 아래 Y 슬라이더로 위아래 위치를 조절해요</div>
+          </div>
+        </div>
+        <div class="uv-maprow">
+          <div class="uv-map" id="uvMap">
+            <canvas id="uvMapCanvas" width="360" height="360" aria-label="원본과 잘리는 영역 지도"></canvas>
+            <div class="uv-empty" id="uvMapEmpty">원본 위에<br>잘리는 영역을 표시해요</div>
+          </div>
+          <div class="uv-maplegend">
+            <div style="font-weight:800;color:#5b4a7e;margin-bottom:4px">원본 + 잘리는 영역 지도</div>
+            <span class="lg"><span class="sw win"></span>3:4에 보이는 영역</span>
+            <span class="lg"><span class="sw red"></span>글씨·얼굴 잘림 위험</span>
+            <span class="lg"><span class="sw gray"></span>여백만 잘림</span>
+            <div style="margin-top:4px">Canvas로 잘리는 영역의 고대비 글씨성 픽셀과 피부톤 영역을 분석한 결과예요.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4) 기존 피드 색감·분위기 한 줄 진단 -->
+      <article class="card">
+        <div class="card-head">
+          <h3>🎨 기존 피드 색감·분위기 진단</h3>
+          <span class="hint" id="uvMoodHint">@damabom_snap 기존 피드 9장 평균과 비교</span>
+        </div>
+        <div class="uv-mood-line" id="uvMoodLine" aria-live="polite">사진을 고르면 기존 피드와 색온도·밝기·채도를 실제 수치로 비교해 한 줄로 알려드려요.</div>
+        <div class="uv-mood-chips" id="uvMoodChips"></div>
+      </article>
+    </div>
+  </section>
+
   <footer>
     <div class="fnote" id="footNote">🌸 담아봄 스튜디오 · DAMABOM STUDIO — 담아봄스냅 운영용 내부 오피스</div>
     <div style="margin-top:8px">개인정보 없는 공개 페이지 · 연락처·주소·생년월일은 이 사무실에 두지 않아요</div>
@@ -1369,6 +1579,7 @@
   const SHORTCUTS = [
     { tab:'ceo', icon:'👩‍💼', color:'#fdeaf3', title:'대표실', sub:'브랜드 철학 · 최근 결정사항' },
     { tab:'content', icon:'🎧', color:'#f1ecff', title:'콘텐츠팀', sub:'인사이트 · 제작 스튜디오 · 체크리스트' },
+    { tab:'upload', icon:'🖼️', color:'#fff1dc', title:'업로드 미리보기', sub:'두 계정 피드 3열 미리보기 · 잘림 체크' },
     { tab:'msg', icon:'💬', color:'#eaf7ff', title:'사내 채팅방', sub:'피클 · 뮤즈 · 대표님 실시간 대화' },
   ];
 
@@ -1973,6 +2184,559 @@
     }catch(err){ toast('상태 저장 실패: ' + err.message); }
   }
 
+  /* ── 6b. 업로드 미리보기 ─────────────────────────────── */
+  const UV_FEEDS = {
+    snap: { name:'@damabom_snap', label:'담아봄 | 천안 홈스냅 만삭스냅', emoji:'📷', cls:'pk', followers:'396', posts:'60', count:9,
+      files:[1,2,3,4,5,6,7,8,9].map(n => 'assets/feeds/snap/' + n + '.jpg'),
+      dates:['고정','12/15','12/09','11/06','10/26','10/15','10/13','10/12','07/23'] },
+    first: { name:'@damabom_1st', label:'담아봄스냅 | 천안·아산 돌스냅', emoji:'🎈', cls:'mt', followers:'16', posts:'3', count:3,
+      files:[1,2,3].map(n => 'assets/feeds/1st/' + n + '.jpg'),
+      dates:['12/15','12/15','12/15'] }
+  };
+  const UV_FRAME_FEED = 0.75, UV_FRAME_REEL = 9/16;
+  const uv = { acct:'snap', img:null, dataUrl:'', name:'', size:0, w:0, h:0, y:50, x:50,
+    map:null, risk:null, stat:null, baselines:{}, basePromises:{}, drag:null };
+
+  function uvGcd(a,b){ a=Math.abs(Math.round(a)); b=Math.abs(Math.round(b)); while(b){ const t=a%b; a=b; b=t; } return a||1; }
+  function uvRatioLabel(w,h){
+    const r = w/h;
+    const common = [[9,16],[3,4],[4,5],[2,3],[1,1],[4,3],[16,9],[3,2],[5,4]];
+    for (const [a,b] of common){ if (Math.abs(r - a/b) < 0.008) return a + ':' + b; }
+    const g = uvGcd(w,h); const rw = Math.round(w/g), rh = Math.round(h/g);
+    return (rw <= 30 && rh <= 30) ? rw + ':' + rh : r.toFixed(2) + ':1';
+  }
+  function uvFmtPct(v){ return (Math.round(v*1000)/10).toFixed(1).replace(/\.0$/,'') + '%'; }
+  function uvSigned(v, unit){ const s = v >= 0 ? '+' : '−'; return s + Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0) + (unit || ''); }
+
+  function uvCropGeom(ratio, frame, yPct, xPct){
+    if (ratio < frame - 0.002){
+      const vis = ratio/frame, over = 1 - vis, a = over * Math.max(0, Math.min(100, yPct||0))/100;
+      return { axis:'v', vis, over, a, b: over - a };
+    }
+    if (ratio > frame + 0.002){
+      const vis = frame/ratio, over = 1 - vis, a = over * Math.max(0, Math.min(100, xPct||0))/100;
+      return { axis:'h', vis, over, a, b: over - a };
+    }
+    return { axis:'none', vis:1, over:0, a:0, b:0 };
+  }
+
+  /* Canvas 분석: 고대비 글씨성 픽셀 + 피부톤/얼굴 블록을 행·열별로 누적 */
+  function uvAnalyze(img){
+    const MAX = 160;
+    const sc = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+    const W = Math.max(2, Math.round(img.naturalWidth * sc)), H = Math.max(2, Math.round(img.naturalHeight * sc));
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d', { willReadFrequently:true });
+    ctx.drawImage(img, 0, 0, W, H);
+    const d = ctx.getImageData(0, 0, W, H).data;
+    const n = W*H;
+    const lum = new Float32Array(n), mag = new Float32Array(n);
+    for (let i=0;i<n;i++){ const r=d[i*4], g=d[i*4+1], b=d[i*4+2]; lum[i] = 0.299*r + 0.587*g + 0.114*b; }
+    for (let y=0;y<H;y++){
+      for (let x=0;x<W;x++){
+        const x0 = x>0 ? x-1 : 0, x1 = x<W-1 ? x+1 : W-1, y0 = y>0 ? y-1 : 0, y1 = y<H-1 ? y+1 : H-1;
+        const gx = lum[y*W+x1] - lum[y*W+x0], gy = lum[y1*W+x] - lum[y0*W+x];
+        mag[y*W+x] = Math.sqrt(gx*gx + gy*gy)/2;
+      }
+    }
+    const lmin = new Float32Array(n), lmax = new Float32Array(n);
+    for (let y=0;y<H;y++){
+      for (let x=0;x<W;x++){
+        let mn = 255, mx = 0;
+        for (let dy=-2;dy<=2;dy++){
+          const yy = Math.min(H-1, Math.max(0, y+dy));
+          for (let dx=-2;dx<=2;dx++){
+            const xx = Math.min(W-1, Math.max(0, x+dx));
+            const v = lum[yy*W+xx]; if (v < mn) mn = v; if (v > mx) mx = v;
+          }
+        }
+        lmin[y*W+x] = mn; lmax[y*W+x] = mx;
+      }
+    }
+    const text = new Float32Array(n), skin = new Float32Array(n), face = new Float32Array(n);
+    for (let i=0;i<n;i++){
+      const r=d[i*4], g=d[i*4+1], b=d[i*4+2];
+      if (mag[i] > 16 && (lmax[i]-lmin[i]) > 110 && lmin[i] < 125 && lmax[i] > 200) text[i] = 1;
+      if (r>120 && g>60 && b>40 && r>g && g>b && (r-g)>12 && (r-g)<75 && (g-b)>4 && (g-b)<65 && (lmax[i]-lmin[i])>18 && r<252) skin[i] = 1;
+    }
+    // 5x5 박스 피부톤 밀도 → 얼굴/피부 영역 블록
+    for (let y=0;y<H;y++){
+      for (let x=0;x<W;x++){
+        let s = 0, cnt = 0;
+        for (let dy=-2;dy<=2;dy++){
+          const yy = Math.min(H-1, Math.max(0, y+dy));
+          for (let dx=-2;dx<=2;dx++){
+            const xx = Math.min(W-1, Math.max(0, x+dx));
+            s += skin[yy*W+xx]; cnt++;
+          }
+        }
+        if (s/cnt > 0.30) face[y*W+x] = 1;
+      }
+    }
+    const rT=new Float32Array(H), rF=new Float32Array(H), rS=new Float32Array(H), rE=new Float32Array(H);
+    const cT=new Float32Array(W), cF=new Float32Array(W), cS=new Float32Array(W), cE=new Float32Array(W);
+    for (let y=0;y<H;y++){
+      for (let x=0;x<W;x++){
+        const i = y*W+x;
+        rT[y]+=text[i]; rF[y]+=face[i]; rS[y]+=skin[i]; rE[y]+=mag[i];
+        cT[x]+=text[i]; cF[x]+=face[i]; cS[x]+=skin[i]; cE[x]+=mag[i];
+      }
+    }
+    const toPref = arr => { const p = new Float32Array(arr.length+1); for (let i=0;i<arr.length;i++) p[i+1] = p[i] + arr[i]; return p; };
+    const sum = arr => { let t=0; for (let i=0;i<arr.length;i++) t += arr[i]; return t; };
+    return { W, H, ratio: img.naturalWidth / img.naturalHeight,
+      rows:{ text:toPref(rT), face:toPref(rF), skin:toPref(rS), edge:toPref(rE) },
+      cols:{ text:toPref(cT), face:toPref(cF), skin:toPref(cS), edge:toPref(cE) },
+      totals:{ text:sum(rT), face:sum(rF), skin:sum(rS), edge:sum(rE) } };
+  }
+
+  function uvEvalRisk(yPct, xPct){
+    const m = uv.map;
+    const g = uvCropGeom(m.ratio, UV_FRAME_FEED, yPct, xPct);
+    const noSide = () => ({ text:false, face:false, any:false });
+    const base = { geom:g, areaPct:0, textContrib:0, textDens:0, faceContrib:0, faceDens:0, edgeContrib:0,
+      warnText:false, warnFace:false, warnAny:false,
+      sides:{ top:noSide(), bottom:noSide(), left:noSide(), right:noSide() } };
+    if (g.axis === 'none') return base;
+    const N = g.axis === 'v' ? m.H : m.W;
+    const other = g.axis === 'v' ? m.W : m.H;
+    const pref = g.axis === 'v' ? m.rows : m.cols;
+    const tot = m.totals;
+    const i0 = 0, i1 = Math.max(0, Math.min(N, Math.round(g.a * N)));
+    const j0 = Math.max(0, Math.min(N, Math.round((g.a + g.vis) * N))), j1 = N;
+    const sum = (p, a, b) => Math.max(0, p[b] - p[a]);
+    const sA = { text:sum(pref.text,i0,i1), face:sum(pref.face,i0,i1), edge:sum(pref.edge,i0,i1), px:(i1-i0)*other };
+    const sB = { text:sum(pref.text,j0,j1), face:sum(pref.face,j0,j1), edge:sum(pref.edge,j0,j1), px:(j1-j0)*other };
+    const bandPx = sA.px + sB.px;
+    base.areaPct = bandPx / (m.W*m.H) * 100;
+    base.textContrib = tot.text > 0 ? (sA.text+sB.text)/tot.text*100 : 0;
+    base.faceContrib = tot.face > 0 ? (sA.face+sB.face)/tot.face*100 : 0;
+    base.edgeContrib = tot.edge > 0 ? (sA.edge+sB.edge)/tot.edge*100 : 0;
+    base.textDens = bandPx > 0 ? (sA.text+sB.text)/bandPx*100 : 0;
+    base.faceDens = bandPx > 0 ? (sA.face+sB.face)/bandPx*100 : 0;
+    const tC = g.axis === 'h' ? 10 : 8, tD = g.axis === 'h' ? 3 : 2.5;
+    base.warnText = base.textContrib >= tC && base.textDens >= tD;
+    base.warnFace = (base.faceContrib >= 14 && base.faceDens >= 2.5) || base.faceDens >= 6;
+    base.warnAny = base.warnText || base.warnFace;
+    const sideStat = s => {
+      const tc = tot.text > 0 ? s.text/tot.text*100 : 0;
+      const td = s.px > 0 ? s.text/s.px*100 : 0;
+      const fc = tot.face > 0 ? s.face/tot.face*100 : 0;
+      const fd = s.px > 0 ? s.face/s.px*100 : 0;
+      const textR = tc >= 5 && td >= 2.5;
+      const faceR = (fc >= 10 && fd >= 2.5) || fd >= 6;
+      return { text:textR, face:faceR, any:textR || faceR };
+    };
+    if (g.axis === 'v'){ base.sides.top = sideStat(sA); base.sides.bottom = sideStat(sB); }
+    else { base.sides.left = sideStat(sA); base.sides.right = sideStat(sB); }
+    return base;
+  }
+
+  function uvDrawCover(ctx, W, H, img, xPct, yPct){
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const scale = Math.max(W/iw, H/ih);
+    const dw = iw*scale, dh = ih*scale;
+    ctx.drawImage(img, (W-dw)*xPct/100, (H-dh)*yPct/100, dw, dh);
+  }
+
+  function uvDrawFeed(){
+    const cv = $('#uvFeed'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    if (!uv.img) return;
+    uvDrawCover(ctx, W, H, uv.img, uv.x, uv.y);
+    const r = uv.risk;
+    // 세이프존 가이드
+    ctx.save();
+    const inset = Math.round(W*0.08);
+    ctx.setLineDash([9,7]); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(255,255,255,.82)';
+    ctx.shadowColor = 'rgba(40,20,70,.45)'; ctx.shadowBlur = 5;
+    ctx.strokeRect(inset, inset, W-inset*2, H-inset*2);
+    ctx.restore();
+    ctx.save();
+    ctx.font = '800 13px "Noto Sans KR",sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.94)';
+    ctx.shadowColor = 'rgba(30,15,60,.55)'; ctx.shadowBlur = 4;
+    ctx.fillText('세이프존', inset+9, inset+20);
+    ctx.restore();
+    if (r && r.warnAny){
+      ctx.save();
+      ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 9; ctx.strokeRect(4.5, 4.5, W-9, H-9);
+      const labels = [];
+      if (r.geom.axis === 'v'){
+        const bh = Math.round(H*0.16);
+        if (r.sides.top.any){
+          const g = ctx.createLinearGradient(0,0,0,bh); g.addColorStop(0,'rgba(225,29,72,.88)'); g.addColorStop(1,'rgba(225,29,72,0)');
+          ctx.fillStyle = g; ctx.fillRect(4,4,W-8,bh);
+          const kind = r.sides.top.text && r.sides.top.face ? ' 글씨+얼굴' : r.sides.top.text ? ' 글씨' : ' 얼굴';
+          labels.push(['▲ 위쪽 잘림 위험 ·' + kind, 16, bh - 12]);
+        }
+        if (r.sides.bottom.any){
+          const g = ctx.createLinearGradient(0,H,0,H-bh); g.addColorStop(0,'rgba(225,29,72,.88)'); g.addColorStop(1,'rgba(225,29,72,0)');
+          ctx.fillStyle = g; ctx.fillRect(4,H-bh,W-8,bh-4);
+          const kind = r.sides.bottom.text && r.sides.bottom.face ? ' 글씨+얼굴' : r.sides.bottom.text ? ' 글씨' : ' 얼굴';
+          labels.push(['▼ 아래쪽 잘림 위험 ·' + kind, 16, H - bh + 24]);
+        }
+      } else if (r.geom.axis === 'h'){
+        const bw = Math.round(W*0.16);
+        if (r.sides.left.any){
+          const g = ctx.createLinearGradient(0,0,bw,0); g.addColorStop(0,'rgba(225,29,72,.88)'); g.addColorStop(1,'rgba(225,29,72,0)');
+          ctx.fillStyle = g; ctx.fillRect(4,4,bw,H-8);
+          labels.push(['◀ 좌측 잘림 위험', 14, H - 20]);
+        }
+        if (r.sides.right.any){
+          const g = ctx.createLinearGradient(W,0,W-bw,0); g.addColorStop(0,'rgba(225,29,72,.88)'); g.addColorStop(1,'rgba(225,29,72,0)');
+          ctx.fillStyle = g; ctx.fillRect(W-bw,4,bw-4,H-8);
+          labels.push(['우측 잘림 위험 ▶', W - 14, H - 20, 'right']);
+        }
+      }
+      ctx.fillStyle = '#fff'; ctx.font = '900 14px "Noto Sans KR",sans-serif';
+      ctx.shadowColor = 'rgba(90,10,30,.85)'; ctx.shadowBlur = 4;
+      labels.forEach(l => { ctx.textAlign = l[3] || 'left'; ctx.fillText(l[0], l[1], l[2]); });
+      ctx.restore();
+    }
+  }
+
+  function uvDrawReel(){
+    const cv = $('#uvReel'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    if (!uv.img) return;
+    uvDrawCover(ctx, W, H, uv.img, uv.x, uv.y);
+    ctx.save();
+    ctx.font = '900 17px "Noto Sans KR",sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.95)';
+    ctx.shadowColor = 'rgba(20,10,40,.6)'; ctx.shadowBlur = 5;
+    ctx.fillText('Reels', 16, 32);
+    ctx.textAlign = 'right'; ctx.font = '800 11px "Noto Sans KR",sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.fillText('우측 버튼 안전 영역 →', W - 14, 32);
+    ctx.restore();
+    // 하단 캡션 안전 영역
+    const capTop = Math.round(H*0.775);
+    ctx.save();
+    const g = ctx.createLinearGradient(0, capTop, 0, H);
+    g.addColorStop(0,'rgba(15,10,25,0)'); g.addColorStop(0.35,'rgba(15,10,25,.55)'); g.addColorStop(1,'rgba(15,10,25,.86)');
+    ctx.fillStyle = g; ctx.fillRect(0, capTop, W, H-capTop);
+    ctx.setLineDash([8,6]); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.85)';
+    ctx.beginPath(); ctx.moveTo(0, capTop); ctx.lineTo(W, capTop); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font = '800 13px "Noto Sans KR",sans-serif'; ctx.fillStyle = '#fff';
+    ctx.fillText('캡션 · 계정명 안전 영역', 16, capTop + 24);
+    ctx.font = '600 11px "Noto Sans KR",sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.82)';
+    ctx.fillText('@계정명  캡션 텍스트는 이 아래에', 16, capTop + 43);
+    ctx.fillStyle = 'rgba(255,255,255,.42)';
+    ctx.fillRect(16, capTop + 58, W*0.5, 7); ctx.fillRect(16, capTop + 72, W*0.36, 7);
+    ctx.restore();
+    // 우측 좋아요·댓글 버튼 안전 영역
+    ctx.save();
+    const rx = W - 28;
+    ctx.setLineDash([8,6]); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.8)';
+    ctx.beginPath(); ctx.moveTo(W - 62, 0); ctx.lineTo(W - 62, capTop); ctx.stroke();
+    ctx.setLineDash([]);
+    const icons = ['♥','💬','↗','⋯'];
+    const ys = [H*0.50, H*0.58, H*0.66, H*0.74];
+    icons.forEach((ic,i) => {
+      ctx.beginPath(); ctx.arc(rx, ys[i], 19, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '900 19px "Noto Sans KR",sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(ic, rx, ys[i] + 1);
+    });
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.restore();
+  }
+
+  function uvDrawMap(){
+    const cv = $('#uvMapCanvas'), ctx = cv.getContext('2d');
+    if (!uv.img){ cv.width = 360; cv.height = 360; ctx.clearRect(0, 0, 360, 360); return; }
+    const iw = uv.img.naturalWidth, ih = uv.img.naturalHeight;
+    const sc = Math.min(1, 720 / Math.max(iw, ih));
+    const W = Math.max(40, Math.round(iw*sc)), H = Math.max(40, Math.round(ih*sc));
+    cv.width = W; cv.height = H;
+    ctx.drawImage(uv.img, 0, 0, W, H);
+    const r = uv.risk, g = r.geom;
+    const hatch = (x,y,w,h) => {
+      if (w <= 0 || h <= 0) return;
+      ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+      ctx.fillStyle = 'rgba(225,29,72,.30)'; ctx.fillRect(x,y,w,h);
+      ctx.strokeStyle = 'rgba(225,29,72,.95)'; ctx.lineWidth = Math.max(3, Math.round(W/110));
+      const step = Math.max(12, Math.round(W/26));
+      for (let k = -h; k < w + h; k += step){ ctx.beginPath(); ctx.moveTo(x+k, y+h); ctx.lineTo(x+k+h, y); ctx.stroke(); }
+      ctx.restore();
+    };
+    const dim = (x,y,w,h) => { if (w <= 0 || h <= 0) return; ctx.fillStyle = 'rgba(84,72,112,.34)'; ctx.fillRect(x,y,w,h); };
+    let winX = 0, winY = 0, winW = W, winH = H;
+    if (g.axis === 'v'){
+      const topH = Math.round(g.a*H), botY = Math.round((g.a+g.vis)*H);
+      winY = topH; winH = botY - topH;
+      if (r.sides.top.any) hatch(0,0,W,topH); else dim(0,0,W,topH);
+      if (r.sides.bottom.any) hatch(0,botY,W,H-botY); else dim(0,botY,W,H-botY);
+    } else if (g.axis === 'h'){
+      const leftW = Math.round(g.a*W), rightX = Math.round((g.a+g.vis)*W);
+      winX = leftW; winW = rightX - leftW;
+      if (r.sides.left.any) hatch(0,0,leftW,H); else dim(0,0,leftW,H);
+      if (r.sides.right.any) hatch(rightX,0,W-rightX,H); else dim(rightX,0,W-rightX,H);
+    }
+    ctx.save();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(4, Math.round(W/90));
+    ctx.shadowColor = 'rgba(30,10,60,.65)'; ctx.shadowBlur = 8;
+    ctx.strokeRect(winX + 2, winY + 2, Math.max(1, winW - 4), Math.max(1, winH - 4));
+    ctx.restore();
+    ctx.save();
+    ctx.font = '800 ' + Math.max(11, Math.round(W/34)) + 'px "Noto Sans KR",sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.shadowColor = 'rgba(30,10,60,.8)'; ctx.shadowBlur = 4;
+    ctx.fillText('3:4 보이는 영역', winX + 10, winY + Math.max(20, Math.round(W/24)));
+    ctx.restore();
+  }
+
+  function uvCalcStat(img, xPct, yPct){
+    const W = 72, H = 96;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d', { willReadFrequently:true });
+    uvDrawCover(ctx, W, H, img, xPct == null ? 50 : xPct, yPct == null ? 50 : yPct);
+    const d = ctx.getImageData(0, 0, W, H).data;
+    let R=0, G=0, B=0, L=0, S=0; const n = W*H;
+    for (let i=0;i<d.length;i+=4){
+      const r=d[i], g=d[i+1], b=d[i+2];
+      R+=r; G+=g; B+=b;
+      const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
+      L += 0.299*r + 0.587*g + 0.114*b;
+      S += mx > 0 ? (mx-mn)/mx : 0;
+    }
+    R/=n; G/=n; B/=n;
+    return { warm:(R-B)/255*100, bright:L/n/255*100, sat:S/n*100 };
+  }
+
+  function uvGetBaseline(acct){
+    if (uv.baselines[acct]) return Promise.resolve(uv.baselines[acct]);
+    if (!uv.basePromises[acct]){
+      const files = UV_FEEDS[acct].files;
+      uv.basePromises[acct] = Promise.all(files.map(src => new Promise(res => {
+        const im = new Image();
+        im.onload = () => { try{ res(uvCalcStat(im, 50, 50)); }catch(e){ res(null); } };
+        im.onerror = () => res(null);
+        im.src = src;
+      }))).then(list => {
+        const ok = list.filter(Boolean);
+        const avg = { warm:0, bright:0, sat:0, n:ok.length };
+        ok.forEach(s => { avg.warm += s.warm; avg.bright += s.bright; avg.sat += s.sat; });
+        if (avg.n){ avg.warm/=avg.n; avg.bright/=avg.n; avg.sat/=avg.n; }
+        uv.baselines[acct] = avg;
+        return avg;
+      });
+    }
+    return uv.basePromises[acct];
+  }
+
+  function uvUpdateMood(){
+    const lineEl = $('#uvMoodLine'), chipsEl = $('#uvMoodChips');
+    const cfg = UV_FEEDS[uv.acct];
+    if (!uv.img){
+      lineEl.textContent = '사진을 고르면 기존 피드와 색온도·밝기·채도를 실제 수치로 비교해 한 줄로 알려드려요.';
+      chipsEl.innerHTML = ''; return;
+    }
+    const up = uvCalcStat(uv.img, uv.x, uv.y); uv.stat = up;
+    const base = uv.baselines[uv.acct];
+    if (!base || !base.n){
+      lineEl.textContent = cfg.name + ' 기존 피드 색감을 불러오는 중이에요…';
+      chipsEl.innerHTML = ''; return;
+    }
+    const dT = up.warm - base.warm, dB = up.bright - base.bright, dS = up.sat - base.sat;
+    const tempWord = v => v >= 8 ? '따뜻' : v >= 2 ? '약간 따뜻' : v > -2 ? '중립' : v > -8 ? '약간 차가움' : '차가움';
+    const mismatch = Math.max(Math.abs(dT)/4, Math.abs(dB)/9, Math.abs(dS)/6);
+    let verdict;
+    if (mismatch <= 0.6){
+      verdict = '기존 피드와 색감·분위기가 거의 같아 한 피드에 놓여도 자연스러워요 🌿';
+    } else if (mismatch <= 1.4){
+      const parts = [];
+      if (Math.abs(dT) > 2) parts.push(dT > 0 ? '조금 더 따뜻한 톤' : '조금 더 차가운 톤');
+      if (Math.abs(dB) > 5) parts.push(dB > 0 ? '조금 더 밝은 사진' : '조금 더 어두운 사진');
+      if (Math.abs(dS) > 4) parts.push(dS > 0 ? '조금 더 선명한 색' : '조금 더 차분한 색');
+      verdict = parts.join('·') + '이지만 같은 계열이라 이어 붙여도 잘 어울려요 ✨';
+    } else {
+      const parts = [];
+      if (Math.abs(dT) > 4) parts.push(dT > 0 ? '따뜻함' : '차가움');
+      if (Math.abs(dB) > 9) parts.push(dB > 0 ? '밝기' : '어두움');
+      if (Math.abs(dS) > 6) parts.push(dS > 0 ? '채도' : '차분함');
+      verdict = parts.join('·') + ' 차이가 눈에 띄어요 — 톤을 조금 맞추면 한 피드처럼 이어져요';
+    }
+    lineEl.innerHTML = '기존 ' + esc(cfg.name) + ' 피드 ' + base.n + '장 평균보다 색온도 <b>' + uvSigned(dT) + '</b>(' + tempWord(up.warm) + ' ' + up.warm.toFixed(1) + ' vs ' + tempWord(base.warm) + ' ' + base.warm.toFixed(1) + ') · 밝기 <b>' + uvSigned(dB,'%') + '</b>(' + up.bright.toFixed(0) + '% vs ' + base.bright.toFixed(0) + '%) · 채도 <b>' + uvSigned(dS,'%') + '</b>(' + up.sat.toFixed(0) + '% vs ' + base.sat.toFixed(0) + '%) — ' + verdict;
+    const chip = (k, v, d, cls) => '<div class="uv-chip"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="d ' + (cls||'') + '">' + d + '</div></div>';
+    const vs = ' <span style="color:#a99bc4;font-weight:700">vs</span> ';
+    chipsEl.innerHTML =
+      chip('색온도 (따뜻함 지수)', up.warm.toFixed(1) + vs + base.warm.toFixed(1), uvSigned(dT) + ' · ' + tempWord(up.warm), up.warm >= 2 ? 'warm' : up.warm <= -2 ? 'cool' : '') +
+      chip('밝기', up.bright.toFixed(0) + '%' + vs + base.bright.toFixed(0) + '%', uvSigned(dB,'%') + ' · ' + (dB > 5 ? '더 밝음' : dB < -5 ? '더 어두움' : '비슷'), '') +
+      chip('채도', up.sat.toFixed(0) + '%' + vs + base.sat.toFixed(0) + '%', uvSigned(dS,'%') + ' · ' + (dS > 4 ? '더 선명' : dS < -4 ? '더 차분' : '비슷'), '');
+  }
+
+  function uvRenderCropInfo(){
+    const sum = $('#uvCropSummary'), wl = $('#uvWarnList');
+    if (!uv.img){
+      sum.className = 'uv-crop-summary';
+      sum.innerHTML = '사진을 고르면 3:4 피드 기준으로 잘리는 영역을 계산해 드려요.';
+      wl.innerHTML = ''; return;
+    }
+    const r = uv.risk, g = r.geom, iw = uv.w, ih = uv.h;
+    const ratioLabel = uvRatioLabel(iw, ih);
+    let html = '';
+    if (g.axis === 'none'){
+      html = '원본 <b>' + iw + '×' + ih + ' (' + ratioLabel + ')</b> → 3:4 피드와 비율이 같아 <b>잘리는 영역이 없어요</b>';
+    } else if (g.axis === 'v'){
+      html = '원본 <b>' + iw + '×' + ih + ' (' + ratioLabel + ')</b> → 3:4 크롭 시 <b>위 ' + uvFmtPct(g.a) + ' (' + Math.round(g.a*ih) + 'px) · 아래 ' + uvFmtPct(g.b) + ' (' + Math.round(g.b*ih) + 'px)</b> 잘림 · 원본 세로의 ' + uvFmtPct(g.over) + '가 잘려요';
+    } else {
+      html = '원본 <b>' + iw + '×' + ih + ' (' + ratioLabel + ')</b> → 3:4 크롭 시 <b>좌 ' + uvFmtPct(g.a) + ' (' + Math.round(g.a*iw) + 'px) · 우 ' + uvFmtPct(g.b) + ' (' + Math.round(g.b*iw) + 'px)</b> 잘림 · 가로형이라 좌우 위치(X)로 맞춰요';
+    }
+    sum.className = 'uv-crop-summary' + (r.warnAny ? ' alert' : '');
+    sum.innerHTML = html;
+    let w = '';
+    const posLabel = g.axis === 'h' ? '좌우 위치(X)' : '세로 위치(Y) 슬라이더';
+    if (r.warnText) w += '<div class="uv-warn"><span class="ico">⚠️</span><div><b>제목·글씨 잘림 위험</b> — 잘리는 영역에 고대비 글씨로 보이는 픽셀이 ' + r.textDens.toFixed(1) + '% 있어요 (전체 글씨성 픽셀의 ' + r.textContrib.toFixed(1) + '%가 잘림 영역에 있음). ' + posLabel + '나 <b>안 잘리는 위치 추천</b>을 눌러 보세요.</div></div>';
+    if (r.warnFace) w += '<div class="uv-warn"><span class="ico">⚠️</span><div><b>얼굴·피부 잘림 위험</b> — 잘리는 영역에 피부톤 영역이 ' + r.faceDens.toFixed(1) + '% 감지돼요 (전체 피부톤 영역의 ' + r.faceContrib.toFixed(1) + '%가 잘림 영역). ' + posLabel + '를 옮겨 보세요.</div></div>';
+    if (!r.warnAny){
+      if (g.axis === 'none') w = '<div class="uv-warn ok"><span class="ico">✅</span><div>3:4 비율과 같아 잘리는 영역이 없어요.</div></div>';
+      else w = '<div class="uv-warn ok"><span class="ico">✅</span><div>지금 위치(' + (g.axis === 'h' ? 'X ' + Math.round(uv.x) : 'Y ' + Math.round(uv.y)) + '%)에서는 글씨·얼굴 잘림 위험이 감지되지 않아요.</div></div>';
+    }
+    wl.innerHTML = w;
+  }
+
+  function uvRenderReelNote(){
+    const el = $('#uvReelNote');
+    if (!uv.img){ el.textContent = '하단 캡션·우측 좋아요/댓글 버튼 안전 영역 가이드 포함'; return; }
+    const g9 = uvCropGeom(uv.map.ratio, UV_FRAME_REEL, uv.y, uv.x);
+    if (g9.axis === 'none') el.textContent = '9:16 원본이라 릴스에서는 전체가 그대로 보여요 · 하단 캡션·우측 버튼 가이드 포함';
+    else if (g9.axis === 'v') el.textContent = '릴스 9:16 기준으론 위 ' + uvFmtPct(g9.a) + ' · 아래 ' + uvFmtPct(g9.b) + '가 잘려요';
+    else el.textContent = '릴스 9:16 기준으론 좌우 ' + uvFmtPct(g9.a) + ' · ' + uvFmtPct(g9.b) + '가 잘려요 — 세로 9:16 원본을 권해요';
+  }
+
+  function uvClearPreviews(){
+    ['#uvFeed', '#uvReel'].forEach(sel => {
+      const cv = $(sel), ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height);
+    });
+    const mv = $('#uvMapCanvas'); mv.width = 360; mv.height = 360; mv.getContext('2d').clearRect(0, 0, 360, 360);
+  }
+
+  function renderUvGrid(){
+    const cfg = UV_FEEDS[uv.acct];
+    $('#uvGridAcct').textContent = cfg.name;
+    $('#uvGridHint').textContent = uv.img ? '새 사진 1번 칸 + 최근 게시물 ' + cfg.count + '개' : '최근 게시물 ' + cfg.count + '개 · 새 사진은 1번 칸';
+    $('#uvProfileHead').innerHTML =
+      '<span class="uv-avatar ' + cfg.cls + '">' + cfg.emoji + '</span>' +
+      '<div><div class="uv-pname">' + esc(cfg.name) + '</div><div class="uv-pmeta">' + esc(cfg.label) + '</div></div>' +
+      '<div class="uv-pcounts"><div><b>' + cfg.posts + '</b>게시물</div><div><b>' + cfg.followers + '</b>팔로워</div><div><b>' + cfg.count + '</b>최근 표시</div></div>';
+    let html = '';
+    if (uv.img){
+      const risk = uv.risk && uv.risk.warnAny;
+      html += '<figure class="uv-cell uv-new' + (risk ? ' risk' : '') + '" aria-label="새 게시물 미리보기 1번 칸">' +
+        '<img src="' + uv.dataUrl + '" alt="새 게시물 미리보기" style="object-position:' + uv.x + '% ' + uv.y + '%">' +
+        '<span class="uv-cell-tag">NEW · 1번 칸</span>' + (risk ? '<span class="uv-cell-warn" title="잘림 위험">⚠</span>' : '') + '</figure>';
+    }
+    cfg.files.forEach((f, i) => {
+      html += '<figure class="uv-cell"><img src="' + f + '" alt="' + esc(cfg.name) + ' 최근 게시물 ' + (i+1) + '" loading="lazy" style="object-position:50% 50%">' +
+        '<span class="uv-cell-date">' + cfg.dates[i] + '</span></figure>';
+    });
+    $('#uvGrid').innerHTML = html;
+  }
+
+  function uvAfterPosition(){
+    if (!uv.img) return;
+    uv.risk = uvEvalRisk(uv.y, uv.x);
+    $('#uvY').value = uv.y; $('#uvYVal').textContent = Math.round(uv.y) + '%';
+    $('#uvX').value = uv.x; $('#uvXVal').textContent = Math.round(uv.x) + '%';
+    $('#uvFeedBadge').hidden = !uv.risk.warnAny;
+    uvDrawFeed(); uvDrawReel(); uvDrawMap();
+    uvRenderCropInfo(); uvRenderReelNote(); uvUpdateMood();
+    const cell = document.querySelector('#uvGrid .uv-new');
+    if (cell){
+      cell.classList.toggle('risk', uv.risk.warnAny);
+      const im = cell.querySelector('img'); if (im) im.style.objectPosition = uv.x + '% ' + uv.y + '%';
+      const old = cell.querySelector('.uv-cell-warn');
+      if (uv.risk.warnAny && !old){ const s = document.createElement('span'); s.className = 'uv-cell-warn'; s.title = '잘림 위험'; s.textContent = '⚠'; cell.appendChild(s); }
+      if (!uv.risk.warnAny && old) old.remove();
+    }
+  }
+
+  function uvRecommend(){
+    if (!uv.img) return;
+    const g0 = uvCropGeom(uv.map.ratio, UV_FRAME_FEED, uv.y, uv.x);
+    if (g0.axis === 'none'){ toast('3:4 비율과 같아 잘리는 영역이 없어요 — 지금 그대로가 최적이에요'); return; }
+    const axis = g0.axis;
+    const costs = [];
+    let bestCost = Infinity;
+    for (let p=0;p<=100;p+=2){
+      const r = axis === 'v' ? uvEvalRisk(p, uv.x) : uvEvalRisk(uv.y, p);
+      const cost = r.textContrib*1.0 + r.faceContrib*1.4 + r.edgeContrib*0.12;
+      costs.push({ p, cost });
+      if (cost < bestCost) bestCost = cost;
+    }
+    const thresh = bestCost + Math.max(0.35, bestCost*0.03 + 0.15);
+    let bestP = costs[0].p, bestRun = [], run = [];
+    costs.forEach(c => {
+      if (c.cost <= thresh){ run.push(c.p); if (run.length > bestRun.length) bestRun = run.slice(); }
+      else run = [];
+    });
+    if (bestRun.length) bestP = bestRun[Math.floor(bestRun.length/2)];
+    if (axis === 'v') uv.y = bestP; else uv.x = bestP;
+    uvAfterPosition();
+    const r2 = uv.risk;
+    const where = axis === 'v' ? '세로 위치 Y ' + Math.round(uv.y) + '%' : '좌우 위치 X ' + Math.round(uv.x) + '%';
+    toast('🪄 안 잘리는 위치 추천: ' + where + (r2.warnAny ? ' · 남은 경고는 아래에서 확인해 주세요' : ' ✨'));
+  }
+
+  function renderUpload(){
+    const has = !!uv.img;
+    $$('#uvAcct button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.uvAcct === uv.acct)));
+    $('#uvClear').hidden = !has;
+    $('#uvRec').disabled = !has; $('#uvReset').disabled = !has; $('#uvY').disabled = !has;
+    const fileinfo = $('#uvFileInfo');
+    if (has){
+      const sz = uv.size >= 1024*1024 ? (uv.size/1024/1024).toFixed(1) + 'MB' : Math.round(uv.size/1024) + 'KB';
+      fileinfo.textContent = uv.name + ' · ' + uv.w + '×' + uv.h + ' (' + uvRatioLabel(uv.w, uv.h) + ') · ' + sz;
+    } else fileinfo.textContent = '선택한 파일 없음 · 이 브라우저에서만 미리 봐요';
+    $('#uvY').value = uv.y; $('#uvYVal').textContent = Math.round(uv.y) + '%';
+    $('#uvX').value = uv.x; $('#uvXVal').textContent = Math.round(uv.x) + '%';
+    const gs = has ? uvCropGeom(uv.map.ratio, UV_FRAME_FEED, uv.y, uv.x) : { axis:'none' };
+    $('#uvXRow').hidden = !(has && gs.axis === 'h');
+    $('#uvFeedWrap').classList.toggle('uv-h', has && gs.axis === 'h');
+    $('#uvFeedEmpty').style.display = has ? 'none' : 'grid';
+    $('#uvReelEmpty').style.display = has ? 'none' : 'grid';
+    $('#uvMapEmpty').style.display = has ? 'none' : 'grid';
+    $('#uvFeedNewTag').hidden = !has;
+    if (has) uv.risk = uvEvalRisk(uv.y, uv.x);
+    else { uv.risk = null; uvClearPreviews(); }
+    $('#uvFeedBadge').hidden = !(has && uv.risk && uv.risk.warnAny);
+    uvDrawFeed(); uvDrawReel(); uvDrawMap();
+    uvRenderCropInfo(); uvRenderReelNote(); uvUpdateMood(); renderUvGrid();
+    const cfg = UV_FEEDS[uv.acct];
+    $('#uvMoodHint').textContent = cfg.name + ' 기존 피드 ' + cfg.count + '장 평균과 비교';
+    uvGetBaseline(uv.acct).then(() => { uvUpdateMood(); });
+  }
+
+  function uvPickFile(file){
+    if (!file) return;
+    if (!file.type || !file.type.startsWith('image/')){ toast('이미지 파일(JPG · PNG · WEBP)을 골라 주세요'); return; }
+    if (file.size > 30*1024*1024){ toast('30MB 이하 이미지로 골라 주세요'); return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        if (!img.naturalWidth || !img.naturalHeight){ toast('이미지를 읽을 수 없어요'); return; }
+        uv.img = img; uv.dataUrl = fr.result; uv.name = file.name; uv.size = file.size;
+        uv.w = img.naturalWidth; uv.h = img.naturalHeight; uv.y = 50; uv.x = 50;
+        uv.map = uvAnalyze(img);
+        renderUpload();
+        toast('3열 그리드 맨 앞 칸에 미리 놓았어요 ✨');
+      };
+      img.onerror = () => toast('이미지를 불러오지 못했어요');
+      img.src = fr.result;
+    };
+    fr.onerror = () => toast('파일을 읽지 못했어요');
+    fr.readAsDataURL(file);
+  }
+
+  function uvClear(){
+    uv.img = null; uv.dataUrl = ''; uv.name = ''; uv.size = 0; uv.w = 0; uv.h = 0;
+    uv.y = 50; uv.x = 50; uv.map = null; uv.risk = null; uv.stat = null;
+    const inp = $('#uvFile'); if (inp) inp.value = '';
+    renderUpload();
+  }
+
   /* ── 7. 내비게이션 ───────────────────────────────────── */
   function goTab(name){
     $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
@@ -1986,6 +2750,7 @@
         if (ta) autoGrow(ta);
       });
     }
+    if (name === 'upload') renderUpload();
   }
 
   /* ── 8. 모달 · 복사 ──────────────────────────────────── */
@@ -2111,6 +2876,13 @@
 
     const sAcct = t.closest('#stAcct button');
     if (sAcct){ setStudio('acct', sAcct.dataset.acct); return; }
+
+    const uvAcctBtn = t.closest('[data-uv-acct]');
+    if (uvAcctBtn){ uv.acct = uvAcctBtn.dataset.uvAcct; renderUpload(); return; }
+    if (t.closest('#uvPick')){ const f = $('#uvFile'); if (f) f.click(); return; }
+    if (t.closest('#uvClear')){ uvClear(); return; }
+    if (t.closest('#uvRec')){ uvRecommend(); return; }
+    if (t.closest('#uvReset')){ uv.y = 50; uv.x = 50; uvAfterPosition(); toast('가운데 위치로 되돌렸어요'); return; }
     const sFmt = t.closest('#stFormat button');
     if (sFmt){ setStudio('format', sFmt.dataset.format); return; }
     const sTopic = t.closest('#stTopic button');
@@ -2203,10 +2975,62 @@
     if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendMiniChat(); }
   });
 
+  /* ── 업로드 미리보기 이벤트 ── */
+  $('#uvFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) uvPickFile(f);
+    e.target.value = '';
+  });
+  $('#uvY').addEventListener('input', e => { uv.y = Number(e.target.value); uvAfterPosition(); });
+  $('#uvX').addEventListener('input', e => { uv.x = Number(e.target.value); uvAfterPosition(); });
+  const uvDrop = $('#uvDrop');
+  ['dragenter','dragover'].forEach(ev => uvDrop.addEventListener(ev, e => { e.preventDefault(); uvDrop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => uvDrop.addEventListener(ev, e => { e.preventDefault(); uvDrop.classList.remove('over'); }));
+  uvDrop.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) uvPickFile(f); });
+  const uvPanel = $('#panel-upload');
+  uvPanel.addEventListener('dragover', e => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') >= 0) e.preventDefault(); });
+  uvPanel.addEventListener('drop', e => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f){ e.preventDefault(); uvDrop.classList.remove('over'); uvPickFile(f); }
+  });
+  const uvFeedWrap = $('#uvFeedWrap');
+  uvFeedWrap.addEventListener('pointerdown', e => {
+    if (!uv.img) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const g = uvCropGeom(uv.map.ratio, UV_FRAME_FEED, uv.y, uv.x);
+    if (g.axis === 'none') return;
+    uv.drag = { id:e.pointerId, axis:g.axis, start:e.clientY, startX:e.clientX, y0:uv.y, x0:uv.x };
+    try{ uvFeedWrap.setPointerCapture(e.pointerId); }catch(err){}
+    e.preventDefault();
+  });
+  uvFeedWrap.addEventListener('pointermove', e => {
+    const dd = uv.drag; if (!dd || dd.id !== e.pointerId || !uv.img) return;
+    const rect = uvFeedWrap.getBoundingClientRect();
+    if (dd.axis === 'v'){
+      const dispH = rect.width / uv.map.ratio;
+      const overflowPx = Math.max(1, dispH - rect.height);
+      uv.y = Math.round(Math.min(100, Math.max(0, dd.y0 + (e.clientY - dd.start) / overflowPx * 100)));
+    } else {
+      const dispW = rect.height * uv.map.ratio;
+      const overflowPx = Math.max(1, dispW - rect.width);
+      uv.x = Math.round(Math.min(100, Math.max(0, dd.x0 + (e.clientX - dd.startX) / overflowPx * 100)));
+    }
+    uvAfterPosition();
+  });
+  const uvEndDrag = e => {
+    if (uv.drag && uv.drag.id === e.pointerId){
+      uv.drag = null;
+      try{ uvFeedWrap.releasePointerCapture(e.pointerId); }catch(err){}
+    }
+  };
+  uvFeedWrap.addEventListener('pointerup', uvEndDrag);
+  uvFeedWrap.addEventListener('pointercancel', uvEndDrag);
+
   /* ── 10. 시작 ────────────────────────────────────────── */
   async function boot(){
     loadLocal();
     renderAll();
+    renderUpload();
 
     if (lsGet(KEY.fbOff, false)) return;          // 사용자가 연결 해제를 고른 브라우저
     const savedCfg = lsGet(KEY.fb, null);
