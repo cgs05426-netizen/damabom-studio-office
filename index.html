@@ -1037,7 +1037,7 @@
 /* 체크리스트 */
 .cr-check{margin-top:12px;border:1px solid var(--line-2);border-radius:16px;background:#fcfaff;padding:12px 13px}
 .cr-check .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;color:#4b3a86;margin-bottom:6px;flex-wrap:wrap}
-.cr-check .prog{font-size:10px;font-weight:800;color:#8b7fae}
+.cr-check .cr-prog{font-size:10px;font-weight:800;color:#8b7fae;line-height:1.5;white-space:nowrap;flex:0 0 auto}
 .cr-citem{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;border-radius:10px;font-size:11.5px;color:#5b5276;line-height:1.6;text-align:left;background:transparent;border:0;font-family:inherit;cursor:pointer;width:100%}
 .cr-citem:hover{background:#f6f1ff}
 .cr-citem .bx{width:16px;height:16px;border-radius:5px;border:1.5px solid #cfc2ea;background:#fff;flex:0 0 auto;display:grid;place-items:center;margin-top:1px}
@@ -1100,7 +1100,7 @@
   .cr-studio-head .t{font-size:13px}
   .cc-ans{padding:11px 12px;font-size:11.5px}
   .cr-check .hd{flex-direction:column;align-items:flex-start;gap:2px}
-  .cr-check .prog{font-size:9.5px}
+  .cr-check .cr-prog{font-size:9.5px;white-space:normal}
   .cr-table-wrap{position:relative}
 }
 
@@ -2141,8 +2141,7 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
         { name:'이번 주 (P0)', tasks:[
           { id:'snap-01', text:'6칸 피드 예약 일정 확정 (①~⑥)', sub:'배치는 12/14 확정 · 게시 날짜만 정하면 돼요', tag:'P0', tagClass:'p0' },
           { id:'snap-02', text:'⑥ 냉장고 앞 부부 사진 확보', sub:'집 안 사진 1장 부족', tag:'P0', tagClass:'p0' },
-          { id:'snap-03', text:'#담아봄스냅 해시태그 노출 회복 추적', sub:'검색에 내 게시물 0건 → 태그 페이지 재확인', tag:'P0', tagClass:'p0' },
-          { id:'snap-04', text:'광고 결제·게재 주체 인증 확인', sub:'광고비 미결제 상태 · 게재 중단 위험', tag:'P0', tagClass:'p0' }
+          { id:'snap-03', text:'#담아봄스냅 해시태그 노출 회복 추적', sub:'검색에 내 게시물 0건 → 태그 페이지 재확인', tag:'P0', tagClass:'p0' }
         ]},
         { name:'정리', tasks:[
           { id:'snap-05', text:'하이라이트 수정본 스토리 고정', sub:'가격 v5 · 예약 v2 파일 전달 완료', tag:'진행', tagClass:'n' },
@@ -2150,7 +2149,8 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
         ]},
         { name:'완료', tasks:[
           { id:'snap-07', text:'6칸 피드 사진 구성·캡션 확정', sub:'12/14 대표님 확정', done:true, tag:'완료', tagClass:'' },
-          { id:'snap-08', text:'가격·예약 하이라이트 문구 수정', sub:'SNS 동의 -3만 / 블로그 후기 -2만', done:true, tag:'완료', tagClass:'' }
+          { id:'snap-08', text:'가격·예약 하이라이트 문구 수정', sub:'SNS 동의 -3만 / 블로그 후기 -2만', done:true, tag:'완료', tagClass:'' },
+          { id:'snap-04', text:'광고 결제 카드 자동결제 설정', sub:'광고비 카드 자동결제 설정 완료 (실제 청구 내역만 가끔 확인)', done:true, tag:'완료', tagClass:'' }
         ]}
       ]
     },
@@ -2161,9 +2161,9 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
       goal:'오픈 특가 <b>~1/31</b> · <b>2/1 인상</b> 전에 30일 캘린더 <b>주 3회 13회</b> 채우기',
       groups:[
         { name:'오늘 · 이번 주', tasks:[
-          { id:'first-01', text:'12/16 게시 구성 결정 (남은 7장)', sub:'추천 순서 3→1→2→4→5→6→7 · 1건 or 3건', tag:'P0', tagClass:'p0' },
-          { id:'first-02', text:'알림·DM 확인', sub:'오픈 첫날 문의 답장', tag:'오늘', tagClass:'n' },
-          { id:'first-03', text:'소개글 3안 중 선택', sub:'브랜드 균형형 · 특가 강조형 · 초간결형', tag:'선택', tagClass:'n' },
+          { id:'first-01', text:'오늘(12/16) 추가 사진 3건 최종 승인 후 게시', sub:'릴스 제외 · 4:5 크롭·색감 확인하고 승인', tag:'P0', tagClass:'p0' },
+          { id:'first-10', text:'오늘 밤 9시 반 어제(12/15) 3건 24시간 인사이트 확인', sub:'뮤즈와 함께 · 도달·저장·공유·프로필 방문', tag:'오늘', tagClass:'n' },
+          { id:'first-02', text:'알림·DM 확인', sub:'오픈 둘째 날 문의 답장', tag:'오늘', tagClass:'n' },
           { id:'first-04', text:'하이라이트에 후기 2장 추가', sub:'가격·예약·FAQ 3종은 이미 고정', tag:'진행', tagClass:'n' }
         ]},
         { name:'성장 목표', tasks:[
@@ -2172,8 +2172,9 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
           { id:'first-07', text:'벤치마킹 · 반응 좋은 게시물 · 뜨는 주제 정리', sub:'매일 오전 10시 브리핑에 반영', tag:'목표', tagClass:'goal' }
         ]},
         { name:'완료', tasks:[
-          { id:'first-08', text:'12/15 오픈 3건 게시', sub:'19:00 · 20:00 · 21:00 (신라스테이 천안)', done:true, tag:'완료', tagClass:'' },
-          { id:'first-09', text:'돌스냅 하이라이트 3종 고정', sub:'가격 · 예약 · FAQ', done:true, tag:'완료', tagClass:'' }
+          { id:'first-08', text:'12/15 오픈 3건 게시', sub:'20:04 · 20:05 · 21:00 (신라스테이 천안)', done:true, tag:'완료', tagClass:'' },
+          { id:'first-09', text:'돌스냅 하이라이트 3종 고정', sub:'가격 · 예약 · FAQ', done:true, tag:'완료', tagClass:'' },
+          { id:'first-03', text:'소개글 반영', sub:'12/16 아침 점검에서 반영 확인', done:true, tag:'완료', tagClass:'' }
         ]}
       ]
     }
@@ -4687,7 +4688,7 @@ function renderCrCheck(){
   const st = (CR.checks || {})[t.id] || {};
   const done = items.filter((_, i) => st[i]).length;
   el.innerHTML = `
-    <div class="hd"><span>✅ 적용 체크리스트</span><span class="prog">${done}/${items.length} 체크 · 새로고침해도 유지</span></div>
+    <div class="hd"><span>✅ 적용 체크리스트</span><span class="cr-prog">${done}/${items.length} 체크 · 새로고침해도 유지</span></div>
     ${items.map((txt, i) => `
       <button type="button" class="cr-citem ${st[i] ? 'on' : ''}" data-cr-check="${i}" aria-pressed="${!!st[i]}">
         <span class="bx"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M1.5 6.5l3 3 6-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
