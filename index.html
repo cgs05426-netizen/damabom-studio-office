@@ -614,7 +614,7 @@
   .uv-pmeta{font-size:11px;color:#8d84a3;font-weight:600;margin-top:1px}
   .uv-pcounts{display:flex;gap:13px;margin-left:auto;font-size:10px;color:#8d84a3;font-weight:700;text-align:center}
   .uv-pcounts b{display:block;font-size:12.5px;font-weight:900;color:#4b4265;font-variant-numeric:tabular-nums}
-  .uv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .uv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:660px;margin:0 auto}
   .uv-cell{position:relative;margin:0;aspect-ratio:3/4;border-radius:5px;overflow:hidden;background:#f2edf8}
   .uv-cell img{display:block;width:100%;height:100%;object-fit:cover}
   .uv-cell.uv-new{outline:3px solid #c07af0;outline-offset:-3px;z-index:1;box-shadow:0 6px 18px rgba(160,110,230,.35)}
@@ -646,7 +646,7 @@
   .uv-maprow{display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:14px;align-items:center;margin-top:16px;
     padding-top:14px;border-top:1px dashed var(--line-2)}
   .uv-map{position:relative;border-radius:14px;overflow:hidden;background:#f6f2fb;border:1px solid #eadff8;min-width:120px;display:grid;place-items:center}
-  .uv-map canvas{display:block;max-height:230px;width:auto;height:auto;max-width:100%}
+  .uv-map canvas{display:block;max-height:260px;width:auto;height:auto;max-width:100%}
   .uv-maplegend{font-size:11px;color:#7a6f96;font-weight:600;line-height:1.75}
   .uv-maplegend .lg{display:inline-flex;align-items:center;gap:5px;margin-right:10px;font-weight:800;white-space:nowrap}
   .uv-maplegend .sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:0 0 auto}
@@ -2315,17 +2315,19 @@
     base.edgeContrib = tot.edge > 0 ? (sA.edge+sB.edge)/tot.edge*100 : 0;
     base.textDens = bandPx > 0 ? (sA.text+sB.text)/bandPx*100 : 0;
     base.faceDens = bandPx > 0 ? (sA.face+sB.face)/bandPx*100 : 0;
-    const tC = g.axis === 'h' ? 10 : 8, tD = g.axis === 'h' ? 3 : 2.5;
+    const hAxis = g.axis === 'h';
+    const tC = hAxis ? 12 : 8, tD = hAxis ? 5 : 2.5;
     base.warnText = base.textContrib >= tC && base.textDens >= tD;
-    base.warnFace = (base.faceContrib >= 14 && base.faceDens >= 2.5) || base.faceDens >= 6;
+    base.warnFace = hAxis ? (base.faceContrib >= 25 && base.faceDens >= 6)
+      : ((base.faceContrib >= 14 && base.faceDens >= 2.5) || base.faceDens >= 6);
     base.warnAny = base.warnText || base.warnFace;
     const sideStat = s => {
       const tc = tot.text > 0 ? s.text/tot.text*100 : 0;
       const td = s.px > 0 ? s.text/s.px*100 : 0;
       const fc = tot.face > 0 ? s.face/tot.face*100 : 0;
       const fd = s.px > 0 ? s.face/s.px*100 : 0;
-      const textR = tc >= 5 && td >= 2.5;
-      const faceR = (fc >= 10 && fd >= 2.5) || fd >= 6;
+      const textR = hAxis ? (tc >= 8 && td >= 5) : (tc >= 5 && td >= 2.5);
+      const faceR = hAxis ? (fc >= 15 && fd >= 6) : ((fc >= 10 && fd >= 2.5) || fd >= 6);
       return { text:textR, face:faceR, any:textR || faceR };
     };
     if (g.axis === 'v'){ base.sides.top = sideStat(sA); base.sides.bottom = sideStat(sB); }
@@ -3032,6 +3034,8 @@
     loadLocal();
     renderAll();
     renderUpload();
+    const hashTab = (location.hash || '').replace('#','');
+    if (hashTab && document.getElementById('panel-' + hashTab)) goTab(hashTab);
 
     if (lsGet(KEY.fbOff, false)) return;          // 사용자가 연결 해제를 고른 브라우저
     const savedCfg = lsGet(KEY.fb, null);
