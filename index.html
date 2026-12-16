@@ -2936,8 +2936,14 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
       dates:['12/15','12/15','12/15'] }
   };
   const UV_FRAME_FEED = 0.75, UV_FRAME_REEL = 9/16;
-  const uv = { acct:'snap', img:null, dataUrl:'', name:'', size:0, w:0, h:0, y:50, x:50,
-    map:null, risk:null, stat:null, baselines:{}, basePromises:{}, drag:null };
+  /* 계정별 독립 상태 — 계정을 바꾸면 uv가 그 계정의 상태를 가리킨다 (사진·Y/X·잘림 분석·색감 진단 공유 금지) */
+  function uvNewState(acct){
+    return { acct:acct, img:null, dataUrl:'', name:'', size:0, w:0, h:0, y:50, x:50,
+      map:null, risk:null, stat:null, drag:null };
+  }
+  const UV_STATES = { snap: uvNewState('snap'), first: uvNewState('first') };
+  let uv = UV_STATES.snap;
+  const UV_BASELINES = { cache:{}, promises:{} };   // 계정별 기존 피드 색감 평균은 두 계정이 함께 쓴다
 
   function uvGcd(a,b){ a=Math.abs(Math.round(a)); b=Math.abs(Math.round(b)); while(b){ const t=a%b; a=b; b=t; } return a||1; }
   function uvRatioLabel(w,h){
@@ -3249,10 +3255,10 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
   }
 
   function uvGetBaseline(acct){
-    if (uv.baselines[acct]) return Promise.resolve(uv.baselines[acct]);
-    if (!uv.basePromises[acct]){
+    if (UV_BASELINES.cache[acct]) return Promise.resolve(UV_BASELINES.cache[acct]);
+    if (!UV_BASELINES.promises[acct]){
       const files = UV_FEEDS[acct].files;
-      uv.basePromises[acct] = Promise.all(files.map(src => new Promise(res => {
+      UV_BASELINES.promises[acct] = Promise.all(files.map(src => new Promise(res => {
         const im = new Image();
         im.onload = () => { try{ res(uvCalcStat(im, 50, 50)); }catch(e){ res(null); } };
         im.onerror = () => res(null);
@@ -3262,11 +3268,11 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
         const avg = { warm:0, bright:0, sat:0, n:ok.length };
         ok.forEach(s => { avg.warm += s.warm; avg.bright += s.bright; avg.sat += s.sat; });
         if (avg.n){ avg.warm/=avg.n; avg.bright/=avg.n; avg.sat/=avg.n; }
-        uv.baselines[acct] = avg;
+        UV_BASELINES.cache[acct] = avg;
         return avg;
       });
     }
-    return uv.basePromises[acct];
+    return UV_BASELINES.promises[acct];
   }
 
   function uvUpdateMood(){
@@ -3277,7 +3283,7 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
       chipsEl.innerHTML = ''; return;
     }
     const up = uvCalcStat(uv.img, uv.x, uv.y); uv.stat = up;
-    const base = uv.baselines[uv.acct];
+    const base = UV_BASELINES.cache[uv.acct];
     if (!base || !base.n){
       lineEl.textContent = cfg.name + ' 기존 피드 색감을 불러오는 중이에요…';
       chipsEl.innerHTML = ''; return;
@@ -3475,14 +3481,16 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
     if (!file) return;
     if (!file.type || !file.type.startsWith('image/')){ toast('이미지 파일(JPG · PNG · WEBP)을 골라 주세요'); return; }
     if (file.size > 30*1024*1024){ toast('30MB 이하 이미지로 골라 주세요'); return; }
+    const st = uv;                       // 읽는 동안 계정을 바꿔도 처음 고른 계정으로 들어간다
     const fr = new FileReader();
     fr.onload = () => {
       const img = new Image();
       img.onload = () => {
         if (!img.naturalWidth || !img.naturalHeight){ toast('이미지를 읽을 수 없어요'); return; }
-        uv.img = img; uv.dataUrl = fr.result; uv.name = file.name; uv.size = file.size;
-        uv.w = img.naturalWidth; uv.h = img.naturalHeight; uv.y = 50; uv.x = 50;
-        uv.map = uvAnalyze(img);
+        st.img = img; st.dataUrl = fr.result; st.name = file.name; st.size = file.size;
+        st.w = img.naturalWidth; st.h = img.naturalHeight; st.y = 50; st.x = 50;
+        st.map = uvAnalyze(img);
+        if (st !== uv){ toast(UV_FEEDS[st.acct].name + ' 쪽에만 넣었어요 — 그 계정을 누르면 보여요'); return; }
         renderUpload();
         toast(UV_FEEDS[uv.acct].pinned ? '3열 그리드 고정 다음 칸에 미리 놓았어요 ✨' : '3열 그리드 맨 앞 칸에 미리 놓았어요 ✨');
       };
@@ -3495,7 +3503,7 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
 
   function uvClear(){
     uv.img = null; uv.dataUrl = ''; uv.name = ''; uv.size = 0; uv.w = 0; uv.h = 0;
-    uv.y = 50; uv.x = 50; uv.map = null; uv.risk = null; uv.stat = null;
+    uv.y = 50; uv.x = 50; uv.map = null; uv.risk = null; uv.stat = null; uv.drag = null;
     const inp = $('#uvFile'); if (inp) inp.value = '';
     renderUpload();
   }
@@ -3719,7 +3727,7 @@ office/carousels/meta       갱신 주기·기준일
     if (sAcct){ setStudio('acct', sAcct.dataset.acct); return; }
 
     const uvAcctBtn = t.closest('[data-uv-acct]');
-    if (uvAcctBtn){ uv.acct = uvAcctBtn.dataset.uvAcct; renderUpload(); return; }
+    if (uvAcctBtn){ const a = uvAcctBtn.dataset.uvAcct; if (UV_STATES[a]) uv = UV_STATES[a]; renderUpload(); return; }
     if (t.closest('#uvPick')){ const f = $('#uvFile'); if (f) f.click(); return; }
     if (t.closest('#uvClear')){ uvClear(); return; }
     if (t.closest('#uvRec')){ uvRecommend(); return; }
