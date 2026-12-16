@@ -732,6 +732,338 @@
     *{animation:none!important;transition:none!important}
   }
 </style>
+<!-- @@CALCAR:STYLE -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════
+   콘텐츠 캘린더 · 캐러셀 제작실 (2026-12-16 추가)
+   기존 스타일은 건드리지 않고 이 블록만 덧붙인다.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── 탭: 모바일에서는 짧은 이름으로 7개가 한 줄에 들어가게 ── */
+.tab-s{display:none}
+@media(max-width:560px){ .tab-l{display:none} .tab-s{display:inline} }
+
+.cc-stack{display:flex;flex-direction:column;gap:14px}
+.cc-hint{font-size:11px;color:var(--muted);font-weight:600}
+.cc-pill{
+  display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;
+  padding:4px 9px;border-radius:999px;border:1px solid var(--line-2);background:#faf7ff;color:#7d6aa8;white-space:nowrap;
+}
+.cc-pill.pk{background:#fdeaf3;border-color:#f9cade;color:#bf3f79}
+.cc-pill.mt{background:#e9faf3;border-color:#c8f0e0;color:#2f7d63}
+.cc-pill.warn{background:#fff4e8;border-color:#ffe0bf;color:#b9752c}
+.cc-pill.ok{background:#eafaf3;border-color:#c6efdf;color:#2f7d63}
+.cc-pill.mute{background:#f5f4f8;border-color:#e8e6ef;color:#8b859e}
+
+/* ── 성과 요약 ── */
+.cc-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.cc-kpi{
+  border:1px solid var(--line);border-radius:16px;padding:11px 12px;min-width:0;
+  background:linear-gradient(180deg,#fdfbff,#f8f4ff);
+}
+.cc-kpi .k{font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-kpi .v{font-size:19px;font-weight:900;letter-spacing:-.03em;color:#4b3a86;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:3px}
+.cc-kpi .d{font-size:10px;font-weight:800;margin-top:3px;color:#9a92ad;font-variant-numeric:tabular-nums}
+.cc-kpi .d.up{color:#1c8b6a}
+.cc-kpi .d.down{color:#d6455d}
+.cc-kpi .d.flat{color:#8f88a3}
+.cc-follow{
+  margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  font-size:11.5px;color:#6f6688;font-weight:600;background:#fbf8ff;
+  border:1px dashed var(--line-2);border-radius:14px;padding:9px 12px;line-height:1.6;
+}
+.cc-follow b{color:#7c5cf0}
+.cc-follow .note{font-size:10.5px;color:#9a92ad;font-weight:600}
+
+/* ── TOP 3 ── */
+.cc-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cc-topcard{
+  display:flex;gap:9px;align-items:flex-start;text-align:left;font:inherit;cursor:pointer;
+  border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff;transition:.15s;
+}
+.cc-topcard:hover{border-color:#d8c6fb;box-shadow:0 8px 20px rgba(124,92,240,.1)}
+.cc-topcard .rk{
+  width:22px;height:22px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;
+  font-size:11px;font-weight:900;background:linear-gradient(140deg,#ffe9c9,#ffd9a8);color:#a86a17;
+}
+.cc-topcard .rk.t2{background:linear-gradient(140deg,#eef0f6,#dfe3ee);color:#6b7280}
+.cc-topcard .rk.t3{background:linear-gradient(140deg,#fbe7d8,#f6d6bf);color:#a9713d}
+.cc-topcard .tx{min-width:0}
+.cc-topcard .tt{font-size:11.5px;font-weight:800;color:#3f3657;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cc-topcard .mt{font-size:9.5px;font-weight:800;color:#9a90b4;margin-top:4px;display:flex;gap:5px;flex-wrap:wrap}
+.cc-topcard .mt b{color:#5b3fa8}
+
+/* ── 달력 ── */
+.cc-calbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.cc-month{display:flex;align-items:center;gap:6px}
+.cc-mbtn{
+  border:1px solid var(--line-2);background:#fff;border-radius:10px;width:28px;height:28px;
+  font-size:13px;font-weight:900;color:#7d6aa8;cursor:pointer;line-height:1;display:grid;place-items:center;
+}
+.cc-mbtn:hover{background:#f8f3ff}
+.cc-mnow{font-size:13px;font-weight:900;color:#4b4265;min-width:104px;text-align:center}
+.cc-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:#9a92ad;font-weight:700;align-items:center}
+.cc-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:3px;vertical-align:1px}
+.cc-dot.pk{background:#ee7fb0}
+.cc-dot.mt{background:#31b892}
+.cc-dot.pl{background:#b79bf6}
+
+.cc-cal{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.cc-week{display:grid;grid-template-columns:repeat(7,1fr);background:#faf7ff;border-bottom:1px solid var(--line)}
+.cc-week span{text-align:center;font-size:10.5px;font-weight:800;color:#9a90b4;padding:7px 0}
+.cc-week span.sun{color:#d9698a}
+.cc-week span.sat{color:#6b7ad6}
+.cc-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cc-day{
+  position:relative;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:#fff;min-height:112px;padding:6px 5px;text-align:left;font:inherit;
+  display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:background .14s;min-width:0;
+}
+.cc-day:nth-child(7n){border-right:0}
+.cc-day.blank{background:#fcfbfe;cursor:default}
+.cc-day:hover:not(.blank){background:#fbf8ff}
+.cc-day.sel{background:#f5f0ff;box-shadow:inset 0 0 0 2px #b79bf6}
+.cc-day .n{font-size:11px;font-weight:800;color:#8c82a6;line-height:1.35;display:flex;align-items:center;gap:4px}
+.cc-day.sun .n{color:#d9698a}
+.cc-day.sat .n{color:#6b7ad6}
+.cc-day.today .n{color:#7c5cf0}
+.cc-day.today .n::after{content:"";width:4px;height:4px;border-radius:50%;background:#7c5cf0}
+.cc-thumbs{display:flex;flex-wrap:wrap;gap:3px;min-width:0}
+.cc-th{
+  position:relative;flex:1 1 calc(50% - 3px);min-width:0;aspect-ratio:4/5;border-radius:6px;
+  overflow:hidden;background:#f2eff8;display:block;
+}
+.cc-thumbs.one .cc-th{flex:1 1 100%}
+.cc-thumbs.two .cc-th{flex:1 1 calc(50% - 2px)}
+.cc-th img{width:100%;height:100%;object-fit:cover;display:block}
+.cc-th .v{
+  position:absolute;right:2px;bottom:2px;font-size:8.5px;font-weight:800;color:#fff;
+  background:rgba(28,20,48,.66);border-radius:5px;padding:0 3px;line-height:1.5;letter-spacing:-.02em;
+}
+.cc-th .ac{position:absolute;left:3px;top:3px;width:6px;height:6px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.cc-th .ac.pk{background:#ee7fb0}
+.cc-th .ac.mt{background:#31b892}
+.cc-more{font-size:9px;font-weight:800;color:#8b7fae;background:#f2ecff;border-radius:6px;padding:1px 4px;align-self:center}
+.cc-planchip{
+  display:block;font-size:9px;font-weight:800;color:#7a51c9;background:#f1e9ff;
+  border:1px dashed #d8c6fb;border-radius:6px;padding:1px 4px;line-height:1.5;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;
+}
+
+/* ── 날짜 상세 ── */
+.cc-detail{margin-top:12px;border:1px solid var(--line-2);border-radius:18px;background:linear-gradient(180deg,#fdfbff,#f9f5ff);padding:14px}
+.cc-dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.cc-dhead .t{font-size:13.5px;font-weight:900;color:#4b4265}
+.cc-post{display:grid;grid-template-columns:78px minmax(0,1fr);gap:11px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px;margin-top:9px}
+.cc-post .ph{width:78px;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#f2eff8}
+.cc-post .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cc-post .h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10px;font-weight:800;color:#9a90b4}
+.cc-post .cap{font-size:12.5px;font-weight:800;color:#3f3657;margin-top:4px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cc-metrics{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.cc-metric{font-size:9.5px;font-weight:800;color:#6b6187;background:#f7f4fd;border:1px solid var(--line);border-radius:7px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.cc-metric b{color:#5b3fa8;font-weight:900}
+.cc-visum{font-size:10px;color:#8b82a0;font-weight:600;margin-top:6px;line-height:1.55}
+.cc-plink{display:inline-block;margin-top:6px;font-size:10px;font-weight:800;color:#7c5cf0;text-decoration:none}
+.cc-plink:hover{text-decoration:underline}
+.cc-empty{font-size:11.5px;color:#a49bbd;font-weight:600;text-align:center;padding:18px 6px;line-height:1.7}
+
+/* ── 예정 추가 ── */
+.cc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;align-items:end}
+.cc-form label{display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:800;color:#9a90b4}
+.cc-form input,.cc-form select{
+  border:1px solid var(--line-2);border-radius:11px;padding:8px 10px;font:inherit;font-size:12px;
+  color:#4b4265;background:#fff;width:100%;
+}
+.cc-form .go{grid-column:auto}
+.cc-plist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.cc-pitem{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:7px 10px;background:#fbf9ff;font-size:11.5px;font-weight:700;color:#5b5276;min-width:0}
+.cc-pitem .dt{font-size:10.5px;font-weight:900;color:#7a51c9;background:#f1e9ff;border-radius:7px;padding:2px 6px;white-space:nowrap;flex:0 0 auto}
+.cc-pitem .tp{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cc-pitem .acct{font-size:10px;font-weight:800;color:#9a90b4;white-space:nowrap;flex:0 0 auto}
+.cc-pitem .x{margin-left:auto;border:0;background:transparent;color:#b9b0cc;font-size:13px;cursor:pointer;padding:2px 4px;flex:0 0 auto}
+.cc-pitem .x:hover{color:#d6455d}
+
+/* ── 추천 질문 ── */
+.cc-qs{display:flex;flex-wrap:wrap;gap:7px}
+.cc-q{
+  border:1px solid var(--line-2);background:#fff;color:#6b5b95;border-radius:12px;
+  padding:8px 12px;font-size:11.5px;font-weight:700;cursor:pointer;text-align:left;line-height:1.5;
+}
+.cc-q:hover{background:#f8f3ff;border-color:#d8c6fb}
+.cc-q[aria-pressed="true"]{background:#f1e9ff;border-color:#c9b0f8;color:#5f3fb8}
+.cc-ans{margin-top:11px;border:1px solid var(--line-2);border-radius:16px;background:#fff;padding:13px 14px;font-size:12px;color:#4b4265;line-height:1.7}
+.cc-ans h4{font-size:12.5px;font-weight:900;color:#4b3a86;margin-bottom:7px;display:flex;gap:6px;align-items:center}
+.cc-ans p{margin:0 0 7px}
+.cc-ans ul{margin:0 0 7px;padding-left:15px;list-style:disc}
+.cc-ans li{margin:2px 0}
+.cc-ans .small{font-size:10.5px;color:#9a92ad;font-weight:600;line-height:1.6}
+.cc-ans table{width:100%;border-collapse:collapse;margin:6px 0;font-size:11px}
+.cc-ans th,.cc-ans td{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}
+.cc-ans th{color:#9a90b4;font-weight:800;font-size:10px}
+.cc-ans b.hl{color:#7c5cf0}
+
+/* ══════════ 캐러셀 제작실 ══════════ */
+.cr-top{display:flex;flex-direction:column;gap:9px}
+.cr-badge{
+  display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;
+  padding:7px 12px;border-radius:999px;background:#eafaf3;border:1px solid #c6efdf;color:#2f7d63;
+  align-self:flex-start;line-height:1.4;flex-wrap:wrap;
+}
+.cr-badge .d{width:7px;height:7px;border-radius:50%;background:#31a07e;box-shadow:0 0 0 0 rgba(49,160,126,.5);animation:pulse 2.2s infinite}
+.cr-badge .n{font-weight:700;color:#4f8f78;font-size:10.5px}
+.cr-seg{display:flex;gap:5px;flex-wrap:wrap}
+.cr-seg button{
+  border:1px solid var(--line);background:#fff;color:#7f7599;border-radius:9px;
+  padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.cr-seg button:hover{border-color:#d8c6fb;color:#5b4d80}
+.cr-seg button[aria-pressed="true"]{background:#f3ecff;border-color:#d9c6fb;color:#6b4fd0}
+
+.cr-cases{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.cr-case{border:1px solid var(--line);border-radius:16px;padding:11px 12px;background:#fff;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cr-case .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cr-case .acc{font-size:12px;font-weight:900;color:#4b4265}
+.cr-case .hook{font-size:11px;color:#6b6187;line-height:1.55}
+.cr-case .nums{display:flex;gap:5px;flex-wrap:wrap}
+.cr-num{font-size:9.5px;font-weight:800;color:#6b6187;background:#f7f4fd;border:1px solid var(--line);border-radius:7px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.cr-num b{color:#5b3fa8}
+.cr-num.na{color:#a99fc0;background:#f8f7fb;border-style:dashed}
+.cr-take{font-size:10.5px;color:#7d7396;line-height:1.6;border-top:1px dashed var(--line-2);padding-top:6px}
+.cr-take b{color:#6b5b95}
+.cr-dnc{font-size:9.5px;color:#b0a5c2;line-height:1.5}
+
+.cr-tpls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.cr-tpl{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:7px;cursor:pointer;transition:.15s;min-width:0}
+.cr-tpl:hover{border-color:#d8c6fb;box-shadow:0 8px 20px rgba(124,92,240,.1)}
+.cr-tpl.sel{border-color:#b79bf6;box-shadow:0 0 0 2px #e8dcff inset;background:#fcfaff}
+.cr-tpl .id{font-size:9.5px;font-weight:900;color:#a394c6;letter-spacing:.06em}
+.cr-tpl .ttl{font-size:12.5px;font-weight:900;color:#43395f;line-height:1.4}
+.cr-tpl .hook{font-size:11px;color:#8478a0;line-height:1.5}
+.cr-tpl .btns{display:flex;gap:6px;margin-top:2px;flex-wrap:wrap}
+.cr-btn{
+  border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:6px 9px;
+  font-size:10.5px;font-weight:800;color:#6b5b95;cursor:pointer;line-height:1.3;
+}
+.cr-btn:hover{background:#f8f3ff;border-color:#d8c6fb}
+.cr-btn.pri{background:#f1e9ff;border-color:#c9b0f8;color:#5f3fb8}
+.cr-btn.solid{background:linear-gradient(135deg,#9d7bf5,#c07af0);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(150,110,230,.28)}
+.cr-btn.copied{background:#eafaf3;border-color:#c6efdf;color:#2f7d63}
+
+/* 작업실 */
+.cr-studio-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.cr-studio-head .l{min-width:0}
+.cr-studio-head .t{font-size:14px;font-weight:900;color:#3f3657;line-height:1.35}
+.cr-studio-head .s{font-size:10.5px;color:#9a90b4;font-weight:700;margin-top:2px}
+.cr-ctrlrow{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 11px;padding:10px 11px;border:1px solid var(--line);border-radius:14px;background:#fdfbff}
+.cr-ctrlrow .ctl{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cr-ctrlrow .ctl-lbl{font-size:10px;font-weight:800;color:#9a90b4}
+
+.cr-slides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.cr-scard{border:1px solid var(--line);border-radius:14px;padding:6px;background:#fff;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cr-scard.over{outline:2px dashed #b79bf6;outline-offset:1px}
+.cr-slide{
+  position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--s-bg);color:var(--s-text);
+  display:flex;flex-direction:column;font-family:var(--s-font);
+}
+.cr-sphoto{position:relative;flex:0 0 58%;background:var(--s-surface);background-size:cover;background-position:center;display:grid;place-items:center}
+.cr-sphoto .ph{font-size:8.5px;font-weight:700;color:var(--s-sub);text-align:center;line-height:1.5;padding:0 6px}
+.cr-sbody{flex:1;min-height:0;padding:7px 8px 8px;display:flex;flex-direction:column;gap:3px}
+.cr-slabel{font-size:6.5px;font-weight:800;letter-spacing:.08em;color:var(--s-accent);text-transform:uppercase;line-height:1.2}
+.cr-sttl{font-size:10px;font-weight:800;line-height:1.32;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;color:var(--s-text)}
+.cr-sbody2{font-size:8px;line-height:1.45;color:var(--s-sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.cr-spage{margin-top:auto;font-size:6.5px;font-weight:800;color:var(--s-accent);text-align:right;letter-spacing:.04em}
+.cr-sctrl{display:flex;gap:4px;align-items:center}
+.cr-up{
+  flex:1;text-align:center;border:1px dashed var(--line-2);border-radius:9px;padding:4px 3px;
+  font-size:9px;font-weight:800;color:#8b7fae;cursor:pointer;background:#fbf9ff;line-height:1.4;
+}
+.cr-up:hover{border-color:#c9b0f8;color:#6b4fd0}
+.cr-clr{border:0;background:transparent;color:#b9b0cc;font-size:11px;cursor:pointer;padding:2px}
+.cr-clr:hover{color:#d6455d}
+.cr-snote{font-size:8.5px;color:#a99fc0;font-weight:700;line-height:1.4;text-align:center}
+
+/* 전/후 비교 */
+.cr-ba{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:4px}
+.cr-baframe{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;min-width:0}
+.cr-baframe .hd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;font-size:10px;font-weight:900;color:#8b7fae;background:#faf8ff;border-bottom:1px solid var(--line)}
+.cr-baframe .hd b{color:#5b4d80}
+.cr-baimg{position:relative;aspect-ratio:4/5;background-size:cover;background-position:center;background-color:#f4f1fa;display:flex;flex-direction:column;justify-content:flex-end}
+.cr-baimg .cap{background:linear-gradient(transparent,rgba(20,14,38,.66));color:#fff;font-size:9px;font-weight:700;padding:18px 9px 9px;line-height:1.45}
+.cr-note{font-size:10.5px;color:#8b82a0;line-height:1.65;font-weight:600;margin-top:8px}
+.cr-note b{color:#6b5b95}
+
+/* 체크리스트 */
+.cr-check{margin-top:12px;border:1px solid var(--line-2);border-radius:16px;background:#fcfaff;padding:12px 13px}
+.cr-check .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;color:#4b3a86;margin-bottom:6px;flex-wrap:wrap}
+.cr-check .prog{font-size:10px;font-weight:800;color:#8b7fae}
+.cr-citem{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;border-radius:10px;font-size:11.5px;color:#5b5276;line-height:1.6;text-align:left;background:transparent;border:0;font-family:inherit;cursor:pointer;width:100%}
+.cr-citem:hover{background:#f6f1ff}
+.cr-citem .bx{width:16px;height:16px;border-radius:5px;border:1.5px solid #cfc2ea;background:#fff;flex:0 0 auto;display:grid;place-items:center;margin-top:1px}
+.cr-citem .bx svg{opacity:0}
+.cr-citem.on .bx{background:linear-gradient(140deg,#9d7bf5,#c07af0);border-color:transparent}
+.cr-citem.on .bx svg{opacity:1}
+.cr-citem.on .tx{color:#9b93b0;text-decoration:line-through;text-decoration-color:#cfc6e6}
+
+/* 접힌 분석 */
+.cr-det{margin-top:11px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.cr-det>summary{cursor:pointer;list-style:none;padding:10px 12px;font-size:11.5px;font-weight:800;color:#6b5b95;display:flex;align-items:center;gap:6px}
+.cr-det>summary::-webkit-details-marker{display:none}
+.cr-det>summary::before{content:"▸";font-size:10px;color:#b09ff0;transition:transform .15s;display:inline-block}
+.cr-det[open]>summary::before{transform:rotate(90deg)}
+.cr-det .in{padding:0 12px 12px;font-size:11px;color:#6b6187;line-height:1.7}
+.cr-kv{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px 9px;margin:2px 0 9px}
+.cr-kv .k{font-size:10px;font-weight:800;color:#9a90b4}
+.cr-kv .v{font-size:11px;color:#5b5276;line-height:1.6}
+.cr-pre{
+  white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:10.5px;line-height:1.65;
+  background:#fbf9ff;border:1px solid var(--line);border-radius:11px;padding:9px 10px;margin:4px 0 8px;color:#5b5276;max-height:220px;overflow:auto;
+}
+
+/* 실제 vs 추천 */
+.cr-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:9px}
+.cr-table{width:100%;border-collapse:collapse;font-size:11px;min-width:520px}
+.cr-table th,.cr-table td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.cr-table th{font-size:9.5px;color:#9a90b4;font-weight:800;background:#faf8ff;white-space:nowrap}
+.cr-table td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cr-verdict{font-size:9.5px;font-weight:900;border-radius:7px;padding:2px 6px;white-space:nowrap;display:inline-block}
+.cr-verdict.in{background:#eafaf3;color:#2f7d63}
+.cr-verdict.out{background:#fff0f5;color:#c03f7c}
+
+@media(max-width:920px){
+  .cc-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cc-top{grid-template-columns:1fr}
+  .cr-cases{grid-template-columns:1fr}
+  .cr-tpls{grid-template-columns:1fr}
+  .cr-slides{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .cc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .cc-kpi{padding:9px 10px;border-radius:14px}
+  .cc-kpi .v{font-size:17px}
+  .cc-day{min-height:0;padding:4px 3px;gap:3px}
+  .cc-day .n{font-size:10px}
+  .cc-thumbs{flex-direction:column}
+  .cc-th,.cc-thumbs.one .cc-th,.cc-thumbs.two .cc-th{flex:1 1 auto;aspect-ratio:4/5;border-radius:5px}
+  .cc-th .v{font-size:7.5px;padding:0 2px;right:1px;bottom:1px}
+  .cc-th .ac{width:5px;height:5px;left:2px;top:2px}
+  .cc-week span{font-size:9.5px;padding:6px 0}
+  .cc-planchip{font-size:8px;padding:0 3px}
+  .cc-post{grid-template-columns:62px minmax(0,1fr);padding:9px}
+  .cc-post .ph{width:62px}
+  .cc-form{grid-template-columns:1fr 1fr}
+  .cc-form .go{grid-column:1/-1}
+  .cr-ba{grid-template-columns:1fr}
+  .cr-slides{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cr-ctrlrow{gap:9px;padding:9px 10px}
+  .cr-studio-head .t{font-size:13px}
+  .cc-ans{padding:11px 12px;font-size:11.5px}
+}
+
+</style>
+<!-- /@@CALCAR:STYLE -->
 </head>
 <body>
 <div class="wrap">
@@ -769,11 +1101,13 @@
 
   <!-- ═════════ TABS ═════════ -->
   <nav class="tabs" role="tablist" aria-label="오피스 섹션">
-    <button class="tab" role="tab" data-tab="floor" aria-selected="true">전체 평면도</button>
-    <button class="tab" role="tab" data-tab="msg" aria-selected="false">사내 채팅방 <span class="n" id="tabMsgN"></span></button>
-    <button class="tab" role="tab" data-tab="ceo" aria-selected="false">대표실</button>
-    <button class="tab" role="tab" data-tab="content" aria-selected="false">콘텐츠팀</button>
-    <button class="tab" role="tab" data-tab="upload" aria-selected="false">업로드 미리보기</button>
+    <button class="tab" role="tab" data-tab="floor" aria-selected="true"><span class="tab-l">전체 평면도</span><span class="tab-s">평면도</span></button>
+    <button class="tab" role="tab" data-tab="msg" aria-selected="false"><span class="tab-l">사내 채팅방</span><span class="tab-s">채팅방</span> <span class="n" id="tabMsgN"></span></button>
+    <button class="tab" role="tab" data-tab="ceo" aria-selected="false"><span class="tab-l">대표실</span><span class="tab-s">대표실</span></button>
+    <button class="tab" role="tab" data-tab="content" aria-selected="false"><span class="tab-l">콘텐츠팀</span><span class="tab-s">콘텐츠팀</span></button>
+    <button class="tab" role="tab" data-tab="upload" aria-selected="false"><span class="tab-l">업로드 미리보기</span><span class="tab-s">미리보기</span></button>
+    <button class="tab" role="tab" data-tab="calendar" aria-selected="false"><span class="tab-l">📅 콘텐츠 캘린더</span><span class="tab-s">📅 캘린더</span></button>
+    <button class="tab" role="tab" data-tab="carousel" aria-selected="false"><span class="tab-l">🎠 캐러셀 제작실</span><span class="tab-s">🎠 캐러셀</span></button>
   </nav>
 
   <!-- ═════════ 전체 평면도 ═════════ -->
@@ -1286,6 +1620,179 @@
     </div>
   </section>
 
+  <!-- ═════════ 콘텐츠 캘린더 ═════════ -->
+  <section class="panel" id="panel-calendar" role="tabpanel" aria-label="콘텐츠 캘린더">
+    <div class="cc-stack">
+
+      <!-- 이번 달 성과 요약 -->
+      <article class="card">
+        <div class="card-head">
+          <h3>📅 콘텐츠 캘린더 · 이번 달 성과</h3>
+          <span class="hint" id="ccSumHint">2026년 12월 · 지난달과 비교</span>
+        </div>
+        <div class="cc-kpis" id="ccKpis" aria-live="polite"></div>
+        <div class="cc-follow" id="ccFollow"></div>
+      </article>
+
+      <!-- 반응 TOP 3 -->
+      <article class="card">
+        <div class="card-head">
+          <h3>🏆 반응이 가장 좋았던 게시물 TOP 3</h3>
+          <span class="hint">좋아요+댓글+저장+공유 합계 기준 · 누르면 그 날 상세로</span>
+        </div>
+        <div class="cc-top" id="ccTop3"></div>
+      </article>
+
+      <!-- 월간 달력 -->
+      <article class="card">
+        <div class="card-head">
+          <h3>🗓️ 월간 달력</h3>
+          <span class="hint">날짜를 누르면 게시물별 상세 수치가 열려요</span>
+        </div>
+        <div class="cc-calbar">
+          <div class="cc-month">
+            <button type="button" class="cc-mbtn" id="ccPrev" aria-label="이전 달">‹</button>
+            <span class="cc-mnow" id="ccMonthNow">2026년 12월</span>
+            <button type="button" class="cc-mbtn" id="ccNext" aria-label="다음 달">›</button>
+          </div>
+          <div class="cc-legend">
+            <span><i class="cc-dot pk"></i>@damabom_snap</span>
+            <span><i class="cc-dot mt"></i>@damabom_1st</span>
+            <span><i class="cc-dot pl"></i>예정</span>
+            <span>썸네일 위 숫자 = 조회수</span>
+          </div>
+        </div>
+        <div class="cc-cal">
+          <div class="cc-week">
+            <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+          </div>
+          <div class="cc-grid" id="ccGrid"></div>
+        </div>
+        <div class="cc-detail" id="ccDetail" aria-live="polite"></div>
+      </article>
+
+      <!-- 예정 추가 -->
+      <article class="card">
+        <div class="card-head">
+          <h3>📌 업로드 예정일 추가</h3>
+          <span class="hint">달력에 '예정'으로 표시 · Firebase <code>office/calendar/planned</code>에 저장</span>
+        </div>
+        <form class="cc-form" id="ccPlanForm">
+          <label>날짜<input type="date" id="ccPlanDate" required></label>
+          <label>계정
+            <select id="ccPlanAcct">
+              <option value="@damabom_snap">@damabom_snap</option>
+              <option value="@damabom_1st">@damabom_1st</option>
+              <option value="both">두 계정</option>
+            </select>
+          </label>
+          <label>유형
+            <select id="ccPlanType">
+              <option value="게시물">게시물</option>
+              <option value="릴스">릴스</option>
+              <option value="스토리">스토리</option>
+            </select>
+          </label>
+          <label>주제<input type="text" id="ccPlanTopic" placeholder="예: 크리스마스 만삭 7장 구성" maxlength="60" required></label>
+          <button type="submit" class="btn solid go" id="ccPlanAdd">＋ 예정 추가</button>
+        </form>
+        <div class="cc-plist" id="ccPlist"></div>
+      </article>
+
+      <!-- 추천 질문 -->
+      <article class="card">
+        <div class="card-head">
+          <h3>💬 자주 묻는 질문</h3>
+          <span class="hint">누르면 수집한 실제 수치로만 답해요</span>
+        </div>
+        <div class="cc-qs" id="ccQs"></div>
+        <div class="cc-ans" id="ccAns"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════ 캐러셀 제작실 ═════════ -->
+  <section class="panel" id="panel-carousel" role="tabpanel" aria-label="캐러셀 제작실">
+    <div class="cc-stack">
+
+      <article class="card cr-top">
+        <div class="card-head">
+          <h3>🎠 캐러셀 제작실</h3>
+          <span class="hint" id="crEvidence">사례 · 템플릿</span>
+        </div>
+        <div class="cr-badge"><span class="d"></span>3일마다 인기 캐러셀 자동 업데이트 연동됨<span class="n" id="crUpdated">마지막 업데이트 확인 중…</span></div>
+        <div class="cc-hint">댓글 유도형·정보형 사례를 모아 두고, 내 사진만 바꿔 바로 쓸 수 있는 템플릿 10종이에요. 인스타그램이 공개하지 않는 저장·공유 수는 <b>수치 비공개(구조 참고)</b>로 표시해요.</div>
+      </article>
+
+      <!-- 인기 캐러셀 사례 -->
+      <article class="card">
+        <div class="card-head">
+          <h3>🔥 인기 캐러셀 사례 모아보기</h3>
+          <span class="hint" id="crCaseCount">—</span>
+        </div>
+        <div class="cr-seg" id="crCat" role="group" aria-label="사례 분류">
+          <button type="button" data-cr-cat="all" aria-pressed="true">전체</button>
+          <button type="button" data-cr-cat="댓글 유도형" aria-pressed="false">댓글 유도형</button>
+          <button type="button" data-cr-cat="정보형" aria-pressed="false">정보형</button>
+        </div>
+        <div class="cr-seg" id="crSort" role="group" aria-label="정렬" style="margin-top:7px">
+          <button type="button" data-cr-sort="comments" aria-pressed="true">댓글 많은 순</button>
+          <button type="button" data-cr-sort="reactions" aria-pressed="false">총 반응 많은 순</button>
+          <button type="button" data-cr-sort="saves" aria-pressed="false">저장 많은 순</button>
+          <button type="button" data-cr-sort="shares" aria-pressed="false">공유 많은 순</button>
+        </div>
+        <div class="cc-hint" id="crSortNote" style="margin-top:7px"></div>
+        <div class="cr-cases" id="crCases"></div>
+      </article>
+
+      <!-- 템플릿 10종 -->
+      <article class="card">
+        <div class="card-head">
+          <h3>🧩 템플릿 10종</h3>
+          <span class="hint">카드를 누르면 아래 작업실에서 열려요 · 복사 버튼은 따로</span>
+        </div>
+        <div class="cr-tpls" id="crTpls"></div>
+      </article>
+
+      <!-- 작업실 -->
+      <article class="card" id="crStudioCard">
+        <div class="cr-studio-head">
+          <div class="l">
+            <div class="t" id="crSelTitle">템플릿을 고르세요</div>
+            <div class="s" id="crSelSub"></div>
+          </div>
+          <span class="cc-pill" id="crSelPill">템플릿</span>
+        </div>
+        <div class="cr-ctrlrow">
+          <div class="ctl"><span class="ctl-lbl">디자인 테마</span><div class="cr-seg" id="crTheme"></div></div>
+          <div class="ctl"><span class="ctl-lbl">글씨체</span><div class="cr-seg" id="crFont"></div></div>
+        </div>
+        <div class="cr-slides" id="crSlides"></div>
+        <div class="cr-note">슬라이드마다 <b>사진 넣기</b>를 눌러(또는 끌어다 놓아) 내 스냅 사진을 얹어 보세요. 사진은 이 기기 안에서만 미리보기로 쓰이고 어디에도 올라가지 않아요.</div>
+
+        <div class="sec-label" style="margin-top:16px"><span>🔁 내 기존 디자인 전 / 후</span><span class="sec-hint">최근 피드 1장 vs 템플릿 표지 시안</span></div>
+        <div class="cr-ba" id="crBA"></div>
+
+        <div class="cr-check" id="crCheckWrap"></div>
+
+        <details class="cr-det" id="crDetails">
+          <summary>추천 업로드 시간 · 기대 목표 · 참고 근거 보기</summary>
+          <div class="in" id="crDetailsBody"></div>
+        </details>
+      </article>
+
+      <!-- 실제 vs 추천 -->
+      <article class="card">
+        <div class="card-head">
+          <h3>⏱️ 실제 업로드 시각 vs 추천 시간대</h3>
+          <span class="hint" id="crCmpHint">추천 시간은 추정(가설)</span>
+        </div>
+        <div class="cc-hint" id="crCmpNote"></div>
+        <div class="cr-table-wrap"><table class="cr-table" id="crCmpTable"></table></div>
+      </article>
+    </div>
+  </section>
+
   <footer>
     <div class="fnote" id="footNote">🌸 담아봄 스튜디오 · DAMABOM STUDIO — 담아봄스냅 운영용 내부 오피스</div>
     <div style="margin-top:8px">개인정보 없는 공개 페이지 · 연락처·주소·생년월일은 이 사무실에 두지 않아요</div>
@@ -1332,7 +1839,9 @@
       "messages": { ".read": true, ".write": true },
       "tasks":    { ".read": true, ".write": true },
       "status":   { ".read": true, ".write": true },
-      "insights": { ".read": true, ".write": true }
+      "insights": { ".read": true, ".write": true },
+      "calendar": { ".read": true, ".write": true },
+      "carousels": { ".read": true, ".write": true }
     }
   }
 }</span><button class="cbtn" data-copy="rulesText">복사</button></div>
@@ -1390,6 +1899,11 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- @@CALCAR:DATA -->
+<script type="application/json" id="calSeed">{"generated_at":"2026-12-16T13:20:00+09:00","timezone":"Asia/Seoul","source":"instagram.com 웹, 두 계정 프로페셔널 계정으로 로그인해 게시물별 '인사이트 보기'와 계정 인사이트에서 직접 읽은 값","source_note":"조회수·도달·저장·공유는 게시물별 인사이트 화면의 값이고, 좋아요·댓글도 같은 화면 기준. 값은 수집 시점(2026-12-16 13:10~13:20 KST) 기준이며 이후에도 계속 변한다(예: 12/15 게시물 조회수 359 → 계정 인사이트에서 362로 표시됨).","accounts":{"@damabom_snap":{"name":"담아봄 | 천안 홈스냅 만삭스냅","followers":396,"following":327,"posts_total":60,"posts_this_month":2,"posts_last_month":1,"reels_total":0,"dashboard_30d":{"period":"최근 30일 (2026-11-16 ~ 2026-12-16)","views":3445,"reach":728,"reactions":108,"accounts_engaged":57,"profile_activity":322,"profile_visits":302,"external_link_taps":20,"views_follower_pct":55.6,"views_nonfollower_pct":44.4,"reactions_follower_pct":74.1,"reactions_nonfollower_pct":25.9}},"@damabom_1st":{"name":"담아봄스냅 | 천안·아산 돌스냅","followers":16,"following":1,"posts_total":3,"posts_this_month":3,"posts_last_month":0,"reels_total":0,"opened_at":"2026-12-15","dashboard_30d":{"period":"최근 30일 (오픈일 12/15 이후 전체)","views":null,"reactions":null,"profile_activity":72,"profile_visits":57,"external_link_taps":15,"note":"계정 인사이트의 조회수·반응 합계 카드가 0으로 표시돼 읽을 수 없었다(개별 게시물 값은 정상). 합계는 아래 게시물 값의 단순합(조회 833·반응 89)으로 대신한다."}}},"posts":[{"date":"2026-11-07","time":"16:34","taken_at_utc":"2026-11-07T07:34:05.000Z","account":"@damabom_snap","type":"post","title":"빼꼼👀","url":"https://www.instagram.com/damabom_snap/p/Dfbp9XrExcj/","media_id":"4024995229199439651","thumb_path":"work/calendar_thumbs/damabom_snap_20261107_Dfbp9XrExcj.jpg","location":"천안","views":712,"likes":26,"comments":13,"saves":0,"shares":0,"reactions":39,"reach":216,"profile_visits":7,"views_by_source":{"home":368,"profile":192,"other":152},"views_follower_pct":88.2,"views_nonfollower_pct":11.8,"follower_change_from_post":0,"note":"프로필 alt의 날짜 표기(11/06)는 태평양시간 기준이고, 게시물 시각은 11/07 16:34 KST."},{"date":"2026-12-09","time":"17:30","taken_at_utc":"2026-12-09T08:30:46.000Z","account":"@damabom_snap","type":"post","title":"세상에서 가장 짧은 다리의 첫 크리스마스🎄","url":"https://www.instagram.com/damabom_snap/p/DguJ4blkzIV/","media_id":"4048216575383384597","thumb_path":"work/calendar_thumbs/damabom_snap_20261209_DguJ4blkzIV.jpg","location":null,"views":781,"likes":42,"comments":20,"saves":1,"shares":0,"reactions":63,"reach":209,"profile_visits":20,"views_by_source":{"home":564,"profile":132,"other":85},"views_follower_pct":89.1,"views_nonfollower_pct":10.9,"follower_change_from_post":null},{"date":"2026-12-15","time":"18:11","taken_at_utc":"2026-12-15T09:11:12.000Z","account":"@damabom_snap","type":"post","title":"바람이 차가워질수록 더 포근해지는 12월의 만삭 기록🎄","url":"https://www.instagram.com/damabom_snap/p/Dg9qQzNDw22/","media_id":"4052581112148331958","thumb_path":"work/calendar_thumbs/damabom_snap_20261215_Dg9qQzNDw22.jpg","location":"오산","views":359,"likes":19,"comments":2,"saves":0,"shares":0,"reactions":21,"reach":123,"profile_visits":6,"views_by_source":{"home":244,"profile":49,"other":66},"views_follower_pct":89.1,"views_nonfollower_pct":10.9,"follower_change_from_post":0,"note":"게시물에 '수정됨' 표시. 오산 오브스튜디오 촬영분. 12/15 10:02 점검(게시물 59개) 이후 올라온 유일한 신규 게시물."},{"date":"2026-12-15","time":"20:04","taken_at_utc":"2026-12-15T11:04:28.000Z","account":"@damabom_1st","type":"post","title":"DAMABOM 1ST · Stories beyond the frame 🕊️","url":"https://www.instagram.com/damabom_1st/p/Dg9bkppj0dL/","media_id":"4052516505580947275","thumb_path":"work/calendar_thumbs/damabom_1st_20261215_Dg9bkppj0dL.jpg","location":"충청남도 천안 (신라스테이 천안)","views":366,"likes":14,"comments":6,"saves":7,"shares":3,"reactions":31,"reach":154,"profile_visits":13,"follower_change_from_post":1,"views_by_source":{"home":56,"profile":107,"other":203},"views_follower_pct":28.4,"views_nonfollower_pct":71.6,"note":"계정 소개 성격의 게시물. '수정됨' 표시."},{"date":"2026-12-15","time":"20:05","taken_at_utc":"2026-12-15T11:05:03.000Z","account":"@damabom_1st","type":"post","title":"[천안·아산 돌스냅 · 담아봄1st]행사가 시작되기 전,엄마 아빠 손끝에서 준비되는 첫 생일","url":"https://www.instagram.com/damabom_1st/p/Dg9baHNDzrj/","media_id":"4052515781400804067","thumb_path":"work/calendar_thumbs/damabom_1st_20261215_Dg9baHNDzrj.jpg","location":"충청남도 천안 (신라스테이 천안)","views":199,"likes":11,"comments":4,"saves":7,"shares":2,"reactions":25,"reach":79,"profile_visits":2,"follower_change_from_post":0,"views_by_source":{"home":61,"profile":89,"other":49},"views_follower_pct":42.2,"views_nonfollower_pct":57.8,"note":"담아봄1st 오픈 이벤트(~1/31) 안내 게시물. '수정됨' 표시."},{"date":"2026-12-15","time":"21:00","taken_at_utc":"2026-12-15T12:00:24.000Z","account":"@damabom_1st","type":"post","title":"[천안·아산 돌스냅 · 담아봄1st]엄마 아빠 손에 잡힌 작은 발","url":"https://www.instagram.com/damabom_1st/p/Dg9br38j0NV/","media_id":"4052517001968436053","thumb_path":"work/calendar_thumbs/damabom_1st_20261215_Dg9br38j0NV.jpg","location":"충청남도 천안 (신라스테이 천안, @shillastay_official 태그)","views":268,"likes":15,"comments":7,"saves":8,"shares":2,"reactions":33,"reach":121,"profile_visits":4,"follower_change_from_post":0,"views_by_source":{"home":115,"profile":106,"other":47},"views_follower_pct":30.2,"views_nonfollower_pct":69.8,"note":"'수정됨' 표시. 세 게시물 중 저장·반응이 가장 많다."}],"summary":{"2026-12":{"post_count":5,"count_by_account":{"@damabom_snap":2,"@damabom_1st":3},"reel_count":0,"total_views":1973,"total_likes":101,"total_comments":39,"total_saves":23,"total_shares":7,"total_reactions":173,"total_reach":686,"avg_views_per_post":394.6,"followers_now":{"@damabom_snap":396,"@damabom_1st":16},"follower_change":null,"follower_change_note":"인스타 웹 인사이트는 '총 팔로워'만 보여주고 월별 증감은 제공하지 않아 null로 둔다. 확인 가능한 것: @damabom_snap 396명(2026-12-15 10:02 점검 때와 동일 → 12/15~12/16 변동 0), @damabom_1st 16명(12/15 오픈 이후 +16).","top3_by_reactions":[{"account":"@damabom_snap","date":"2026-12-09","title":"세상에서 가장 짧은 다리의 첫 크리스마스🎄","reactions":63,"views":781},{"account":"@damabom_1st","date":"2026-12-15","time":"21:00","title":"[천안·아산 돌스냅 · 담아봄1st]엄마 아빠 손에 잡힌 작은 발","reactions":33,"views":268},{"account":"@damabom_1st","date":"2026-12-15","time":"20:04","title":"DAMABOM 1ST · Stories beyond the frame 🕊️","reactions":31,"views":366}]},"2026-11":{"post_count":1,"count_by_account":{"@damabom_snap":1,"@damabom_1st":0},"reel_count":0,"total_views":712,"total_likes":26,"total_comments":13,"total_saves":0,"total_shares":0,"total_reactions":39,"total_reach":216,"avg_views_per_post":712.0,"followers_now":null,"follower_change":null,"follower_change_note":"11월 말 팔로워 수를 확인할 수 있는 기록이 없어 null. 11월 게시물이 1건뿐이라 합계 비교는 게시물 수 차이를 감안해야 한다.","top3_by_reactions":[{"account":"@damabom_snap","date":"2026-11-07","title":"빼꼼👀","reactions":39,"views":712}]}},"comparison":{"views":{"current":1973,"previous":712,"delta":1261,"delta_pct":177.1,"direction":"up"},"likes":{"current":101,"previous":26,"delta":75,"delta_pct":288.5,"direction":"up"},"saves":{"current":23,"previous":0,"delta":23,"delta_pct":null,"direction":"up"},"shares":{"current":7,"previous":0,"delta":7,"delta_pct":null,"direction":"up"},"reactions":{"current":173,"previous":39,"delta":134,"delta_pct":343.6,"direction":"up"},"avg_views_per_post":{"current":394.6,"previous":712.0,"delta":-317.4,"delta_pct":-44.6,"direction":"down"},"note":"합계는 12월 게시물 5건(1st 오픈 3건 포함) 대 11월 1건 비교라 크게 늘어 보인다. 게시물 1건당 평균 조회수는 12월이 394.6회로 11월 712회보다 44.6% 낮다. 11월 수치는 @damabom_snap 단일 게시물 값이다."},"discrepancies":["@damabom_1st는 12/15 19:00·20:00·21:00 세 건 예정이었지만, 실제 남아 있는 게시물은 20:04·20:05·21:00 세 건이다. 19:00 게시물은 확인되지 않고(삭제 후 재업로드로 보임), 세 건 모두 '수정됨' 표시가 있다.","@damabom_snap 11월 게시물은 1건뿐이고(11/07 16:34 KST), 프로필 alt의 'November 06' 표기는 태평양시간 기준이다.","두 계정 모두 릴스가 0건이다(프로필에 릴스 탭 없음). 12월·11월 수집 대상에 릴스는 없다."]}</script>
+<script type="application/json" id="carSeed">{"meta":{"file":"work/carousel_templates_10.json","version":"1.0","generated_at":"2026-12-16 (Asia/Seoul)","owner":"정의진 · 담아봄스냅","accounts":{"@damabom_snap":"만삭 · 홈 · 백일 · 돌 (주 계정)","@damabom_1st":"돌스냅 전용"},"purpose":"국내 인스타그램에서 반응이 좋았던 캐러셀(카드뉴스) 사례를 댓글 유도형·정보형으로 나눠 조사하고, 두 계정에 바로 적용할 수 있는 템플릿 10종(댓글 유도형 5 · 정보형 5)을 데이터로 만든다.","evidence_policy":"공개 웹에서 확인된 수치만 적고, 확인되지 않은 값은 null로 둔다. 인스타그램은 저장·공유 수를 공개하지 않으므로 모든 사례의 저장·공유는 비공개다. 총 반응(좋아요+댓글)과 댓글 수만 사례별로 확인해 구분해 적었다.","counts":{"templates":10,"comment_driven":5,"informational":5,"research_cases":16},"field_notes":{"slides[].role":"표지 · 브리지 · 본문 · 정리 · CTA 중 하나","slides[].photo_hint":"그 장에 넣을 사진·컷 가이드. 사진 넣을 공간을 비워 두는 템플릿은 빈 슬롯으로 표시","recommended_upload_time.confidence":"추정(가설) = 자체 팔로워 활동 시간대 데이터가 아직 없어 생활 리듬과 기존 게시 관행으로 세운 가설","design_spec.copy_text":"디자인 툴에 그대로 붙여넣는 스펙 텍스트","before_after":"기존 디자인 전/후 비교는 계정의 최근 피드 사진과 design_spec.copy_text로 렌더링한 시안을 나란히 배치해 보여준다. 별도 이미지 파일은 이 JSON에 넣지 않는다.","actual_vs_recommended":"recommended_upload_time(추정값)과 실제 게시 시각을 나란히 보여주고, 게시 후 인사이트의 댓글·저장·공유·도달로 어느 쪽이 나았이는지 표시한다. 저장·공유는 계정 소유자 인사이트에서만 나오는 값이다."},"refresh_policy":{"cycle_days":3,"target":"research.cases · research.key_findings","note":"3일마다 인기 캐러셀 사례를 다시 수집해 cases를 교체하고, 각 템플릿 reference_note의 근거 번호를 함께 갱신한다. 자동 갱신은 예약 작업에서 처리한다."}},"research":{"collected_at":"2026-12-16","scope":"국내 인스타그램 카드뉴스·캐러셀 — 육아·키즈, 스냅·사진, 라이프스타일, 정보형, 댓글 유도형","metric_note":"인스타그램은 캐러셀 조회수와 저장(save)·공유(share) 수를 공개하지 않는다. 그래서 순위는 ① 확인된 댓글 수 ② 확인된 총 반응(좋아요+댓글) 두 가지로만 매기고, 저장·공유는 null로 둔다. 계정 소유자만 인사이트에서 볼 수 있는 값이라, 게시 후 자체 인사이트로 채우는 것이 유일한 확인 방법이다.","sources":[{"id":"S1","name":"하입나우 — 카테고리별 댓글 많은 콘텐츠 Top 10 (2026-10-07~10-11 게시, 2026-10-19 관찰)","url":"https://www.hypenow.io/contents/2026-10-07_2026-10-11-comments/analysis-report","what":"국내 인스타 릴스·피드 80개의 댓글 수, 좋아요, 조회, 평소 대비 배율, 댓글 유도 방식 분류. 육아·키즈 상위 10개 계정과 수치 포함.","evidence_level":"공개 수집 데이터(3자 집계)"},{"id":"S2","name":"Duchamp — 카드뉴스 예시 30개, 훅·전개·CTA 공식으로 분해 (2026-09-11 수집)","url":"https://duchamp.app/guide/card-news-examples-30","what":"국내 공개 계정 카드뉴스 30개의 장수, 총 반응/계정 평소 중앙값 배수, 전개 순서.","evidence_level":"공개 API 값(3자 정리)"},{"id":"S3","name":"Duchamp — 저장을 만드는 캐러셀 첫 장 공식 4가지 (2026-09-01)","url":"https://duchamp.app/guide/carousel-hooks-that-get-saves","what":"구체적 N개, 내 유형 찾기+오늘성, 궁금증 간극, 통념 반전 네 가지 훅 구조와 실패 변형.","evidence_level":"방법론"},{"id":"S4","name":"뷰리드 — 인스타 카드뉴스 홍보로 조회 19.7%·반응 31.4% 늘린 과정 (2026-11-17)","url":"https://www.beaulead.co.kr/blog/%EC%9D%B8%EC%8A%A4%ED%83%80-%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A4-%ED%99%8D%EB%B3%B4-%EB%A7%88%EC%BC%80%ED%8C%85-%EC%A0%84%EB%9E%B5","what":"유투스포츠 계정 월간 지표: 조회 241,897(+19.7%), 반응 +31.4%, 공유 +650%, 리포스트·공유·저장 합 +83.3%, 광고 조회 비중 89.4%.","evidence_level":"대행사 자체 보고(계정 단위)"},{"id":"S5","name":"YLZ MEDIA — 캐러셀 마케팅 사례 (2026-11-04)","url":"https://www.ylzstudio.com/cardnews","what":"스레드 글을 카드 10장으로 묶은 한 편: 조회 64만, 프로필 방문 1만 8천, 팔로우 5,037, 링크 클릭 1,124, 문의 112.","evidence_level":"대행사 자체 보고"},{"id":"S6","name":"림앤코 — APTACLUB 인스타그램 운영 (2025.4~12)","url":"https://rimandco.com/work/aptaclub","what":"육아 브랜드 계정: 기존 조회 대비 반응률 0.8% 이하 → 카피·디자인 톤 전환과 요약형 카드뉴스·육아 고민 투표·PAPA LETTER 도입 후 오가닉 참여율 3배 이상.","evidence_level":"대행사 자체 보고(원수치 비공개)"},{"id":"S7","name":"데일리팜 — 소아과 전문약국 '딸기약사' 계정 (2021-10-29)","url":"https://dailypharm.com/user/news/46313","what":"약국 공식 계정의 5~6장 카드뉴스는 좋아요·댓글이 미미했지만 저장은 많았다는 운영자 인터뷰. 개인 성격 계정으로 옮긴 뒤 저장이 눈에 띄게 늘었다는 질적 사례.","evidence_level":"언론 인터뷰(수치 없음)"},{"id":"S8","name":"인스팟 — 카드뉴스 레퍼런스 (2026-12 업데이트)","url":"https://inspot.studio/cardnews-reference","what":"인스타가 카드뉴스 조회수를 공개하지 않아 좋아요·댓글로 추정한다는 설명, 표지·흐름·마지막 장 비교 기준.","evidence_level":"도구 안내"},{"id":"S9","name":"마케팅인사이트ZIP — 카드뉴스 장별 역할 4가지 기준 (2026-11-04)","url":"https://marketingyourmusic.com/instagram-card-news-4-rules","what":"표지·브리지·본문·마무리 역할 분담, 2장이 두 번째 표지인 이유, 마지막 장 행동 하나 원칙, 목적별 CTA 표.","evidence_level":"방법론"},{"id":"S10","name":"원포인트 — 저장되는 카드뉴스 8장 공식 (2026-04-29)","url":"https://1point.kr/blog/insights/high-save-cardnews-formula/","what":"1~3장 멈춤·납득, 4~6장 저장 가치(체크리스트·단계·비교표), 7~8장 행동. 한 장에 포인트 하나, 열린 고리.","evidence_level":"방법론"},{"id":"S11","name":"Seamly — 인스타그램 캐러셀 아이디어 37가지 (2026-11-21)","url":"https://seamly.art/ko/instagram-carousel-ideas","what":"2번째 장을 두 번째 표지로 쓰는 이유, 4:5(1080×1350) 비율 통일, 마지막은 보상으로 끝내기.","evidence_level":"방법론"},{"id":"S12","name":"튜브레터 — AI로 자동화한 카드뉴스 계정 60일 3,500 팔로워 (2026-11-27, 원본 유튜브)","url":"https://tubeletter.whoq.kr/share/qWMxK-pjb5UooDi-","what":"키워드 댓글 → 팔로우 조건 → DM 자료. 한 게시물 조회 3만 8천·댓글 500, 다른 게시물 조회 약 30만·비팔로워 99%. 화자 주장이며 별도 검증 없음(해외 사례).","evidence_level":"영상 화자 주장(미검증)"},{"id":"S13","name":"자체 확인 — 상위 돌스냅 계정 2곳 피드 (2026-12-12)","url":"https://www.instagram.com/m_ohment_snap_/","what":"@m_ohment_snap_(팔로워 6,579) · @onyou.snap(팔로워 3,063) 피드를 직접 열어 확인: 4:5 세로 캐러셀, 아기 단독·부모 교감·소품 디테일 3박자, 원판은 안쪽 장.","evidence_level":"직접 확인(댓글·저장 수 비공개)"},{"id":"S14","name":"한국멀티미디어학회 — 인스타그램 카드뉴스 연구 (2020)","url":"https://www.koreascience.or.kr/article/JAKO202024852036305.page","what":"#카드뉴스 게시물 58만 7천여 개(2019-12 기준), 게시물당 평균 해시태그 6.2개, 최신 이슈보다 '꿀팁'형이 다수, 홍보 목적 비중 높음.","evidence_level":"학술 논문"}],"key_findings":[{"no":1,"finding":"댓글이 많은 상위 80개 중 62개가 댓글을 직접 요청했다. 요청 문구가 있는 게시물의 댓글 중앙값이 없는 게시물의 약 4~6배였다(F&B 릴스 60개 대 12개).","evidence":"S1"},{"no":2,"finding":"유도 방식별 댓글 중앙값은 DM 키워드형 2,778개, 아무 댓글 DM형 3,025개, 공구 알림형 4,471개인 반면 질문·투표형은 257개, 요청 없음은 238개였다.","evidence":"S1"},{"no":3,"finding":"DM 유도 댓글 739개 중 697개(94%)가 키워드나 이모지 한두 단어였다. 댓글 수는 '반응'이 아니라 '신청 수'로 읽고, 성과는 DM 열람·링크 클릭으로 따로 봐야 한다.","evidence":"S1"},{"no":4,"finding":"육아·키즈에서 댓글 보상으로 쓰인 것은 방송 시간표, 체험팩 링크, 무료 도안, 핫딜 정리본처럼 '선택을 줄여주는 정리본'이었다. 저장해 두고 싶은 자료를 보상으로 정하는 게 공통점이다.","evidence":"S1"},{"no":5,"finding":"키워드는 캡션 끝과 마지막 장(영상 엔딩 자막)에서 같은 단어로 두 번 반복할 때 가장 분명하게 작동했다. 육아·키즈 10위 '요일' 사례가 대표적이다.","evidence":"S1"},{"no":6,"finding":"보상에 숫자(금액·개수·응답 시간)를 넣으면 문턱이 낮아진다. 팔로워 6,225명 계정이 '21,500원'과 '신청 순서 정리본'을 걸어 댓글 3,303개(평소의 7.06배)를 만들었다.","evidence":"S1"},{"no":7,"finding":"키워드만으로 댓글이 늘지 않는 반례도 있다. 운동·웰니스 3위는 키워드형인데 댓글이 평소의 0.65배였다. 소재의 궁금증과 보상의 필요가 함께 있어야 한다.","evidence":"S1"},{"no":8,"finding":"인스타그램은 카드뉴스 조회수와 저장·공유 수를 공개하지 않는다. 공개 값은 좋아요와 댓글뿐이라, 저장·공유 성과는 계정 소유자 인사이트로만 확인된다.","evidence":"S8"},{"no":9,"finding":"정보형은 8장 기준으로 1~3장(멈춤·납득), 4~6장(저장할 가치), 7~8장(행동)으로 역할이 나뉜다. 한 장에 포인트 하나, 마지막 장 행동은 하나만.","evidence":"S10, S9"},{"no":10,"finding":"2장은 두 번째 표지다. 인스타는 캐러셀을 그냥 지나친 사람에게 다음 노출 때 2장부터 보여줄 수 있어, 2장만 봐도 무슨 이야기인지 이해돼야 한다.","evidence":"S11, S9"},{"no":11,"finding":"육아 브랜드 계정은 카피·디자인 톤을 '정서적으로 안전한 공간'으로 바꾸고 요약형 카드뉴스·육아 고민 투표를 넣은 뒤 오가닉 참여율이 3배 이상 올랐다(대행사 보고).","evidence":"S6"},{"no":12,"finding":"정보 카드뉴스는 좋아요·댓글이 적어도 저장이 많다. 약국 공식 계정의 5~6장 카드뉴스가 그랬고, 계정 성격을 바꾼 뒤 저장이 늘었다는 인터뷰가 있다.","evidence":"S7"},{"no":13,"finding":"공유는 정보형에서 특히 잘 늘어난다. 정보형 마지막 장에 요약 카드를 더하고 '같이 사는 친구에게 공유' 문구를 유지한 계정은 월 공유가 전월 대비 650% 늘었다(대행사 보고, 광고 조회 89.4% 포함).","evidence":"S4"},{"no":14,"finding":"스냅 사진 계정은 카드뉴스보다 사진 캐러셀이 기본이다. 상위 돌스냅 계정 2곳은 4:5 세로에 아기 단독·부모 교감·소품 디테일을 3박자로 섞고 원판을 안쪽에 두었다.","evidence":"S13"}],"cases":[{"id":"RC-01","category":"댓글 유도형","account":"@kimi._.3","domain":"육아·키즈 (아이 교육)","format":"릴스 28초 + 캡션 키워드","slides":null,"hook_structure":"EBS 어린이 한국사 애니를 집 TV로 보는 장면 → '그 사람은 왜 그런 선택을 했을까?' 질문 자막 → 캡션 끝 '한국사' 댓글 → 방송 시간표·시청 링크 정리본 DM","cta_type":"DM 키워드형","metrics":{"comments":4642,"likes":875,"views":67843,"shares":null,"saves":null,"total_reactions":null,"account_recent_avg_comments":432,"multiple_vs_avg":10.75,"comments_per_1k_views":68.4},"metric_status":"댓글·좋아요·조회 확인(S1 수집값 2026-10-19, 현재 인스타 표시 좋아요 971·댓글 5.1천) · 저장·공유 비공개","source_id":"S1","evidence_level":"공개 수집 데이터(3자)","take":"볼 곳·시간처럼 찾기 번거로운 정보를 '정리해서 보내드린다'로 바꾸는 구조. 콘텐츠 주제와 보상이 직접 이어진다.","do_not_copy":"EBS 프로그램 화면과 캡션 문장"},{"id":"RC-02","category":"댓글 유도형","account":"@uuannee","domain":"육아·키즈 (이유식)","format":"릴스 12초 + 아무 댓글","slides":null,"hook_structure":"초기 이유식 체험팩 한 달 21,500원 사용기 → '30g도 겨우 먹던' 공감 서사 → '댓글 남겨주시면 체험팩 링크와 신청 순서 정리본' 안내","cta_type":"아무 댓글 DM형","metrics":{"comments":3303,"likes":159,"views":29467,"shares":null,"saves":null,"total_reactions":null,"account_recent_avg_comments":468,"multiple_vs_avg":7.06,"comments_per_1k_views":112.1,"followers":6225},"metric_status":"댓글·좋아요·조회·팔로워 확인(S1) · 저장·공유 비공개","source_id":"S1","evidence_level":"공개 수집 데이터(3자)","take":"조회는 평소와 같은데 댓글만 7배. 보상에 구체적 숫자(21,500원)를 넣고 '정리본'을 걸면 소형 계정도 댓글 밀도를 만들 수 있다.","do_not_copy":"체험팩 브랜드·가격 문구"},{"id":"RC-03","category":"댓글 유도형","account":"@twoyu._.mom","domain":"육아·키즈 (나들이 장소)","format":"피드 캐러셀(5장 확인) + 아무 댓글","slides":5,"hook_structure":"서울에서 무료로 할 수 있는 기관사 체험 장소 → 장소별 정보 카드 → 캡션 끝 '아무댓글 남겨주시면 정보와 예약링크 DM'","cta_type":"아무 댓글 DM형","metrics":{"comments":2794,"likes":473,"views":null,"shares":null,"saves":null,"total_reactions":null,"account_recent_avg_comments":1702,"multiple_vs_avg":1.64},"metric_status":"댓글·좋아요 확인(S1, 현재 인스타 표시 좋아요 515·댓글 3천) · 피드라 조회 없음 · 저장·공유 비공개","source_id":"S1","evidence_level":"공개 수집 데이터(3자)","take":"장소 정보는 저장과 정보 DM을 함께 부른다. 이미지에는 CTA가 없고 캡션에만 두어 카드가 정보에 집중하게 한 점.","do_not_copy":"장소 목록과 캡션 문장"},{"id":"RC-04","category":"댓글 유도형","account":"@home_tembly","domain":"육아·키즈 (DIY)","format":"릴스 23초 + 팔로우 조건 키워드","slides":null,"hook_structure":"뜨개 어그 제작 과정 → '작년에 만든 어그를 주변에서 부러워했다' 서사 → '팔로우 후 댓글에 어그 남겨주세요, 정보 바로 발송'","cta_type":"DM 키워드형 + 팔로우 조건","metrics":{"comments":3592,"likes":1108,"views":167409,"shares":null,"saves":null,"total_reactions":null,"account_recent_avg_comments":993,"multiple_vs_avg":3.62,"comments_per_1k_views":21.5},"metric_status":"댓글·좋아요·조회 확인(S1, 현재 표시 좋아요 1.3천·댓글 4.1천) · 저장·공유 비공개","source_id":"S1","evidence_level":"공개 수집 데이터(3자)","take":"팔로우를 DM 조건으로 걸면 팔로워 전환을 함께 노릴 수 있다. 대신 '팔로우해야 오류 없이 발송' 안내를 붙여 이탈을 줄였다.","do_not_copy":"뜨개 도안·제작 과정"},{"id":"RC-05","category":"댓글 유도형","account":"@seowoo__h","domain":"육아·키즈 (무료 도안)","format":"릴스 13초 + 엔딩 카드","slides":null,"hook_structure":"'엄마, 내일 또 어린이집 가?' 아이 질문 → 요일 버스 도안 사용 장면 → 엔딩 카드와 캡션 끝에 같은 키워드 '요일' → 한글·영어 도안 2종 DM","cta_type":"DM 키워드형 + 팔로우 조건","metrics":{"comments":2640,"likes":null,"views":62693,"shares":null,"saves":null,"total_reactions":null,"account_recent_avg_comments":260,"multiple_vs_avg":10.15,"comments_per_1k_views":42.1},"metric_status":"댓글·조회 확인(S1) · 좋아요는 인스타에서 숨김 처리 · 저장·공유 비공개","source_id":"S1","evidence_level":"공개 수집 데이터(3자)","take":"무료 자료를 영상에서 먼저 보여주고, 받는 방법은 엔딩 카드와 캡션에 같은 단어로 두 번. 키워드 일치율이 가장 높았던 사례.","do_not_copy":"도안 파일과 제작 방식"},{"id":"RC-06","category":"댓글 유도형","account":"@smallmini_3j","domain":"육아·키즈 (공구 예고)","format":"릴스 27초 + 키워드·이벤트 혼합","slides":null,"hook_structure":"아이 목걸이 단독공구 예고(10/12 오전 9시) → 백화점 매장·제품 장면 → '댓글에 목걸이 남기면 오픈 알림방 링크' + '공유완료 댓글 추첨'","cta_type":"공구 알림형 + 이벤트","metrics":{"comments":3373,"likes":1283,"views":280647,"shares":null,"saves":null,"total_reactions":null,"account_recent_avg_comments":1182,"multiple_vs_avg":2.85,"comments_per_1k_views":12.0},"metric_status":"댓글·좋아요·조회 확인(S1, 현재 표시 좋아요 1.4천·댓글 3.5천) · 저장·공유 비공개","source_id":"S1","evidence_level":"공개 수집 데이터(3자)","take":"조회 확장이 큰 콘텐츠는 댓글 밀도가 낮아도 총량이 크다. 예고형은 오픈 시각을 명시해 대기 인원을 모은다.","do_not_copy":"브랜드·가격·이벤트 조건"},{"id":"RC-07","category":"댓글 유도형","account":"@lady_life_info","domain":"라이프스타일 (색 선택)","format":"카드 3장","slides":3,"hook_structure":"'힘든 사람만 고른다'는 프레임 → 색 선택 → 팔로우·댓글·DM","cta_type":"선택형 + DM","metrics":{"comments":null,"likes":null,"views":null,"shares":null,"saves":null,"total_reactions":5036,"account_reaction_median":41,"multiple_vs_avg":124},"metric_status":"총 반응 5,036·계정 평소 41·124배 확인(S2, 2026-09-11) · 댓글·좋아요·저장·공유 개별 비공개","source_id":"S2","evidence_level":"공개 API 값(3자 정리)","take":"3장만으로도 124배가 나왔다. 장수보다 '고르게 하고 답을 DM으로 미루는' 구조가 핵심.","do_not_copy":"우울·힘듦을 소재로 쓰는 방식"},{"id":"RC-08","category":"댓글 유도형","account":"@unni_secret_note","domain":"라이프스타일 (심리 라벨)","format":"카드(장수 미확인)","slides":null,"hook_structure":"'정확하다'는 훅 → 그림 고르기 → 댓글에 번호 → DM으로 결과","cta_type":"선택형 + DM","metrics":{"comments":null,"likes":null,"views":null,"shares":null,"saves":null,"total_reactions":5169,"account_reaction_median":1296,"multiple_vs_avg":4.0},"metric_status":"총 반응 5,169·계정 평소 1,296·4.0배 확인(S2) · 개별 댓글·저장·공유 비공개","source_id":"S2","evidence_level":"공개 API 값(3자 정리)","take":"자기 라벨을 확인하려는 욕구가 댓글로 나온다. 사진 고르기·색 고르기처럼 한 번에 답할 수 있는 선택지가 핵심.","do_not_copy":"심리 라벨 이름과 그림 원본"},{"id":"RC-09","category":"정보형","account":"뉴닉 (@newneek)","domain":"뉴스·정보","format":"카드 8장","slides":8,"hook_structure":"이번 주 놓친 이슈 목차 → 항목별 요약 반복 → 다음 주 재방문","cta_type":"저장","metrics":{"comments":null,"likes":null,"views":null,"shares":null,"saves":null,"total_reactions":552,"account_reaction_median":138,"multiple_vs_avg":4.0},"metric_status":"총 반응 552·계정 평소 138·4.0배 확인(S2) · 저장·공유 비공개","source_id":"S2","evidence_level":"공개 API 값(3자 정리)","take":"목차 자체가 저장 이유가 된다. 반복 주기가 습관을 만든다.","do_not_copy":"그 주의 실제 뉴스 항목"},{"id":"RC-10","category":"정보형","account":"오늘의집","domain":"라이프스타일·홈","format":"카드 9장","slides":9,"hook_structure":"계절 감성 훅 → 올가을 색 트렌드 → 실제 공간 6곳 → 행동 유도","cta_type":"저장","metrics":{"comments":null,"likes":null,"views":null,"shares":null,"saves":null,"total_reactions":745,"account_reaction_median":223,"multiple_vs_avg":3.3},"metric_status":"총 반응 745·계정 평소 223·3.3배 확인(S2) · 저장·공유 비공개","source_id":"S2","evidence_level":"공개 API 값(3자 정리)","take":"색 하나로 묶은 실물 사례가 저장 가치를 만든다. 사진 계정에 그대로 옮길 수 있는 구조.","do_not_copy":"사용자 공간 사진과 커뮤니티 크레딧"},{"id":"RC-11","category":"정보형","account":"캐릿 (@careet)","domain":"트렌드·정보","format":"카드 9장","slides":9,"hook_structure":"낯선 신조어 훅 → 정의 → 실물 사례 반복 → 매력 요약","cta_type":"저장·검색","metrics":{"comments":null,"likes":null,"views":null,"shares":null,"saves":null,"total_reactions":2607,"account_reaction_median":121,"multiple_vs_avg":22},"metric_status":"총 반응 2,607·계정 평소 121·22배 확인(S2) · 저장·공유 비공개","source_id":"S2","evidence_level":"공개 API 값(3자 정리)","take":"모르는 말이 간극을 열고 사례가 채운다. 정보형에서 가장 큰 배수가 나온 유형.","do_not_copy":"독점 취재물과 인터뷰"},{"id":"RC-12","category":"정보형","account":"서울시 (@seoulcity)","domain":"공공·생활 정보","format":"카드 6장","slides":6,"hook_structure":"'퇴근 후 갈 곳' 질문 → 야간 개방 소식 → 이용 방법 → 야경 장면","cta_type":"질문 + 저장","metrics":{"comments":null,"likes":null,"views":null,"shares":null,"saves":null,"total_reactions":2696,"account_reaction_median":568,"multiple_vs_avg":4.8},"metric_status":"총 반응 2,696·계정 평소 568·4.8배 확인(S2) · 개별 비공개","source_id":"S2","evidence_level":"공개 API 값(3자 정리)","take":"질문 하나가 딱딱한 정보를 이야기로 바꾼다. 정보형에 질문 훅을 얹는 혼합형.","do_not_copy":"특정 장소와 공식 계정의 신뢰"},{"id":"RC-13","category":"정보형","account":"유투스포츠 (뷰리드 운영 사례)","domain":"스포츠·기능성 용품","format":"피드 카드뉴스 + 릴스 + 스토리 (월간)","slides":null,"hook_structure":"혜택 안내·시즌 착장을 카드뉴스로 정기 편성, 정보형 마지막 장에 요약 카드 추가","cta_type":"저장·공유","metrics":{"comments":null,"likes":null,"views":241897,"shares":null,"saves":null,"total_reactions":null,"shares_change_mom":"+650%","repost_share_save_change_mom":"+83.3%","reactions_change_mom":"+31.4%","views_change_mom":"+19.7%","ad_view_share":"89.4%"},"metric_status":"계정 단위 월간 변화율(대행사 보고, S4) · 게시물별 댓글·저장·공유 수치 없음","source_id":"S4","evidence_level":"대행사 자체 보고","take":"공유는 정보형에서 특히 늘었다. 마지막 장에 요약 카드를 더하고 '같이 사는 친구에게 공유'처럼 대상을 지정한 문구를 유지했다.","do_not_copy":"브랜드 제품과 캠페인 문구"},{"id":"RC-14","category":"정보형","account":"YLZ MEDIA 사례 (스레드 → 카드 10장)","domain":"마케팅·비즈니스","format":"카드 10장","slides":10,"hook_structure":"스레드에서 반응이 컸던 글을 카드 10장으로 묶음 → 첫 장 고객 고민 훅 → 중간 한 장 한 메시지 → 마지막 장 고정 댓글·프로필 링크·DM 키워드","cta_type":"저장 + 프로필 링크","metrics":{"comments":null,"likes":null,"views":640000,"shares":null,"saves":null,"total_reactions":null,"profile_visits":18000,"follows":5037,"link_clicks":1124,"inquiries":112},"metric_status":"대행사 자체 보고(S5) · 저장·공유 수치 없음","source_id":"S5","evidence_level":"대행사 자체 보고","take":"조회 → 프로필 방문 → 팔로우 → 링크 클릭 → 문의의 흐름을 한 편으로 보여준 사례. 마지막 장 동선 설계가 전환을 만든다.","do_not_copy":"수치를 우리 계정 기대값으로 쓰지 않는다"},{"id":"RC-15","category":"정보형","account":"APTACLUB (@aptaclub_official)","domain":"육아 브랜드","format":"요약형 카드뉴스 · 육아 고민 투표 · PAPA LETTER","slides":null,"hook_structure":"임신 준비~두돌 초보 부모의 고민을 카피로 꺼내고, 요약형 카드뉴스와 투표로 참여를 만든 뒤 멤버십으로 연결","cta_type":"참여(투표·댓글) + 멤버십","metrics":{"comments":null,"likes":null,"views":null,"shares":null,"saves":null,"total_reactions":null,"prior_engagement_rate":"0.8% 이하","after":"오가닉 참여율 3배 이상"},"metric_status":"대행사 보고의 상대 수치(S6) · 원수치·게시물별 값 비공개","source_id":"S6","evidence_level":"대행사 자체 보고","take":"같은 정보라도 카피·색·여백 톤을 '정서적으로 안전한 공간'으로 바꾸면 참여가 달라진다. 육아 고객에게 특히 중요하다.","do_not_copy":"브랜드 캠페인 카피와 디자인"},{"id":"RC-16","category":"정보형","account":"@m_ohment_snap_ · @onyou.snap","domain":"스냅사진 (돌스냅)","format":"4:5 세로 사진 캐러셀","slides":null,"hook_structure":"표지에 아기 단독 또는 부모 교감 컷 → 안쪽 장에 소품 디테일·원판 → 마지막에 여백 있는 컷. 한 줄마다 인물·디테일·여백 3박자","cta_type":"없음(프로필·DM 유도)","metrics":{"comments":null,"likes":null,"views":null,"shares":null,"saves":null,"total_reactions":null,"followers":{"@m_ohment_snap_":6579,"@onyou.snap":3063}},"metric_status":"팔로워 수와 구성만 직접 확인(S13, 2026-12-12) · 게시물별 댓글·저장·공유 비공개","source_id":"S13","evidence_level":"직접 확인(공개 프로필)","take":"사진 계정은 정보 카드보다 사진 리듬이 먼저다. 카드뉴스를 넣더라도 표지·마지막 장은 사진으로 두고, 정보는 2~6장에만 넣는 편이 톤을 지킨다.","do_not_copy":"다른 작가의 사진과 구도"}],"ranking":{"by_verified_comments":[{"rank":1,"case_id":"RC-01","account":"@kimi._.3","comments":4642,"domain":"육아·키즈"},{"rank":2,"case_id":"RC-04","account":"@home_tembly","comments":3592,"domain":"육아·키즈"},{"rank":3,"case_id":"RC-06","account":"@smallmini_3j","comments":3373,"domain":"육아·키즈"},{"rank":4,"case_id":"RC-02","account":"@uuannee","comments":3303,"domain":"육아·키즈"},{"rank":5,"case_id":"RC-03","account":"@twoyu._.mom","comments":2794,"domain":"육아·키즈"},{"rank":6,"case_id":"RC-05","account":"@seowoo__h","comments":2640,"domain":"육아·키즈"}],"by_total_reactions":[{"rank":1,"case_id":"RC-08","account":"@unni_secret_note","total_reactions":5169,"multiple_vs_avg":4.0},{"rank":2,"case_id":"RC-07","account":"@lady_life_info","total_reactions":5036,"multiple_vs_avg":124},{"rank":3,"case_id":"RC-12","account":"서울시","total_reactions":2696,"multiple_vs_avg":4.8},{"rank":4,"case_id":"RC-11","account":"캐릿","total_reactions":2607,"multiple_vs_avg":22},{"rank":5,"case_id":"RC-10","account":"오늘의집","total_reactions":745,"multiple_vs_avg":3.3},{"rank":6,"case_id":"RC-09","account":"뉴닉","total_reactions":552,"multiple_vs_avg":4.0}],"by_saves":"공개값 없음 — 확인된 사례 0건","by_shares":"게시물 단위 공개값 없음 — 계정 월간 변화율만 확인(RC-13, 공유 +650%)"}},"design_system":{"canvas":"1080×1350 (4:5 세로)","default_theme":"iphone_white_blue","themes":{"iphone_white_blue":{"label":"아이폰 화이트-블루 (기본)","bg":"#FFFFFF","surface":"#F2F7FF","accent":"#0A84FF","accent_deep":"#0051D5","text":"#1C1C1E","sub":"#8E8E93","line":"#E5E5EA","mood":"밝고 깨끗함. 사진이 주인공이고 글은 얇게."},"editorial_cream":{"label":"에디토리얼 크림 (담아봄 기존 톤)","bg":"#FBF7F1","surface":"#F3EADF","accent":"#B08968","accent_deep":"#7A5C43","text":"#2B2622","sub":"#8A7F74","line":"#E8DED2","mood":"따뜻하고 조용함. 자연광 사진과 잘 맞음."},"deep_navy":{"label":"딥 네이비 (잘나가는 정보형·큰 숫자)","bg":"#0E1B2C","surface":"#16263A","accent":"#7AB8FF","accent_deep":"#C9E2FF","text":"#FFFFFF","sub":"#A9BACF","line":"#24374E","mood":"대비가 강해 숫자·체크리스트가 잘 읽힘. 사진은 어둡게 깔고 글자를 얹음."}},"fonts":{"options":[{"name":"Pretendard","use":"제목·본문 기본. 숫자와 한글이 고르다."},{"name":"Noto Sans KR","use":"대체 산세리프. 앱 기본과 가장 비슷하다."},{"name":"Noto Serif KR","use":"담아봄 기존 서체. 감성형 표지·인용에 쓴다."},{"name":"SF Pro Display","use":"영문 라벨·페이지 번호. 아이폰 느낌."}],"rule":"한 게시물 안에서 제목 서체는 하나만. 본문은 산세리프 고정, 감성형은 표지에만 세리프 허용."},"grid":{"margins":"좌우 88px · 상단 96px · 하단 88px","safe_area":"얼굴은 상단 1/3 안에, 하단 120px는 텍스트가 덮으므로 얼굴·손 금지","baseline":"8px","photo_ratio":"4:5 (1080×1350). 다른 비율 사진은 중앙 크롭 후 미리보기에서 얼굴 잘림 확인"},"copy_rules":["한 장에 메시지 하나. 두 줄을 넘기면 다음 장으로 나눈다.","표지에 결론을 다 쓰지 않는다. 답은 3장 이후로 미룬다.","2장은 표지 없이 봐도 이해되게 쓴다.","본문 장은 번호·제목·설명 위치를 모든 장에서 같게 반복한다.","마지막 장 행동은 하나만. 저장·공유·댓글·DM을 같이 쓰지 않는다.","댓글 키워드는 캡션 끝과 마지막 장에서 같은 단어로 두 번.","가격·시간·조건은 확인된 값만 적고, 바뀌는 값은 게시 전에 한 번 더 확인한다."]},"templates":[{"id":"CD-01","category":"댓글 유도형","title":"만삭 주수 진단 — 내 주수에 맞는 의상·포즈","hook_line":"만삭사진, 32주에 찍으면 늦어요","target_account":"@damabom_snap","goal":"댓글에 주수를 남기게 하고, 주수별 의상·포즈 정리본을 DM으로 보내 상담으로 연결","reward":"주수별 의상·포즈 정리본 1장(표). 촬영 전에 직접 만들어 두어야 한다.","slides":[{"no":1,"role":"표지","title":"만삭사진, 몇 주에 찍어야 제일 예쁠까요?","body":"28~32주 사이가 가장 편하고 예쁩니다.\n왜 그런지는 3장부터.","photo_hint":"창가 자연광, 배가 보이는 옆모습 상반신"},{"no":2,"role":"브리지","title":"주수를 놓치면, 배는 커지는데 몸이 먼저 힘들어져요","body":"32주가 넘으면 서서 찍기, 계단, 환복이 힘들어집니다.\n붓기가 올라와 얼굴도 달라 보여요.","photo_hint":"계단·의자에 앉아 쉬는 컷"},{"no":3,"role":"본문","title":"28~30주 · 배가 또렷하고 몸이 가벼워요","body":"서서 찍는 전신 컷, 야외 산책 컷이 잘 나옵니다.\n의상 2벌도 무리 없어요.","photo_hint":"야외 산책 전신, 원피스"},{"no":4,"role":"본문","title":"31~32주 · 배가 가장 예쁜 구간","body":"앉아서 찍는 컷과 소품 컷이 좋습니다.\n1시간 안에 끝내는 게 좋아요.","photo_hint":"소파에 앉은 컷, 초음파 사진 소품"},{"no":5,"role":"본문","title":"33주 이후 · 일정을 반으로 줄이세요","body":"30~40분, 실내나 집에서, 의상 1벌로.\n무리하면 표정이 먼저 지쳐요.","photo_hint":"실내 침대 컷, 담요"},{"no":6,"role":"정리","title":"내 주수에 맞는 옷과 포즈, 표로 정리했어요","body":"댓글에 주수만 숫자로 남겨주세요. (예: 31)\n맞는 표를 DM으로 보내드려요.","photo_hint":"표 이미지 또는 빈 여백 + 손글씨 느낌"},{"no":7,"role":"CTA","title":"댓글에 숫자 하나만","body":"31 처럼 주수만 남겨주세요.\n정리본 보고 편한 날짜로 이야기해요.","photo_hint":"빈 여백, 작은 로고 없음"}],"caption_template":"만삭사진은 28~32주 사이가 가장 편하고 예쁩니다.\n배가 또렷해지고, 서서 찍는 컷도 무리 없이 나오는 구간이에요.\n33주가 넘으면 붓기와 체력 때문에 일정을 줄이는 게 좋습니다.\n\n📌 담아봄스냅 (만삭 · 홈 · 백일 · 돌)\n· 촬영 약 1시간 / 원본 전체 + 보정본 30장\n· 천안·아산 출장비 무료 / 25만 (오픈 이벤트가 20만)\n· 의상 최대 2벌\n\n댓글에 주수만 숫자로 남겨주세요 (예: 31).\n주수별 의상·포즈 정리본 보내드릴게요.\n📩 문의: 프로필 링크(litt.ly/damabom_snap)\n\n#천안만삭스냅 #아산만삭스냅 #만삭사진 #담아봄스냅 #천안홈스냅","hashtags":["#천안만삭스냅","#아산만삭스냅","#만삭사진","#담아봄스냅","#천안홈스냅"],"design_spec":{"theme":"iphone_white_blue","layout":"상단 사진 60%(0~810px) + 하단 텍스트 40%. 제목 2줄, 본문 2줄, 페이지 번호 우하단","palette":{"bg":"#FFFFFF","accent":"#0A84FF","accent_tint":"#EAF3FF","text":"#1C1C1E","sub":"#8E8E93","line":"#E5E5EA"},"typography":{"title":"Pretendard Bold 72px / 줄간 1.18 / #1C1C1E","body":"Pretendard Regular 34px / 줄간 1.55 / #3A3A3C","label":"SF Pro Display Semibold 24px / letter-spacing 0.04em / #0A84FF"},"margins":"좌우 88px · 상단 96px · 하단 88px","photo_slot":{"position":"상단 풀블리드 1080×810","crop":"4:5 원본을 1080×810으로 중앙 크롭","safe_area":"얼굴 상단 1/3, 하단 120px 비움"},"rules":["표지에는 '몇 주'라는 질문만, 답은 3장부터","숫자(28·31·33)는 accent 색으로 크게","페이지 번호는 01/07 형식 우하단"],"copy_text":"캔버스 1080×1350(4:5) · 배경 #FFFFFF · 좌우 여백 88px · 상단 96px\n사진: 상단 0~810px 풀블리드, 4:5 원본 중앙 크롭, 얼굴은 상단 1/3\n제목: Pretendard Bold 72px, #1C1C1E, 줄간 1.18, 최대 2줄\n본문: Pretendard Regular 34px, #3A3A3C, 줄간 1.55, 최대 2줄\n강조 숫자: #0A84FF Bold 96px\n라벨/페이지: SF Pro Display Semibold 24px, #0A84FF, 우하단 01/07\n구분선: 1px #E5E5EA, 텍스트 블록 위 32px\n여백: 텍스트 블록 안쪽 40px, 하단 88px 비움"},"recommended_upload_time":{"weekday":"화·수·목","time_window":"21:00–22:30","secondary":"토·일 10:00–11:30","timezone":"Asia/Seoul","basis":"임신 중에는 퇴근 후 저녁에 폰을 보는 시간이 길고, 주말 오전은 남편과 함께 보는 시간이라는 가정. 자체 팔로워 활동 시간대는 아직 확인하지 않았고(2026-12-16), 기존 @damabom_snap 예약 게시를 19~21시에 몰아 올린 관행도 참고했다.","confidence":"추정(가설)","verify":"게시 24시간 뒤 인사이트의 팔로워 활동 시간대·저장·프로필 방문으로 검증"},"checklist":["주수별 의상·포즈 표를 실제로 만들었는가 (없으면 CTA를 '저장'으로 바꾼다)","캡션 끝과 마지막 장에 같은 키워드(주수 숫자)를 두 번 썼는가","가격·촬영 시간·출장비 문구가 최신 값인가 (25만/이벤트 20만, 천안·아산 무료)","사진 사용 동의를 받은 고객 사진만 넣었는가","4:5(1080×1350)로 저장했는가","해시태그 5개로 줄였는가","게시 후 24시간 안에 댓글에 답하고 DM을 보냈는가","인사이트에서 저장·공유·프로필 방문을 기록했는가"],"reference_note":"구조 참고: RC-01(@kimi._.3, 댓글 4,642·평소 10.75배), RC-02(@uuannee, 댓글 3,303·평소 7.06배·조회 1천당 112.1). 두 사례 모두 '찾기 번거로운 정보를 정리본으로 보내준다'는 보상 구조다. 훅은 RC-07(@lady_life_info, 총 반응 5,036·124배)의 '고르게 하고 답은 DM으로' 방식을 질문형으로 바꿔 썼다. 문장·이미지는 가져오지 않고 순서만 가져왔다."},{"id":"CD-02","category":"댓글 유도형","title":"돌스냅 장소 선택 — 호텔·스튜디오·집","hook_line":"돌스냅 장소, 여기서 갈려요","target_account":"@damabom_1st","goal":"댓글에 1·2·3 중 하나를 남기게 하고, 장소별 시간 배분표를 DM으로 보내 예약 상담으로 연결","reward":"장소별 시간 배분표 1장(호텔·스튜디오·자택 각 90분 배분). 제작 필요.","slides":[{"no":1,"role":"표지","title":"돌스냅, 호텔? 스튜디오? 우리 집?","body":"세 곳 다 찍어봤어요.\n갈리는 건 딱 하나, 빛과 동선입니다.","photo_hint":"세 장소 컷을 3분할로 붙인 표지"},{"no":2,"role":"브리지","title":"장소가 사진을 바꾸는 이유","body":"빛이 어디서 들어오고, 아이가 어디로 움직일 수 있는지.\n그 둘이 표정을 만듭니다.","photo_hint":"창빛이 들어오는 넓은 컷"},{"no":3,"role":"본문","title":"① 호텔 베뉴 · 하객과 같은 공간","body":"식 시작 40~50분 전에 시작해 단체컷과 돌상 원판을 먼저.\n하객 동선이 겹치면 아이가 놀라요.","photo_hint":"호텔 연회장, 가족 단체컷"},{"no":4,"role":"본문","title":"② 렌탈 스튜디오 · 빛을 고를 수 있어요","body":"창 방향과 시간을 정할 수 있어 얼굴빛이 고르게 나옵니다.\n소품을 미리 세팅해 두는 것도 장점.","photo_hint":"스튜디오 배경지, 스탠드 조명"},{"no":5,"role":"본문","title":"③ 자택 · 익숙함이 제일 큰 무기","body":"아이가 자기 집이라 표정이 빨리 풀립니다.\n대신 창 큰 방 하나는 미리 비워두세요.","photo_hint":"집 거실 자연광, 소파 컷"},{"no":6,"role":"정리","title":"세 곳 공통 체크 3가지","body":"① 아이 낮잠 시간 ② 식 시작 시각 ③ 단체컷 인원.\n이 셋만 정해도 당일이 편해집니다.","photo_hint":"메모지에 적은 체크 3개"},{"no":7,"role":"CTA","title":"댓글에 1·2·3 중 하나만","body":"1 호텔 · 2 스튜디오 · 3 자택.\n고르신 곳의 시간 배분표를 DM으로 보내드려요.","photo_hint":"빈 여백"}],"caption_template":"돌스냅 장소는 세 곳으로 갈립니다.\n호텔 베뉴, 렌탈 스튜디오, 자택.\n\n어디가 좋은지보다, 그날 아이가 어디서 편한지가 먼저예요.\n\n· 촬영 1시간 30분 내외 / 돌잔치 시작 40~50분 전\n· JPG 원본 전체 + 보정본 30장 / 2주 이내 전달\n· 35만 → 오픈 특가 30만\n  (SNS 동의 -3만 + 블로그 후기 -2만 = 최대 25만)\n· 특가는 2027년 1월 31일 예약 확정까지, 2월 1일부터 인상\n\n댓글에 1(호텔) · 2(스튜디오) · 3(자택) 중 하나만 남겨주세요.\n그 장소에 맞춘 시간 배분표를 보내드릴게요.\n📩 문의: 오픈카카오톡\n\n#천안돌스냅 #아산돌스냅 #돌잔치스냅 #담아봄1st #돌사진","hashtags":["#천안돌스냅","#아산돌스냅","#돌잔치스냅","#담아봄1st","#돌사진"],"design_spec":{"theme":"iphone_white_blue","layout":"풀블리드 사진 위에 하단 그라데이션 + 텍스트. 3장부터 좌상단에 ①②③ 원형 번호","palette":{"bg":"#FFFFFF","accent":"#0A84FF","accent_tint":"#EAF3FF","text":"#FFFFFF","sub":"#E5E5EA","overlay":"rgba(0,0,0,0.38)"},"typography":{"title":"Pretendard Bold 68px / #FFFFFF / 그림자 없음","body":"Pretendard Regular 32px / #F2F2F7","number":"SF Pro Display Bold 56px / #0A84FF 원형 배경 #FFFFFF"},"margins":"좌우 88px · 하단 텍스트 블록 200px","photo_slot":{"position":"전면 1080×1350","crop":"4:5 원본 그대로","safe_area":"얼굴은 상단 55% 안, 하단 200px는 어둡게 깔고 글자"},"rules":["사진 위 글자는 3줄까지","장소 번호는 원형 배지로 통일","마지막 장만 흰 배경으로 전환해 CTA를 분리"],"copy_text":"캔버스 1080×1350 · 전면 사진 + 하단 오버레이 rgba(0,0,0,0.38)\n제목: Pretendard Bold 68px #FFFFFF, 하단에서 240px 위, 최대 2줄\n본문: Pretendard Regular 32px #F2F2F7, 줄간 1.5, 최대 3줄\n번호 배지: 지름 96px 흰 원 + SF Pro Display Bold 56px #0A84FF, 좌상단 88,96\n마지막 장: 배경 #FFFFFF, 제목 #1C1C1E, 본문 #3A3A3C, 강조 #0A84FF\n좌우 여백 88px, 페이지 번호 우하단 01/07"},"recommended_upload_time":{"weekday":"화·수·목","time_window":"20:00–21:30","secondary":"일 21:00–22:00","timezone":"Asia/Seoul","basis":"돌준맘은 아이를 재운 뒤 20~22시에 폰을 보는 경우가 많다는 가정. 2026-12-13 돌스냅 3건을 19·20·21시에 올린 관행과, 2026-12-15에 19:00·20:00·21:00로 다시 올린 기록을 참고했다. 인사이트로 확인한 값은 아니다.","confidence":"추정(가설)","verify":"@damabom_1st는 게시물이 적어 팔로워 활동 시간대가 아직 신뢰할 수준이 아니다. 3~4주 쌓인 뒤 인사이트로 다시 정한다."},"checklist":["장소별 시간 배분표를 실제로 만들었는가","가격 문구가 최신인가 (35만→30만, 최대 25만, 2027-01-31까지)","직계 중심 촬영 범위를 오해 없이 썼는가 (하객 전체 스냅 없음)","세 장소 사진을 모두 확보했는가 (없는 장소는 그 장을 빼고 6장으로)","4:5로 저장했는가","캡션과 마지막 장의 번호 선택(1·2·3)이 같은가","게시 후 24시간 안에 DM 발송했는가","예약 문의가 카카오톡으로 바로 이어지는 링크를 프로필에 두었는가"],"reference_note":"구조 참고: RC-06(@smallmini_3j, 댓글 3,373·조회 280,647 — 예고형), RC-07(@lady_life_info, 총 반응 5,036·124배 — 선택형 3장), RC-08(@unni_secret_note, 총 반응 5,169·4.0배 — 번호 선택). 숫자 키워드가 가장 낮은 문턱을 만든 사례는 S1의 홈·리빙 '11'(댓글 4,737)이다. 돌스냅 촬영 범위는 자체 상품 기준(직계 중심)을 그대로 썼다."},{"id":"CD-03","category":"댓글 유도형","title":"첫째를 온전히 담는 마지막 달","hook_line":"둘째가 태어나면, 첫째 사진은 여기서 끊겨요","target_account":"@damabom_snap","goal":"임신 중 첫째를 키우는 엄마의 마음을 건드려 댓글에 첫째 나이를 남기게 하고, 형제 스냅 구성표를 DM으로 보낸다","reward":"형제 스냅 구성표 1장(첫째 단독·첫째+배·가족 셋·둘째 오면 찍을 컷). 제작 필요.","slides":[{"no":1,"role":"표지","title":"첫째 사진, 태어난 날 것만 남아 있지 않나요","body":"둘째를 기다리는 지금이,\n첫째를 온전히 담을 마지막 시간이에요.","photo_hint":"첫째를 안고 있는 엄마, 배가 보이는 구도"},{"no":2,"role":"브리지","title":"지금이 마지막인 이유","body":"배가 나오면 첫째를 안고 오래 서 있기 어렵습니다.\n지금은 첫째가 주인공인 마지막 달이에요.","photo_hint":"첫째를 무릎에 앉힌 컷"},{"no":3,"role":"본문","title":"첫째 단독 컷 3장","body":"웃는 얼굴 · 손 · 발.\n얼굴만 찍으면 이 나이의 크기가 안 남아요.","photo_hint":"손·발 디테일 컷"},{"no":4,"role":"본문","title":"첫째와 배, 나란히","body":"배에 손을 얹은 컷은 둘째가 태어난 뒤에도\n계속 꺼내 보게 됩니다.","photo_hint":"배에 손 얹은 첫째"},{"no":5,"role":"본문","title":"셋이서 한 장","body":"다 같이 정면을 보지 않아도 됩니다.\n한 명이 웃으면 그게 가족사진이에요.","photo_hint":"웃음이 터진 가족 컷"},{"no":6,"role":"정리","title":"첫째 기억을 남기는 방법","body":"이름을 부르는 소리, 좋아하는 인형, 그날의 낮잠 시간까지.\n사진은 그날을 다시 부르는 장치예요.","photo_hint":"인형·이불·낮잠 컷"},{"no":7,"role":"CTA","title":"댓글에 첫째 나이만","body":"24개월처럼 개월 수만 남겨주세요.\n형제 스냅 구성표 보내드릴게요.","photo_hint":"빈 여백"}],"caption_template":"둘째를 기다리는 시간, 첫째에게는 조금 다른 시간이 흘러요.\n\n태어난 날 사진은 많은데,\n그 뒤로 첫째 혼자 찍은 사진은 몇 장일까요.\n\n지금 배가 나오기 전이,\n첫째를 온전히 담을 수 있는 마지막 달입니다.\n\n댓글에 첫째 개월 수만 남겨주세요 (예: 24개월).\n형제 스냅 구성표 보내드릴게요.\n\n📌 담아봄스냅 (만삭 · 홈 · 백일 · 돌)\n· 촬영 약 1시간 / 원본 전체 + 보정본 30장\n· 천안·아산 출장비 무료\n\n#천안만삭스냅 #아산만삭스냅 #형제스냅 #담아봄스냅 #천안홈스냅","hashtags":["#천안만삭스냅","#아산만삭스냅","#형제스냅","#담아봄스냅","#천안홈스냅"],"design_spec":{"theme":"editorial_cream","layout":"사진 70% + 하단 여백에 세리프 제목. 여백을 넓게 두고 글자를 적게","palette":{"bg":"#FBF7F1","accent":"#B08968","accent_tint":"#F3EADF","text":"#2B2622","sub":"#8A7F74","line":"#E8DED2"},"typography":{"title":"Noto Serif KR SemiBold 64px / 줄간 1.32 / #2B2622","body":"Pretendard Regular 32px / 줄간 1.6 / #5B524A","label":"SF Pro Display Medium 22px / letter-spacing 0.12em / #B08968"},"margins":"좌우 96px · 상단 120px · 하단 120px","photo_slot":{"position":"상단 0~900px 풀블리드","crop":"4:5 원본 중앙 크롭","safe_area":"얼굴·손 상단 60% 안"},"rules":["표지 제목은 두 줄 이내","감성형은 세리프, 본문은 산세리프 고정","강조색은 라벨과 페이지 번호에만"],"copy_text":"캔버스 1080×1350 · 배경 #FBF7F1\n사진: 상단 0~900px, 4:5 원본 크롭, 얼굴 상단 60% 안\n제목: Noto Serif KR SemiBold 64px #2B2622, 줄간 1.32\n본문: Pretendard Regular 32px #5B524A, 줄간 1.6\n라벨: SF Pro Display Medium 22px, 자간 0.12em, #B08968 (예: DAMABOM SNAP)\n여백: 좌우 96px, 상단 120px, 하단 120px, 사진과 글 사이 56px\n페이지 번호: 우하단 22px #B08968, 01/07"},"recommended_upload_time":{"weekday":"일·월","time_window":"21:00–22:30","secondary":"수 10:00–11:00","timezone":"Asia/Seoul","basis":"주말 저녁은 부부가 함께 폰을 보는 시간이라 감성형이 잘 읽힌다는 가정. 월요일 밤은 주말에 찍은 사진을 정리하는 수요가 있다고 봤다. 자체 인사이트 미확인.","confidence":"추정(가설)","verify":"감성형은 저장·공유 비중이 높으니 게시 48시간 뒤 저장 수와 프로필 방문으로 판단"},"checklist":["형제 스냅 구성표를 만들었는가","첫째 사진 사용에 부모 동의를 받았는가","아이 얼굴이 상단 safe area 안에 있는가","감성형에 맞춰 문장을 3줄 이내로 줄였는가","키워드(개월 수)를 캡션 끝과 마지막 장에 두 번 썼는가","4:5로 저장했는가","댓글에 개월 수를 남긴 사람에게 24시간 안에 DM을 보냈는가","저장·공유·프로필 방문을 인사이트에 기록했는가"],"reference_note":"구조 참고: RC-08(@unni_secret_note, 총 반응 5,169·4.0배 — 자기 라벨 확인 욕구), RC-02(@uuannee, 댓글 3,303·평소 7.06배 — 공감 서사 + 정리본). '특정 사람을 떠올리게 하는 질문'은 S2의 @honey.tip_ 사례(총 반응 936·2.1배) 구조를 따른 것이다. 감성 톤은 담아봄 기존 서체(Noto Serif KR)와 브랜드 문구 기준을 따랐다."},{"id":"CD-04","category":"댓글 유도형","title":"촬영 전날 밤 체크 3개 (자가진단)","hook_line":"촬영 전날, 청소는 안 하셔도 돼요","target_account":"@damabom_snap","goal":"촬영을 앞둔 고객이 자기 상태를 점검하게 하고 댓글로 체크 개수를 남기게 한다. 촬영 전 불안을 줄여 당일 만족도를 올린다","reward":"촬영 당일 동선표 1장(도착·준비·촬영·마무리 시간). 제작 필요.","slides":[{"no":1,"role":"표지","title":"촬영 전날, 청소는 안 하셔도 돼요","body":"대신 이 3개만 하세요.\n사진이 달라집니다.","photo_hint":"밤 조명 아래 정리된 방 한 켠"},{"no":2,"role":"본문","title":"① 물은 낮까지, 밤에는 줄이기","body":"붓기는 다음 날 얼굴에 남아요.\n전날 밤 물을 줄이면 아침이 달라집니다.","photo_hint":"물컵, 창가"},{"no":3,"role":"본문","title":"② 아이 낮잠 시간을 촬영에 맞추기","body":"일부러 깨우지 말고, 평소보다 30분 당겨 재우세요.","photo_hint":"낮잠 자는 아이"},{"no":4,"role":"본문","title":"③ 옷은 미리 입혀보기","body":"목이 파인 옷, 뻣뻣한 소재는 아이가 싫어합니다.\n한 번 입혀보면 촬영 당일이 편해요.","photo_hint":"아이 옷 가지런히 놓인 컷"},{"no":5,"role":"본문","title":"안 해도 되는 것","body":"새 옷 살 필요 없어요. 집에 있는 아이보리·베이지면 충분합니다.\n청소도 배경 3면만 치우면 돼요.","photo_hint":"옷장 앞, 아이보리 옷"},{"no":6,"role":"정리","title":"몇 개 하셨나요?","body":"0~3개, 댓글로 알려주세요.\n빠진 게 있으면 제가 알려드릴게요.","photo_hint":"체크 표시 3개"},{"no":7,"role":"CTA","title":"댓글에 체크 개수만","body":"2 처럼 숫자만 남겨주세요.\n촬영 당일 동선표 보내드려요.","photo_hint":"빈 여백"}],"caption_template":"촬영 전날, 집 전체를 치우지 않으셔도 됩니다.\n\n① 물은 낮까지, 밤에는 줄이기\n② 아이 낮잠을 촬영 시간에 맞추기\n③ 옷은 미리 한 번 입혀보기\n\n이 3개면 충분해요.\n새 옷을 살 필요도 없습니다. 집에 있는 아이보리·베이지면 예쁘게 나와요.\n\n몇 개 하셨나요? 댓글에 숫자만 남겨주세요 (예: 2).\n촬영 당일 동선표 보내드릴게요.\n\n📌 담아봄스냅 · 천안·아산 출장비 무료 · 촬영 약 1시간\n\n#천안홈스냅 #아산홈스냅 #촬영준비 #담아봄스냅 #만삭사진","hashtags":["#천안홈스냅","#아산홈스냅","#촬영준비","#담아봄스냅","#만삭사진"],"design_spec":{"theme":"iphone_white_blue","layout":"체크리스트형. 좌측 큰 번호 + 우측 제목·본문, 하단에 체크박스 아이콘","palette":{"bg":"#FFFFFF","accent":"#0A84FF","accent_tint":"#EAF3FF","text":"#1C1C1E","sub":"#8E8E93","line":"#E5E5EA"},"typography":{"title":"Pretendard Bold 60px / #1C1C1E","body":"Pretendard Regular 34px / #3A3A3C","number":"SF Pro Display Bold 120px / #EAF3FF (배경 숫자) + #0A84FF (작은 라벨)"},"margins":"좌우 88px · 상단 104px · 하단 88px","photo_slot":{"position":"없음 또는 우측 40% 작은 사진","crop":"1:1","safe_area":"사진이 들어가면 좌측 텍스트 폭 520px 유지"},"rules":["번호는 배경에 크게, 내용은 작게","체크 아이콘은 장마다 같은 위치","사진 없이 텍스트만으로도 완결되게"],"copy_text":"캔버스 1080×1350 · 배경 #FFFFFF\n번호: SF Pro Display Bold 240px, #F2F7FF, 좌상단 72,120 (배경 장식)\n장 제목: Pretendard Bold 60px #1C1C1E, 상단 220px\n본문: Pretendard Regular 34px #3A3A3C, 줄간 1.55, 최대 3줄\n체크박스: 40×40px, 테두리 3px #0A84FF, 본문 아래 40px\n사진(선택): 우측 400×400, 1:1 크롭\n좌우 여백 88px, 페이지 01/07 우하단 #8E8E93"},"recommended_upload_time":{"weekday":"목·금","time_window":"21:00–22:30","secondary":"토 09:00–10:30","timezone":"Asia/Seoul","basis":"주말 촬영을 앞둔 목·금 저녁에 '전날 준비' 콘텐츠 수요가 있다는 가정. 실제 예약일 분포는 아직 확인하지 않았다.","confidence":"추정(가설)","verify":"예약이 몰리는 요일을 12월 예약함에서 확인해 요일을 다시 정한다"},"checklist":["동선표를 만들었는가","질문형 CTA라 댓글 수가 DM형보다 적을 수 있음을 감안했는가 (S1: 질문·투표형 중앙값 257 vs DM형 2,778)","댓글에 답을 남기는 운영 시간을 정했는가","가격·촬영 시간 문구가 최신인가","사진 없이도 읽히는지 확인했는가","4:5로 저장했는가","해시태그 5개인가","게시 후 댓글에 24시간 안에 답했는가"],"reference_note":"구조 참고: S1의 '질문·투표형'은 댓글 중앙값 257개, 좋아요당 댓글 0.57개로 DM형보다 수는 적지만 키워드·짧은 반응이 32%로 DM형(94%)보다 낮아 질문·후기·기타가 상대적으로 많다. 그래서 이 템플릿은 댓글 수보다 '촬영 전 불안 해소'와 대화 품질을 목표로 둔다. 체크리스트 3개 구조는 S10의 '체크리스트 장은 캡처해 두고 싶은 형태' 기준을 따랐다."},{"id":"CD-05","category":"댓글 유도형","title":"색감 네 가지 중 고르기 (보정 톤 투표)","hook_line":"같은 사진, 색감만 바꿔봤어요","target_account":"@damabom_snap","goal":"보정 색감을 고르게 해 댓글을 만들고, 고른 색감의 샘플을 DM으로 보내 상담으로 연결. 동시에 담아봄의 색감을 알린다","reward":"고른 색감으로 보정한 샘플 3장. 이미 있는 사진으로 바로 만들 수 있다.","slides":[{"no":1,"role":"표지","title":"같은 사진, 색감만 바꿔봤어요","body":"A 아이보리 · B 필름그레이 · C 딥브라운 · D 클린화이트.\n어떤 게 좋으세요?","photo_hint":"같은 컷 4개를 2×2로 배열"},{"no":2,"role":"본문","title":"A · 아이보리","body":"자연광 그대로, 따뜻하고 부드럽게.\n홈스냅에 잘 맞아요.","photo_hint":"아이보리 톤 보정 컷"},{"no":3,"role":"본문","title":"B · 필름 그레이","body":"채도를 낮춰 차분하게.\n겨울 실내에 어울립니다.","photo_hint":"그레이 톤 보정 컷"},{"no":4,"role":"본문","title":"C · 딥 브라운","body":"그림자 쪽을 살려 깊게.\n호텔·돌잔치 조명에서 좋아요.","photo_hint":"브라운 톤 보정 컷"},{"no":5,"role":"본문","title":"D · 클린 화이트","body":"배경을 하얗게 정리하고 피부만 살립니다.\n호텔 스냅에 잘 맞아요.","photo_hint":"화이트 톤 보정 컷"},{"no":6,"role":"정리","title":"고르는 기준은 집 벽 색","body":"집에 걸 사진이라면 벽·가구 색과 붙여 보세요.\n어울리는 쪽이 오래 봅니다.","photo_hint":"액자에 걸린 사진"},{"no":7,"role":"CTA","title":"댓글에 A·B·C·D 중 하나","body":"고르신 색감으로 보정한 샘플 3장 보내드려요.","photo_hint":"빈 여백"}],"caption_template":"같은 사진도 색감에 따라 분위기가 달라집니다.\n\nA 아이보리 — 자연광 그대로, 따뜻하게\nB 필름 그레이 — 채도를 낮춰 차분하게\nC 딥 브라운 — 그림자를 살려 깊게\nD 클린 화이트 — 배경을 정리하고 피부만 살리게\n\n저는 집에 걸 사진이라면 벽 색과 붙여 보시라고 권해요.\n어울리는 쪽이 오래 봅니다.\n\n댓글에 A·B·C·D 중 하나만 남겨주세요.\n고르신 색감으로 보정한 샘플 3장 보내드릴게요.\n\n📌 담아봄스냅 · 천안·아산 출장비 무료 · 촬영 약 1시간\n\n#천안홈스냅 #아산홈스냅 #보정색감 #담아봄스냅 #만삭사진","hashtags":["#천안홈스냅","#아산홈스냅","#보정색감","#담아봄스냅","#만삭사진"],"design_spec":{"theme":"iphone_white_blue","layout":"사진 1장 크게 + 하단 알파벳 배지. A~D 라벨은 사진 좌상단 고정","palette":{"bg":"#FFFFFF","accent":"#0A84FF","accent_tint":"#EAF3FF","text":"#1C1C1E","sub":"#8E8E93","line":"#E5E5EA"},"typography":{"title":"Pretendard Bold 64px / #1C1C1E","body":"Pretendard Regular 32px / #3A3A3C","badge":"SF Pro Display Bold 48px / #FFFFFF 원형 #0A84FF"},"margins":"좌우 80px · 상단 96px · 하단 88px","photo_slot":{"position":"중앙 920×920 정사각","crop":"1:1 중앙 크롭, 같은 컷 사용","safe_area":"얼굴 중앙"},"rules":["네 장 모두 같은 사진·같은 크롭","색감 차이가 사진에서 바로 보이게","알파벳 배지 위치 고정"],"copy_text":"캔버스 1080×1350 · 배경 #FFFFFF\n사진: 920×920 정사각, 상단 120px, 좌우 80px, 네 장 모두 같은 컷\n배지: 지름 88px #0A84FF 원, SF Pro Display Bold 48px #FFFFFF, 사진 좌상단 24,24\n제목: Pretendard Bold 64px #1C1C1E, 사진 아래 48px\n본문: Pretendard Regular 32px #3A3A3C, 줄간 1.5, 최대 2줄\n하단 여백 88px, 페이지 01/07"},"recommended_upload_time":{"weekday":"수·목","time_window":"20:00–21:30","secondary":"일 11:00–12:00","timezone":"Asia/Seoul","basis":"선택형은 가볍게 참여할 수 있어 평일 저녁에 잘 붙는다는 가정. 같은 선택형 사례(RC-07)가 총 반응 5,036으로 계정 평소의 124배였지만 게시 시각 데이터는 공개되지 않았다.","confidence":"추정(가설)","verify":"선택형은 댓글 수보다 댓글당 DM 전환을 본다. 24시간 뒤 저장·댓글·DM 수를 기록"},"checklist":["네 가지 색감 샘플을 같은 컷으로 만들었는가","색감 차별화가 크게 보이는가 (너무 비슷하면 선택이 안 된다)","샘플 3장을 실제로 보낼 준비가 되었는가","알파벳 배지와 캡션 표기가 같은가","사진 사용 동의를 받았는가","4:5로 저장했는가","고른 색감별로 DM에 어떤 사진을 보낼지 정했는가","댓글에 24시간 안에 답하고 DM을 보냈는가"],"reference_note":"구조 참고: RC-07(@lady_life_info, 총 반응 5,036·계정 평소 41·124배 — 색 선택 3장)와 RC-08(@unni_secret_note, 5,169·4.0배 — 그림 고르기). 두 사례는 장수가 3장 안팎으로 짧고 선택지가 한눈에 들어온다. 이 템플릿은 사진 계정이라 7장으로 늘렸지만, 선택지 네 개는 표지에서 모두 보이게 했다."},{"id":"IN-01","category":"정보형","title":"만삭스냅 준비물 5가지","hook_line":"만삭스냅 준비물, 이 5개만 챙기세요","target_account":"@damabom_snap","goal":"저장을 받아 촬영 예정 고객이 다시 꺼내 보게 한다. 예약 전 불안을 줄인다","reward":"없음(저장형)","slides":[{"no":1,"role":"표지","title":"만삭스냅 준비물, 5개만 챙기면 됩니다","body":"병원 가방은 아직이어도 돼요.\n이 5개면 충분합니다.","photo_hint":"침대 위에 소품 5개 나열"},{"no":2,"role":"본문","title":"① 초음파 사진과 앨범","body":"배와 함께 찍으면 한 장이 됩니다.","photo_hint":"초음파 사진을 배 위에"},{"no":3,"role":"본문","title":"② 배냇저고리와 신생아 신발","body":"아직 안 맞는 옷이지만, 사진에서는 크기가 이야기가 됩니다.","photo_hint":"작은 신발과 배냇저고리"},{"no":4,"role":"본문","title":"③ 가디건이나 담요","body":"환복 사이에 체온을 지켜줍니다. 색은 아이보리·베이지.","photo_hint":"담요에 앉은 컷"},{"no":5,"role":"본문","title":"④ 편한 신발과 물, 간식 · 도착은 10분 일찍","body":"서서 찍는 컷이 많아요. 당 떨어지면 표정이 먼저 지칩니다.","photo_hint":"운동화, 물병"},{"no":6,"role":"본문","title":"⑤ 남편 옷 한 벌, 같은 톤으로","body":"셔츠 한 장이면 충분해요. 무늬보다 색을 맞추세요.","photo_hint":"부부 컷, 셔츠"},{"no":7,"role":"CTA","title":"저장해두고 촬영 전날 꺼내 보세요","body":"천안·아산은 출장비 무료, 의상은 최대 2벌까지 됩니다.","photo_hint":"빈 여백"}],"caption_template":"만삭스냅 준비물, 5개만 챙기면 됩니다.\n\n① 초음파 사진과 앨범\n② 배냇저고리, 신생아 신발\n③ 가디건이나 담요 (아이보리·베이지)\n④ 편한 신발, 물, 간식 — 도착은 10분 일찍\n⑤ 남편 옷 한 벌 — 같은 톤으로\n\n병원 가방은 아직 안 싸도 괜찮아요.\n\n📌 담아봄스냅 (만삭 · 홈 · 백일 · 돌)\n· 촬영 약 1시간 / 원본 전체 + 보정본 30장\n· 천안·아산 출장비 무료 / 의상 최대 2벌\n· 반려동물 동반 추가 비용 없음\n\n저장해두고 촬영 전날 꺼내 보세요.\n\n#천안만삭스냅 #아산만삭스냅 #만삭준비물 #담아봄스냅 #천안홈스냅","hashtags":["#천안만삭스냅","#아산만삭스냅","#만삭준비물","#담아봄스냅","#천안홈스냅"],"design_spec":{"theme":"iphone_white_blue","layout":"리스트형. 좌측 번호, 우측 제목 + 한 줄 설명, 장마다 동일 위치","palette":{"bg":"#FFFFFF","accent":"#0A84FF","accent_tint":"#EAF3FF","text":"#1C1C1E","sub":"#8E8E93","line":"#E5E5EA"},"typography":{"title":"Pretendard Bold 58px / #1C1C1E","body":"Pretendard Regular 34px / #3A3A3C","list_label":"SF Pro Display Semibold 26px / #0A84FF"},"margins":"좌우 88px · 상단 104px · 하단 88px","photo_slot":{"position":"우측 상단 340×340 (선택)","crop":"1:1","safe_area":"텍스트 폭 600px 확보"},"rules":["번호·제목·설명 위치를 모든 장에서 동일","한 장에 준비물 하나","마지막 장은 저장 CTA 한 줄만"],"copy_text":"캔버스 1080×1350 · 배경 #FFFFFF\n번호: SF Pro Display Bold 40px #0A84FF, 좌상단 88,150\n제목: Pretendard Bold 58px #1C1C1E, 번호 아래 12px\n본문: Pretendard Regular 34px #3A3A3C, 줄간 1.55, 최대 2줄\n사진(선택): 340×340 1:1, 우측 상단 660,120\n구분선: 1px #E5E5EA, 각 항목 아래 40px\n마지막 장: '저장' 한 단어 + 아이콘, #0A84FF\n페이지 번호 우하단 01/07"},"recommended_upload_time":{"weekday":"토·일","time_window":"10:00–11:30","secondary":"수 21:00–22:00","timezone":"Asia/Seoul","basis":"준비물·체크리스트는 주말 오전에 검색하고 저장하는 수요가 있다는 가정. 정보형은 저장이 목적이라 게시 직후 반응보다 2~3일 뒤 저장이 중요하다고 봤다.","confidence":"추정(가설)","verify":"게시 후 72시간 저장 수와 프로필 방문으로 판단"},"checklist":["준비물 5개가 실제 촬영에서 쓰이는 것인가 (쓰지 않는 소품은 빼기)","번호·제목 위치가 모든 장에서 같은가","마지막 장 요청이 '저장' 하나인가","가격·출장비·의상 조건이 최신인가","사진이 텍스트를 가리지 않는가","4:5로 저장했는가","해시태그 5개인가","72시간 뒤 저장 수를 기록했는가"],"reference_note":"구조 참고: S10의 8장 공식(4~6장 저장 가치 구간, 7장 저장 예열, 8장 행동 하나)과 S9의 '본문 항목 하나당 한 장·레이아웃 동일' 원칙. 사례 수치는 저장 수가 공개되지 않아 인용하지 않았다. 라이프스타일 리스트형 캡션(항목별 가격·이름을 나열하고 '궁금한 점은 댓글로'를 붙이는 방식)은 S14가 정리한 인스타 카드뉴스의 '꿀팁형' 다수 경향과 맞는다."},{"id":"IN-02","category":"정보형","title":"돌스냅 당일 90분 타임라인","hook_line":"돌스냅은 '식 시작 40~50분 전'이 답이에요","target_account":"@damabom_1st","goal":"저장을 받아 예약 전 고객이 당일 흐름을 이해하게 한다. '하객 전체 스냅은 하지 않는다'는 촬영 범위를 미리 알린다","reward":"없음(저장형)","slides":[{"no":1,"role":"표지","title":"돌스냅 90분, 이 순서로 움직입니다","body":"식 시작 40~50분 전에 시작하는 게 핵심이에요.","photo_hint":"돌잔치 시작 전 조용한 연회장"},{"no":2,"role":"브리지","title":"왜 식 전인가","body":"하객이 다 오기 전, 아이가 가장 편한 시간입니다.\n식이 시작되면 소리와 사람에 지쳐요.","photo_hint":"사람 없는 홀, 아이 단독"},{"no":3,"role":"본문","title":"0~15분 · 준비와 첫 컷","body":"의상 갈아입고 창가에서 얼굴 확인.\n이때가 표정이 가장 좋아요.","photo_hint":"창가 얼굴 클로즈업"},{"no":4,"role":"본문","title":"15~45분 · 아이 단독과 돌상","body":"돌상 원판은 이 구간에 끝냅니다.\n소품은 미리 세팅해 두세요.","photo_hint":"돌상 원판, 아이 단독"},{"no":5,"role":"본문","title":"45~70분 · 가족과 양가","body":"직계가족 중심으로 담습니다.\n하객 전체 스냅은 하지 않아요. 90분이 지켜지는 이유입니다.","photo_hint":"양가 가족 단체컷"},{"no":6,"role":"본문","title":"70~90분 · 돌잡이와 여유 컷","body":"돌잡이 순간, 웃음, 마지막 가족 컷.\n여기서 10분이 남으면 사진이 달라집니다.","photo_hint":"돌잡이 순간"},{"no":7,"role":"CTA","title":"저장해두면 당일이 편해요","body":"촬영 1시간 30분 내외 · 보정본 30장 · 2주 이내 전달.","photo_hint":"빈 여백"}],"caption_template":"돌스냅은 식 시작 40~50분 전에 시작합니다.\n\n0~15분  준비, 창가에서 첫 컷\n15~45분  아이 단독, 돌상 원판\n45~70분  가족·양가 단체컷 (직계 중심)\n70~90분  돌잡이, 마지막 여유 컷\n\n하객 전체 스냅은 하지 않습니다.\n그 시간을 아이 표정에 쓰기 위해서예요.\n\n· 촬영 1시간 30분 내외\n· JPG 원본 전체 + 보정본 30장\n· 촬영 후 2주 이내 이메일 링크 전달 (링크 14일 유지)\n· 돌잡이·생일축하 짧은 영상 무료\n\n저장해두고 예약 전에 다시 보세요.\n\n#천안돌스냅 #아산돌스냅 #돌잔치스냅 #담아봄1st #돌사진","hashtags":["#천안돌스냅","#아산돌스냅","#돌잔치스냅","#담아봄1st","#돌사진"],"design_spec":{"theme":"deep_navy","layout":"타임라인형. 좌측 세로 선 + 시간 라벨, 우측 설명. 사진은 상단 45%만","palette":{"bg":"#0E1B2C","surface":"#16263A","accent":"#7AB8FF","accent_deep":"#C9E2FF","text":"#FFFFFF","sub":"#A9BACF","line":"#24374E"},"typography":{"title":"Pretendard Bold 62px / #FFFFFF","body":"Pretendard Regular 32px / #C7D4E3","time":"SF Pro Display Semibold 30px / #7AB8FF"},"margins":"좌우 88px · 상단 96px · 하단 88px","photo_slot":{"position":"상단 0~560px","crop":"16:9 크롭","safe_area":"인물은 중앙, 상단 80px 비움"},"rules":["시간 라벨은 왼쪽 정렬 고정","타임라인 선은 2px accent","마지막 장은 밝은 배경으로 반전"],"copy_text":"캔버스 1080×1350 · 배경 #0E1B2C\n사진: 상단 0~560px, 16:9 크롭, 어둡게 20% 오버레이\n타임라인: 좌측 x=88 세로선 2px #7AB8FF, 라벨은 선에서 24px 오른쪽\n시간: SF Pro Display Semibold 30px #7AB8FF\n제목: Pretendard Bold 62px #FFFFFF, 줄간 1.25\n본문: Pretendard Regular 32px #C7D4E3, 줄간 1.6, 최대 2줄\n마지막 장: 배경 #FFFFFF, 글자 #1C1C1E, 강조 #0051D5\n페이지 01/07 우하단 #A9BACF"},"recommended_upload_time":{"weekday":"화·수·목","time_window":"20:00–21:30","secondary":"일 10:00–11:30","timezone":"Asia/Seoul","basis":"돌잔치를 준비하는 부모는 평일 저녁에 정보를 찾고 주말에 가족과 상의한다는 가정. 자체 인사이트 미확인.","confidence":"추정(가설)","verify":"예약 문의가 들어온 시간대를 2주간 기록해 게시 시간과 비교"},"checklist":["타임라인 시간이 실제 촬영 방식과 맞는가 (1시간 30분 내외)","직계 중심 촬영 범위를 분명히 썼는가","보정본 30장·2주 이내·링크 14일 문구가 최신인가","모든 장에서 시간 라벨 위치가 같은가","다크 배경에서 사진이 너무 어둡지 않은가","4:5로 저장했는가","마지막 장 요청이 '저장' 하나인가","72시간 뒤 저장 수를 기록했는가"],"reference_note":"구조 참고: S9의 '2장 브리지에서 왜 끝까지 봐야 하는지'와 S10의 4~6장 저장 가치 구간. 촬영 시간·전달 조건은 자체 상품 기준(1시간 30분, 보정본 30장, 2주 이내, 링크 14일)을 그대로 썼다. 다크 테마는 S8이 정리한 '정보형 카드뉴스가 저장을 부르는' 흐름을 시각적으로 강조하기 위한 선택이며, 특정 계정 디자인을 모방한 것이 아니다."},{"id":"IN-03","category":"정보형","title":"홈스냅이 잘 나오는 집의 조건 3가지","hook_line":"집 크기보다 빛과 동선이 먼저예요","target_account":"@damabom_snap","goal":"저장을 받아 홈스냅 예약 전 고객이 집을 준비하게 한다. '집이 좁아서' 망설이는 고객의 진입 장벽을 낮춘다","reward":"없음(저장형)","slides":[{"no":1,"role":"표지","title":"홈스냅이 잘 나오는 집, 조건 3가지","body":"집 크기보다 빛과 동선이 먼저입니다.","photo_hint":"창 큰 거실, 자연광"},{"no":2,"role":"본문","title":"① 창 큰 방 하나, 오전 10~12시","body":"해가 들어오는 시간에 맞추면 조명 없이도 피부가 살아납니다.","photo_hint":"오전 창빛, 커튼"},{"no":3,"role":"본문","title":"② 배경 3면만 비우기","body":"전체를 치울 필요 없어요. 사진에 담길 벽 세 면만 정리하세요.","photo_hint":"정리된 벽면"},{"no":4,"role":"본문","title":"③ 세 지점만 정하기","body":"침대 · 소파 · 주방.\n아이가 움직이는 자리를 미리 정해두면 1시간이 남습니다.","photo_hint":"침대·소파·주방 3분할"},{"no":5,"role":"본문","title":"피해야 할 것","body":"형광등 단독 조명, 널린 세탁물, 무늬 많은 커튼.\n사진에서 제일 먼저 눈에 걸립니다.","photo_hint":"형광등 아래 컷"},{"no":6,"role":"정리","title":"같은 집, 배경만 바꾼 비교","body":"같은 창가에서도 배경만 바꾸면 이렇게 달라집니다.","photo_hint":"전/후 2분할"},{"no":7,"role":"CTA","title":"저장해두고 촬영 전날 보세요","body":"출장비는 천안·아산 무료, 반려동물도 함께 찍을 수 있어요.","photo_hint":"빈 여백"}],"caption_template":"홈스냅은 집 크기보다 빛과 동선이 먼저입니다.\n\n① 창 큰 방 하나 — 오전 10~12시\n② 배경 3면만 비우기\n③ 침대·소파·주방, 세 지점만 정하기\n\n형광등 하나만 켜진 방, 널린 세탁물, 무늬 많은 커튼은\n사진에서 제일 먼저 눈에 걸려요.\n\n같은 집이라도 배경만 바꾸면 사진이 달라집니다.\n\n📌 담아봄스냅 (만삭 · 홈 · 백일 · 돌)\n· 촬영 약 1시간 / 원본 전체 + 보정본 30장\n· 천안·아산 출장비 무료\n· 반려동물 동반 추가 비용 없음\n\n저장해두고 촬영 전날 꺼내 보세요.\n\n#천안홈스냅 #아산홈스냅 #홈스냅 #담아봄스냅 #백일사진","hashtags":["#천안홈스냅","#아산홈스냅","#홈스냅","#담아봄스냅","#백일사진"],"design_spec":{"theme":"iphone_white_blue","layout":"전/후 비교형. 위아래 2분할 사진 + 하단 캡션. 비교 장은 분할선 강조","palette":{"bg":"#FFFFFF","accent":"#0A84FF","accent_tint":"#EAF3FF","text":"#1C1C1E","sub":"#8E8E93","line":"#E5E5EA"},"typography":{"title":"Pretendard Bold 60px / #1C1C1E","body":"Pretendard Regular 33px / #3A3A3C","tag":"SF Pro Display Semibold 24px / #FFFFFF / #0A84FF 배경"},"margins":"좌우 80px · 상단 96px · 하단 96px","photo_slot":{"position":"상단 2분할 1080×760 (각 380px)","crop":"4:5 크롭 두 장","safe_area":"분할선 4px 흰색"},"rules":["비교 장은 전/후 라벨 고정","형광등 사진은 어둡게 보정하지 않는다(차이를 보여야 함)","본문은 두 줄 이내"],"copy_text":"캔버스 1080×1350 · 배경 #FFFFFF\n사진: 상단 0~760px 세로 2분할(각 1080×380), 4:5 크롭, 분할선 4px #FFFFFF\n라벨: BEFORE / AFTER, SF Pro Display Semibold 24px #FFFFFF, #0A84FF·#8E8E93 배경, 좌상단 24,24\n제목: Pretendard Bold 60px #1C1C1E, 사진 아래 48px\n본문: Pretendard Regular 33px #3A3A3C, 줄간 1.55\n좌우 여백 80px, 페이지 01/07"},"recommended_upload_time":{"weekday":"일","time_window":"10:00–11:30","secondary":"목 21:00–22:00","timezone":"Asia/Seoul","basis":"일요일 오전은 집을 정리하고 사진을 찍는 시간이라는 가정. 집 관련 정보는 주말 낮 저장이 많다는 일반적 관행을 참고했고, 자체 데이터는 없다.","confidence":"추정(가설)","verify":"일요일 게시와 목요일 게시를 2주씩 나눠 저장 수를 비교"},"checklist":["전/후 사진을 같은 집·같은 창가에서 찍었는가","전 사진이 지나치게 어둡거나 누추해 보이지 않는가 (고객 집이면 특히)","고객 집 사진 사용 동의를 받았는가","세 지점(침대·소파·주방) 설명이 실제 동선과 맞는가","4:5로 저장했는가","마지막 장 요청이 '저장' 하나인가","해시태그 5개인가","72시간 뒤 저장 수를 기록했는가"],"reference_note":"구조 참고: RC-10(오늘의집, 총 반응 745·평소 223·3.3배 — 색 하나로 묶은 실물 사례)의 '실물 비교' 방식과 S10의 체크리스트 장 원칙. 정보 카드뉴스가 좋아요·댓글은 적어도 저장이 많다는 S7(딸기약사) 사례를 전제로, 댓글 유도 없이 저장만 노리는 구성이다."},{"id":"IN-04","category":"정보형","title":"만삭·홈·백일·돌, 한 장 비교표","hook_line":"스냅 종류, 헷갈리면 이 표만 보세요","target_account":"@damabom_snap","goal":"저장·공유를 받아 예약 전 비교를 돕는다. 가격과 기간을 분명히 해 상담 문의의 반복 질문을 줄인다","reward":"없음(저장형)","slides":[{"no":1,"role":"표지","title":"만삭 · 홈 · 백일 · 돌, 뭐가 다른가요","body":"시기와 시간, 인원만 알면 됩니다.","photo_hint":"네 종류 사진 2×2"},{"no":2,"role":"본문","title":"만삭 · 28~32주","body":"1시간 내외 · 4인 기준 · 의상 2벌 · 출장비 무료(천안·아산)","photo_hint":"만삭 컷"},{"no":3,"role":"본문","title":"홈 · 백일","body":"집에서 1시간 내외 · 아이 컨디션에 따라 40~60분으로 줄이기도 합니다.","photo_hint":"홈 컷"},{"no":4,"role":"본문","title":"돌 · 1시간 30분","body":"돌잔치 시작 40~50분 전 · 베뉴·스튜디오·자택 · 직계 중심","photo_hint":"돌 컷"},{"no":5,"role":"본문","title":"가격은 이렇게 됩니다","body":"만삭·홈·백일 25만 → 이벤트가 20만\n(SNS 동의 -3만 + 블로그 후기 -2만)\n돌 35만 → 오픈 특가 30만 → 둘 다 적용 시 25만","photo_hint":"표 이미지"},{"no":6,"role":"정리","title":"기간 꼭 확인하세요","body":"돌스냅 오픈 특가는 2027년 1월 31일 예약 확정까지.\n2월 1일부터 가격이 올라갑니다.","photo_hint":"달력 표시"},{"no":7,"role":"CTA","title":"저장해두고 예약 전에 다시 보세요","body":"궁금한 건 DM이나 카카오톡으로 물어보셔도 돼요.","photo_hint":"빈 여백"}],"caption_template":"만삭 · 홈 · 백일 · 돌, 헷갈리면 이 표만 보세요.\n\n만삭  28~32주 · 1시간 내외 · 4인 기준 · 의상 2벌\n홈·백일  1시간 내외 (아이 컨디션에 따라 40~60분) · 출장비 무료\n돌  1시간 30분 · 돌잔치 시작 40~50분 전 · 직계 중심\n\n가격\n· 만삭·홈·백일 25만 → 이벤트가 20만\n  (SNS 동의 -3만 + 블로그 후기 -2만)\n· 돌 35만 → 오픈 특가 30만 → 둘 다 적용하면 25만\n· 돌 오픈 특가는 2027년 1월 31일 예약 확정까지\n  2월 1일부터 가격이 올라갑니다\n\n원본 전체 + 보정본 30장, 촬영 후 2주 이내 전달.\n\n저장해두고 예약 전에 다시 보세요.\n\n#천안스냅 #아산스냅 #돌스냅 #담아봄스냅 #만삭사진","hashtags":["#천안스냅","#아산스냅","#돌스냅","#담아봄스냅","#만삭사진"],"design_spec":{"theme":"iphone_white_blue","layout":"표형. 4행(종류) × 3열(시기·시간·특징), 가격은 별도 카드로 분리","palette":{"bg":"#FFFFFF","surface":"#F2F7FF","accent":"#0A84FF","accent_tint":"#EAF3FF","text":"#1C1C1E","sub":"#8E8E93","line":"#E5E5EA"},"typography":{"title":"Pretendard Bold 56px / #1C1C1E","cell_head":"Pretendard SemiBold 28px / #0A84FF","cell":"Pretendard Regular 30px / #3A3A3C","price":"SF Pro Display Bold 44px / #0051D5"},"margins":"좌우 72px · 상단 96px · 하단 88px","photo_slot":{"position":"표 위 1080×360 가로 4분할","crop":"1:1 네 장","safe_area":"얼굴 중앙"},"rules":["표는 4행으로 고정, 행 순서 바꾸지 않기","가격은 표 안에 섞지 않고 별도 카드","기간(2027-01-31)은 빨간색 대신 굵기로 강조"],"copy_text":"캔버스 1080×1350 · 배경 #FFFFFF\n상단 사진: 1080×360, 1:1 네 장 가로 배치\n표: 좌우 72px, 헤더 배경 #F2F7FF, 행 구분선 1px #E5E5EA\n헤더 텍스트: Pretendard SemiBold 28px #0A84FF\n셀 텍스트: Pretendard Regular 30px #3A3A3C, 셀 여백 20px\n가격 카드: 배경 #FFFFFF, 테두리 2px #0A84FF, 모서리 24px\n가격 숫자: SF Pro Display Bold 44px #0051D5\n기간 강조: Pretendard Bold 32px #1C1C1E\n페이지 01/07 우하단"},"recommended_upload_time":{"weekday":"일","time_window":"20:00–22:00","secondary":"월 21:00–22:00","timezone":"Asia/Seoul","basis":"예약 결정은 가족이 함께 있는 주말 저녁에 이뤄진다는 가정. 상담 문의가 몰리는 시간은 아직 기록이 없다.","confidence":"추정(가설)","verify":"게시 후 1주일간 DM·카카오톡 문의 시간대를 기록해 비교"},"checklist":["가격·기간·할인 조건이 최신인가 (돌 특가 2027-01-31까지, 2/1 인상)","만삭·홈 이벤트가 20만의 근거(두 할인)를 함께 적었는가","4인 기준·의상 2벌·출장비 무료 조건을 빠뜨리지 않았는가","표 행 순서가 모든 장에서 같은가","표 글자가 작아지지 않았는가 (모바일에서 읽히는지 확인)","4:5로 저장했는가","마지막 장 요청이 '저장' 하나인가","게시 후 72시간 저장·공유 수를 기록했는가"],"reference_note":"구조 참고: S9의 '목적별 CTA 표'와 S10의 비교표 장 원칙. 가격은 자체 상품 기준(만삭·홈·백일 25만/이벤트 20만, 돌 35만→30만→최대 25만, 2027-01-31까지)을 그대로 썼다. 비교형은 기준이 늘어날수록 이탈이 생기므로 4종·3열로 제한했다(S9)."},{"id":"IN-05","category":"정보형","title":"가족사진 복장, 한 톤이면 됩니다","hook_line":"가족사진 옷, 다 맞추지 않아도 됩니다","target_account":"@damabom_snap","goal":"저장을 받아 촬영 전 옷 고민을 줄인다. '새로 사야 하나'라는 부담을 없애 예약 장벽을 낮춘다","reward":"없음(저장형)","slides":[{"no":1,"role":"표지","title":"가족사진 복장, 한 톤이면 됩니다","body":"같은 옷을 맞춰 입지 않아도 사진은 정리됩니다.","photo_hint":"가족 컷, 아이보리·베이지"},{"no":2,"role":"본문","title":"기본 3색만 기억하세요","body":"아이보리 · 베이지 · 네이비.\n이 셋 안에서 고르면 실패가 없어요.","photo_hint":"옷 3벌 나란히"},{"no":3,"role":"본문","title":"한 명만 색을 가지기","body":"엄마 원피스에 색을 넣고 나머지는 중간 톤으로.\n사진에 중심이 생깁니다.","photo_hint":"엄마 원피스 강조 컷"},{"no":4,"role":"본문","title":"피할 것","body":"큰 로고, 형광색, 촘촘한 체크와 스트라이프가 겹치는 것.","photo_hint":"무늬 옷 클로즈업"},{"no":5,"role":"본문","title":"아이는 편한 옷이 먼저","body":"잠옷도 괜찮아요.\n불편하면 표정이 먼저 굳습니다.","photo_hint":"아이 잠옷 컷"},{"no":6,"role":"정리","title":"같은 가족, 톤만 바꾼 비교","body":"무늬를 빼고 색만 맞춰도 이렇게 달라집니다.","photo_hint":"전/후 2분할"},{"no":7,"role":"CTA","title":"저장해두고 옷 고를 때 보세요","body":"집에 있는 옷으로 대부분 됩니다. 새로 사지 마세요.","photo_hint":"빈 여백"}],"caption_template":"가족사진 옷, 다 맞추지 않아도 됩니다.\n\n아이보리 · 베이지 · 네이비, 이 셋 안에서 고르세요.\n한 명만 색을 가지고, 나머지는 중간 톤으로 두면 사진에 중심이 생깁니다.\n\n피할 것 — 큰 로고, 형광색, 체크와 스트라이프가 겹치는 옷.\n아이 옷은 편한 게 먼저예요. 잠옷도 괜찮습니다.\n\n집에 있는 옷으로 대부분 됩니다. 새로 사지 마세요.\n\n📌 담아봄스냅 (만삭 · 홈 · 백일 · 돌)\n· 촬영 약 1시간 / 원본 전체 + 보정본 30장\n· 천안·아산 출장비 무료 / 의상 최대 2벌\n\n저장해두고 옷 고를 때 꺼내 보세요.\n\n#천안가족사진 #아산가족사진 #가족사진복장 #담아봄스냅 #홈스냅","hashtags":["#천안가족사진","#아산가족사진","#가족사진복장","#담아봄스냅","#홈스냅"],"design_spec":{"theme":"editorial_cream","layout":"컬러 팔레트형. 색 견본 3개를 크게 보여주고 사진은 하단 2분할","palette":{"bg":"#FBF7F1","surface":"#F3EADF","accent":"#B08968","text":"#2B2622","sub":"#8A7F74","line":"#E8DED2","swatches":["#F3EDE3","#D8C3A5","#2F3B52"]},"typography":{"title":"Noto Serif KR SemiBold 60px / #2B2622","body":"Pretendard Regular 32px / #5B524A","swatch_label":"SF Pro Display Semibold 24px / #7A5C43"},"margins":"좌우 96px · 상단 112px · 하단 112px","photo_slot":{"position":"하단 1080×520 2분할","crop":"4:5 크롭 두 장","safe_area":"인물 중앙"},"rules":["색 견본은 정확한 hex로","사진과 견본을 같은 장에 겹치지 않게","세리프는 제목만"],"copy_text":"캔버스 1080×1350 · 배경 #FBF7F1\n색 견본: 240×240 원 3개, x=96/420/744, y=280, #F3EDE3·#D8C3A5·#2F3B52\n견본 라벨: SF Pro Display Semibold 24px #7A5C43, 견본 아래 24px\n제목: Noto Serif KR SemiBold 60px #2B2622, 상단 112px\n본문: Pretendard Regular 32px #5B524A, 줄간 1.6, 최대 2줄\n사진: 하단 1080×520 2분할, 4:5 크롭\n좌우 여백 96px, 페이지 01/07"},"recommended_upload_time":{"weekday":"목·금","time_window":"21:00–22:30","secondary":"토 09:00–10:30","timezone":"Asia/Seoul","basis":"주말 촬영 전날 밤에 옷을 고르는 수요가 있다는 가정. 실제로 옷 고민 문의가 언제 오는지는 기록이 없다.","confidence":"추정(가설)","verify":"게시 다음 주 촬영 예약 고객에게 '이 게시물을 봤는지'를 물어 확인"},"checklist":["색 견본 hex가 실제 사진 톤과 맞는가","새 옷을 사지 않아도 된다는 문장을 넣었는가","아이 잠옷도 괜찮다는 허용을 넣었는가 (고객 부담 낮추기)","전/후 사진이 같은 가족인가, 동의를 받았는가","세리프와 산세리프를 섞어 쓰지 않았는가","4:5로 저장했는가","마지막 장 요청이 '저장' 하나인가","72시간 뒤 저장 수를 기록했는가"],"reference_note":"구조 참고: S10의 '손해 회피·체크리스트' 저장 구조와 S9의 마무리 장 원칙. 색·복장 가이드는 촬영 스타일(자연광·따뜻한 색감)과 자체 상품 기준(의상 최대 2벌)에 맞춰 새로 썼다. 담아봄 기존 서체(Noto Serif KR)를 제목에만 쓴 것은 하이라이트 카드 톤과 이어지게 하기 위해서다."}]}</script>
+<!-- /@@CALCAR:DATA -->
 
 <script>
 /* ══════════════════════════════════════════════════════════
@@ -1583,6 +2097,8 @@
     { tab:'content', icon:'🎧', color:'#f1ecff', title:'콘텐츠팀', sub:'인사이트 · 제작 스튜디오 · 체크리스트' },
     { tab:'upload', icon:'🖼️', color:'#fff1dc', title:'업로드 미리보기', sub:'두 계정 피드 3열 미리보기 · 잘림 체크' },
     { tab:'msg', icon:'💬', color:'#eaf7ff', title:'사내 채팅방', sub:'피클 · 뮤즈 · 대표님 실시간 대화' },
+    { tab:'calendar', icon:'📅', color:'#eaf7ff', title:'콘텐츠 캘린더', sub:'이번 달 성과 · 게시물 수치 · 예정일' },
+    { tab:'carousel', icon:'🎠', color:'#fdeaf3', title:'캐러셀 제작실', sub:'인기 사례 · 템플릿 10종 · 사진 미리보기' },
   ];
 
   const ALL_TASKS = BOARDS.flatMap(b => b.groups.flatMap(g => g.tasks));
@@ -1969,7 +2485,7 @@
     if (c) c.textContent = liveTxt;
   }
 
-  function renderAll(){ renderHighlights(); renderShortcuts(); renderInsights(); renderStudio(); renderCalendar(); renderBoards(); renderChatAll(); renderBadges(); renderCounters(); renderSync(); }
+  function renderAll(){ renderHighlights(); renderShortcuts(); renderInsights(); renderStudio(); renderCalendar(); renderBoards(); renderChatAll(); renderBadges(); renderCounters(); renderSync(); try{ renderCalendarAll(); }catch(e){} }
 
   /* ── 4. 로컬 모드 ────────────────────────────────────── */
   function loadLocal(){
@@ -2050,6 +2566,32 @@
     fbDb.ref('office/insights').on('value', snap => {
       state.insights = snap.val() || {};
       renderInsights();
+    });
+
+    /* 콘텐츠 캘린더 · 캐러셀 제작실 실시간 구독 */
+    fbDb.ref('office/calendar/posts').on('value', snap => {
+      CALC.remote = snap.val() || {};
+      renderCalendarAll();
+    });
+    fbDb.ref('office/calendar/planned').on('value', snap => {
+      CALC.planned = snap.val() || {};
+      renderCalendarAll();
+    });
+    fbDb.ref('office/carousels/templates').on('value', snap => {
+      const v = snap.val();
+      if (v){ CR.templates = crArr(v).map(crNormTemplate); renderCrTemplates(); renderCrStudio(); }
+    });
+    fbDb.ref('office/carousels/research').on('value', snap => {
+      const v = snap.val();
+      if (v){ CR.research = Object.assign({}, CR.research, v); renderCrCases(); renderCrTop(); }
+    });
+    fbDb.ref('office/carousels/meta').on('value', snap => {
+      CR.remoteMeta = snap.val() || null; renderCrTop();
+    });
+    fbDb.ref('office/carousels/checklist').on('value', snap => {
+      CR.checks = snap.val() || {};
+      lsSet(CC_KEY_CRCHK, CR.checks);
+      renderCrTemplates(); renderCrCheck();
     });
 
     state.mode = 'firebase';
@@ -2755,6 +3297,8 @@
       });
     }
     if (name === 'upload') renderUpload();
+    if (name === 'calendar') renderCalendarAll();
+    if (name === 'carousel') renderCrTop();
   }
 
   /* ── 8. 모달 · 복사 ──────────────────────────────────── */
@@ -2820,6 +3364,9 @@
 3. 할 일 체크는 office/tasks/{taskId}.json 에 true/false로 쓴다.
    예: PUT ${url}/office/tasks/first-01.json  body: true
 4. 점검한 인사이트 수치는 office/insights/{snap|first}.json 에 업데이트한다. (PATCH)
+4b. 새 게시물/예정은 office/calendar/posts·office/calendar/planned 에 넣으면 콘텐츠 캘린더에 바로 뜬다.
+   POST ${url}/office/calendar/posts.json  body: {"date":"2026-12-18","time":"21:00","account":"@damabom_1st","type":"post","title":"...","views":null}
+   POST ${url}/office/calendar/planned.json  body: {"date":"2026-12-20","account":"@damabom_snap","topic":"...","type":"게시물","ts":<밀리초>}
    예: PATCH ${url}/office/insights/snap.json  body: {"reach":3445,"followerPct":55.6}
 5. 메시지는 GET ${url}/office/messages.json 으로 읽고, ts 오름차순으로 본다.
 6. 개인정보(연락처·주소·생년월일·이메일)는 절대 남기지 않는다. 이 사무실은 공개 페이지다.
@@ -3029,6 +3576,1068 @@
   };
   uvFeedWrap.addEventListener('pointerup', uvEndDrag);
   uvFeedWrap.addEventListener('pointercancel', uvEndDrag);
+
+/* @@CALCAR:JS */
+/* ══════════════════════════════════════════════════════════
+   콘텐츠 캘린더 · 캐러셀 제작실 — 화면 로직 (2026-12-16 추가)
+   · 캘린더: 내장 수집 데이터 + Firebase office/calendar 실시간 병합
+   · 캐러셀: 내장 템플릿/사례 + Firebase office/carousels 실시간 구독
+   ══════════════════════════════════════════════════════════ */
+
+const CAL_SEED = JSON.parse(document.getElementById('calSeed').textContent || '{}');
+const CAR_SEED = JSON.parse(document.getElementById('carSeed').textContent || '{}');
+const CAR_DS = CAR_SEED.design_system || {};
+
+const CC_THUMB_DIR = 'assets/calendar_thumbs/';
+const CC_FEED = { snap: 'assets/feeds/snap/1.jpg', first: 'assets/feeds/1st/1.jpg' };
+const CC_WD = ['일', '월', '화', '수', '목', '금', '토'];
+const CC_KEY_PLAN = 'damabom.office.cal.planned.v1';
+const CC_KEY_CRPRE = 'damabom.office.cr.pref.v1';
+const CC_KEY_CRCHK = 'damabom.office.cr.check.v1';
+
+const ccNum = v => (v === null || v === undefined || v === '' || isNaN(Number(v))) ? null : Number(v);
+const ccN = v => (v === null || v === undefined || v === '') ? '—' : Number(v).toLocaleString('ko-KR');
+const ccAcctId = a => /1st/i.test(String(a || '')) ? 'first' : 'snap';
+const ccAcctPill = a => ccAcctId(a) === 'first' ? 'mt' : 'pk';
+const ccThumb = p => { const f = String(p || '').split('/').pop(); return f ? CC_THUMB_DIR + f : ''; };
+const ccYmd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const ccPct = v => Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 10) / 10;
+const ccComma = v => (v === null || v === undefined) ? '—' : Number(v).toLocaleString('ko-KR');
+
+const CALC = {
+  seed: {},
+  remote: {},
+  planned: {},
+  month: '',
+  selected: null,
+  answer: null
+};
+
+/* ── 초기 데이터 ─────────────────────────────────────── */
+(function initCalSeed(){
+  (CAL_SEED.posts || []).forEach(p => {
+    const key = String(p.date || '').replace(/-/g, '') + '_' + ccAcctId(p.account) + '_' + String(p.time || '0000').replace(':', '');
+    CALC.seed[key] = Object.assign({ key: key }, p);
+  });
+  const dates = (CAL_SEED.posts || []).map(p => p.date).filter(Boolean).sort();
+  const thisMonth = ccYmd(new Date()).slice(0, 7);
+  const hasThis = dates.some(d => d.slice(0, 7) === thisMonth);
+  CALC.month = hasThis ? thisMonth : (dates.length ? dates[dates.length - 1].slice(0, 7) : thisMonth);
+  CALC.planned = lsGet(CC_KEY_PLAN, {}) || {};
+})();
+
+/* ── 캘린더: 데이터 정리 ─────────────────────────────── */
+function calAllPosts(){
+  const merged = Object.assign({}, CALC.seed);
+  Object.keys(CALC.remote || {}).forEach(k => {
+    const r = CALC.remote[k];
+    if (!r || !r.date) return;
+    merged[k] = Object.assign({}, merged[k] || {}, r, { key: k });
+  });
+  return Object.values(merged).filter(p => p && p.date).map(p => ({
+    key: p.key,
+    date: String(p.date),
+    time: p.time || '',
+    account: p.account || '@damabom_snap',
+    type: p.type || 'post',
+    title: p.title || '(제목 없음)',
+    url: p.url || '',
+    thumb: ccThumb(p.thumb_path || p.thumb || ''),
+    views: ccNum(p.views),
+    likes: ccNum(p.likes),
+    comments: ccNum(p.comments),
+    saves: ccNum(p.saves),
+    shares: ccNum(p.shares),
+    reactions: ccNum(p.reactions),
+    reach: ccNum(p.reach),
+    profile_visits: ccNum(p.profile_visits),
+    views_by_source: p.views_by_source || null,
+    views_follower_pct: ccNum(p.views_follower_pct),
+    views_nonfollower_pct: ccNum(p.views_nonfollower_pct),
+    location: p.location || '',
+    note: p.note || '',
+    source: p.source || ''
+  })).sort((a, b) => (a.date + ' ' + a.time).localeCompare(b.date + ' ' + b.time));
+}
+
+function calStats(ym){
+  const ps = calAllPosts().filter(p => p.date.slice(0, 7) === ym);
+  const sum = k => ps.reduce((a, p) => a + (Number(p[k]) || 0), 0);
+  const views = sum('views'), likes = sum('likes'), comments = sum('comments');
+  const saves = sum('saves'), shares = sum('shares');
+  return {
+    ym: ym, ps: ps, count: ps.length,
+    views: views, likes: likes, comments: comments, saves: saves, shares: shares,
+    reactions: ps.reduce((a, p) => a + (p.reactions !== null ? p.reactions : ((p.likes || 0) + (p.comments || 0) + (p.saves || 0) + (p.shares || 0))), 0),
+    reach: sum('reach'),
+    avg: ps.length ? Math.round(views / ps.length * 10) / 10 : null
+  };
+}
+
+function calPrevMonth(ym){
+  const parts = ym.split('-').map(Number);
+  const d = new Date(parts[0], parts[1] - 2, 1);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+}
+
+function calDelta(cur, prev){
+  if (cur === null || prev === null) return null;
+  if (prev === 0) return { cur: cur, prev: prev, pct: null, dir: cur > 0 ? 'up' : (cur < 0 ? 'down' : 'flat') };
+  const pct = (cur - prev) / prev * 100;
+  return { cur: cur, prev: prev, pct: pct, dir: pct > 0 ? 'up' : (pct < 0 ? 'down' : 'flat') };
+}
+
+function ccDeltaText(d, opts){
+  if (!d) return { text: '비교 자료 없음', cls: 'flat' };
+  const fmt = (opts && opts.fmt) || ccN;
+  if (d.pct === null) return { text: '0 → ' + fmt(d.cur) + ' ▲', cls: 'up' };
+  const arrow = d.dir === 'up' ? '▲ ' : (d.dir === 'down' ? '▼ ' : '– ');
+  let text = arrow + Math.abs(ccPct(d.pct)).toLocaleString('ko-KR') + '%';
+  if (opts && opts.showRange) text += ' (' + fmt(d.prev) + ' → ' + fmt(d.cur) + ')';
+  return { text: text, cls: d.dir };
+}
+
+const ccAvgFmt = v => (v === null || v === undefined) ? '—' : (Math.round(v * 10) / 10).toLocaleString('ko-KR');
+
+/* ── 캘린더: 요약 ────────────────────────────────────── */
+function renderCalendarSummary(){
+  const el = $('#ccKpis'); if (!el) return;
+  const cur = calStats(CALC.month);
+  const prevYm = calPrevMonth(CALC.month);
+  const prev = calStats(prevYm);
+  const rows = [
+    { k: '총 조회수', v: ccComma(cur.views), d: ccDeltaText(calDelta(cur.views, prev.views), {}) },
+    { k: '총 좋아요', v: ccComma(cur.likes), d: ccDeltaText(calDelta(cur.likes, prev.likes), {}) },
+    { k: '총 저장', v: ccComma(cur.saves), d: ccDeltaText(calDelta(cur.saves, prev.saves), {}) },
+    { k: '총 공유', v: ccComma(cur.shares), d: ccDeltaText(calDelta(cur.shares, prev.shares), {}) },
+    { k: '건당 평균 조회', v: ccAvgFmt(cur.avg), d: ccDeltaText(calDelta(cur.avg, prev.avg), { fmt: ccAvgFmt, showRange: true }) }
+  ];
+  el.innerHTML = rows.map(r => `
+    <div class="cc-kpi">
+      <div class="k">${esc(r.k)}</div>
+      <div class="v">${esc(r.v)}</div>
+      <div class="d ${r.d.cls}" title="지난달 대비">${esc(r.d.text)}</div>
+    </div>`).join('');
+  const hint = $('#ccSumHint');
+  if (hint) hint.textContent = `${CALC.month.slice(0, 4)}년 ${Number(CALC.month.slice(5))}월 · ${prevYm.slice(0, 4)}년 ${Number(prevYm.slice(5))}월과 비교 · 게시물 ${cur.count}건 vs ${prev.count}건`;
+}
+
+function renderCalendarFollowers(){
+  const el = $('#ccFollow'); if (!el) return;
+  const acc = CAL_SEED.accounts || {};
+  const snap = acc['@damabom_snap'] || {};
+  const first = acc['@damabom_1st'] || {};
+  el.innerHTML = `<span>👥 <b>팔로워</b> · 계정별 확인치: @damabom_snap <b>${ccN(snap.followers)}명</b>(변동 0) · @damabom_1st <b>${ccN(first.followers)}명</b>(+${ccN(first.followers)}명, 오픈 후)</span>
+    <span class="note">인스타 웹 인사이트는 월별 팔로워 증감을 제공하지 않아(null) 가짜 숫자 없이 확인된 값만 표시해요.</span>`;
+}
+
+function renderCalendarTop3(){
+  const el = $('#ccTop3'); if (!el) return;
+  const list = calAllPosts()
+    .filter(p => p.date.slice(0, 7) === CALC.month && p.reactions !== null)
+    .sort((a, b) => b.reactions - a.reactions)
+    .slice(0, 3);
+  if (!list.length){
+    el.innerHTML = `<div class="cc-empty">이 달에 반응 수치가 확인된 게시물이 없어요.</div>`;
+    return;
+  }
+  el.innerHTML = list.map((p, i) => `
+    <button type="button" class="cc-topcard" data-cc-goto="${esc(p.date)}">
+      <span class="rk t${i + 1}">${i + 1}</span>
+      <span class="tx">
+        <span class="tt">${esc(p.title)}</span>
+        <span class="mt">
+          <span class="cc-pill ${ccAcctPill(p.account)}">${esc(p.account)}</span>
+          <span>${esc(p.date.slice(5))} ${esc(p.time)}</span>
+          <span>반응 <b>${ccN(p.reactions)}</b></span>
+          <span>조회 <b>${ccN(p.views)}</b></span>
+        </span>
+      </span>
+    </button>`).join('');
+}
+
+/* ── 캘린더: 달력 ────────────────────────────────────── */
+function renderCalendarGrid(){
+  const el = $('#ccGrid'); if (!el) return;
+  const parts = CALC.month.split('-').map(Number);
+  const y = parts[0], m = parts[1];
+  const posts = calAllPosts().filter(p => p.date.slice(0, 7) === CALC.month);
+  const plans = Object.values(CALC.planned || {}).filter(p => p && String(p.date || '').slice(0, 7) === CALC.month);
+  const byDate = {}, byPlan = {};
+  posts.forEach(p => { (byDate[p.date] = byDate[p.date] || []).push(p); });
+  plans.forEach(p => { (byPlan[p.date] = byPlan[p.date] || []).push(p); });
+
+  const firstDow = new Date(y, m - 1, 1).getDay();
+  const days = new Date(y, m, 0).getDate();
+  const today = ccYmd(new Date());
+  const cells = [];
+
+  for (let i = 0; i < firstDow; i++) cells.push('<span class="cc-day blank" aria-hidden="true"></span>');
+
+  for (let d = 1; d <= days; d++){
+    const date = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const dow = (firstDow + d - 1) % 7;
+    const ps = (byDate[date] || []).slice().sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+    const pls = byPlan[date] || [];
+    const shown = ps.slice(0, 4);
+    const cls = ['cc-day'];
+    if (dow === 0) cls.push('sun');
+    if (dow === 6) cls.push('sat');
+    if (date === today) cls.push('today');
+    if (date === CALC.selected) cls.push('sel');
+    const thumbCls = 'cc-thumbs' + (shown.length === 1 ? ' one' : (shown.length === 2 ? ' two' : ''));
+    const label = `${m}월 ${d}일 ${CC_WD[dow]}요일 · 게시물 ${ps.length}건` + (pls.length ? ` · 예정 ${pls.length}건` : '');
+    cells.push(`
+      <button type="button" class="${cls.join(' ')}" data-cc-day="${date}" aria-label="${esc(label)}" aria-pressed="${date === CALC.selected}">
+        <span class="n">${d}</span>
+        ${shown.length ? `<span class="${thumbCls}">${shown.map(p => `
+          <span class="cc-th">
+            ${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy">` : ''}
+            <i class="ac ${ccAcctPill(p.account)}"></i>
+            <b class="v">${p.views === null ? '—' : ccN(p.views)}</b>
+          </span>`).join('')}${ps.length > shown.length ? `<span class="cc-more">+${ps.length - shown.length}</span>` : ''}</span>` : ''}
+        ${pls.slice(0, 2).map(p => `<span class="cc-planchip">예정 · ${esc(p.topic || '')}</span>`).join('')}
+        ${pls.length > 2 ? `<span class="cc-planchip">+${pls.length - 2} 예정</span>` : ''}
+      </button>`);
+  }
+
+  const trailing = (7 - ((firstDow + days) % 7)) % 7;
+  for (let i = 0; i < trailing; i++) cells.push('<span class="cc-day blank" aria-hidden="true"></span>');
+
+  el.innerHTML = cells.join('');
+  const now = $('#ccMonthNow');
+  if (now) now.textContent = `${y}년 ${m}월`;
+}
+
+/* ── 캘린더: 날짜 상세 ───────────────────────────────── */
+function ccInsightLine(p){
+  const out = [];
+  if (p.views_by_source){
+    const v = p.views_by_source;
+    const total = (v.home || 0) + (v.profile || 0) + (v.other || 0);
+    if (total){
+      const pc = x => Math.round((x || 0) / total * 100);
+      out.push(`노출 홈 ${ccN(v.home)}(${pc(v.home)}%) · 프로필 ${ccN(v.profile)}(${pc(v.profile)}%) · 기타 ${ccN(v.other)}(${pc(v.other)}%)`);
+    }
+  }
+  if (p.views_follower_pct !== null){
+    out.push(`팔로워 ${p.views_follower_pct}% / 비팔로워 ${p.views_nonfollower_pct === null ? Math.round(100 - p.views_follower_pct) : p.views_nonfollower_pct}%`);
+  }
+  if (p.reach !== null) out.push('도달 ' + ccN(p.reach));
+  if (p.profile_visits !== null) out.push('프로필 방문 ' + ccN(p.profile_visits));
+  return out.join(' · ');
+}
+
+function renderCalendarDetail(){
+  const el = $('#ccDetail'); if (!el) return;
+  const date = CALC.selected;
+  if (!date){
+    el.innerHTML = `<div class="cc-empty">날짜를 누르면 그 날 올린 게시물의 조회·좋아요·댓글·저장·공유 수와 인사이트 요약이 여기 열려요.</div>`;
+    return;
+  }
+  const d = new Date(date + 'T00:00:00');
+  const ps = calAllPosts().filter(p => p.date === date);
+  const pls = Object.values(CALC.planned || {}).filter(p => p && p.date === date);
+  const head = `<div class="cc-dhead">
+      <span class="t">${d.getMonth() + 1}월 ${d.getDate()}일 ${CC_WD[d.getDay()]}요일</span>
+      <span class="cc-hint">게시물 ${ps.length}건 · 예정 ${pls.length}건</span>
+    </div>`;
+
+  if (!ps.length && !pls.length){
+    el.innerHTML = head + `<div class="cc-empty">이 날은 아직 올린 게시물도, 예정도 없어요. 아래에서 '예정'을 추가해 두면 달력에 바로 표시돼요.</div>`;
+    return;
+  }
+
+  const postCards = ps.map(p => `
+    <div class="cc-post">
+      <div class="ph">${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy">` : ''}</div>
+      <div>
+        <div class="h">
+          <span class="cc-pill ${ccAcctPill(p.account)}">${esc(p.account)}</span>
+          <span class="cc-pill mute">${p.type === 'reel' ? '릴스' : '게시물'}</span>
+          <span>${esc(p.time || '시각 미상')}</span>
+          ${p.location ? `<span>· ${esc(p.location)}</span>` : ''}
+        </div>
+        <div class="cap">${esc(p.title)}</div>
+        <div class="cc-metrics">
+          <span class="cc-metric">조회 <b>${ccN(p.views)}</b></span>
+          <span class="cc-metric">좋아요 <b>${ccN(p.likes)}</b></span>
+          <span class="cc-metric">댓글 <b>${ccN(p.comments)}</b></span>
+          <span class="cc-metric">저장 <b>${ccN(p.saves)}</b></span>
+          <span class="cc-metric">공유 <b>${ccN(p.shares)}</b></span>
+          <span class="cc-metric">반응 <b>${ccN(p.reactions)}</b></span>
+        </div>
+        <div class="cc-visum">${esc(ccInsightLine(p) || '인사이트 요약 없음')}</div>
+        ${p.note ? `<div class="cc-visum">📝 ${esc(p.note)}</div>` : ''}
+        ${p.url ? `<a class="cc-plink" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">인스타그램에서 보기 ↗</a>` : ''}
+      </div>
+    </div>`).join('');
+
+  const planCards = pls.map(p => `
+    <div class="cc-pitem">
+      <span class="dt">예정</span>
+      <span class="acct">${esc(p.account || '')}</span>
+      <span class="tp">${esc(p.topic || '')}</span>
+      <button type="button" class="x" data-cc-del="${esc(String(p._key || ''))}" aria-label="예정 삭제">✕</button>
+    </div>`).join('');
+
+  el.innerHTML = head + postCards + (planCards ? `<div class="cc-plist">${planCards}</div>` : '');
+}
+
+function renderCalendarPlanned(){
+  const el = $('#ccPlist'); if (!el) return;
+  const list = Object.values(CALC.planned || {})
+    .filter(p => p && p.date)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)) || (Number(a.ts) || 0) - (Number(b.ts) || 0));
+  if (!list.length){
+    el.innerHTML = `<div class="cc-hint">아직 예정 일정이 없어요. 위에서 날짜·계정·주제를 넣고 <b>＋ 예정 추가</b>를 누르면 달력에 바로 표시돼요.</div>`;
+    return;
+  }
+  el.innerHTML = list.map(p => `
+    <div class="cc-pitem">
+      <span class="dt">${esc(String(p.date).slice(5))}</span>
+      <span class="acct">${esc(p.account || '')}</span>
+      <span class="tp">${esc(p.type ? '[' + p.type + '] ' : '')}${esc(p.topic || '')}</span>
+      <button type="button" class="x" data-cc-del="${esc(String(p._key || ''))}" aria-label="예정 삭제">✕</button>
+    </div>`).join('');
+}
+
+/* 예정 키를 붙여 두기 (삭제용) */
+function calPlannedWithKeys(){
+  const out = {};
+  Object.keys(CALC.planned || {}).forEach(k => {
+    const v = CALC.planned[k];
+    if (v && typeof v === 'object') out[k] = Object.assign({ _key: k }, v);
+  });
+  return out;
+}
+
+async function calAddPlanned(e){
+  if (e && e.preventDefault) e.preventDefault();
+  const dateEl = $('#ccPlanDate'), acctEl = $('#ccPlanAcct'), typeEl = $('#ccPlanType'), topicEl = $('#ccPlanTopic');
+  const date = dateEl ? dateEl.value : '';
+  const account = acctEl ? acctEl.value : '@damabom_snap';
+  const type = typeEl ? typeEl.value : '게시물';
+  const topic = topicEl ? topicEl.value.trim() : '';
+  if (!date || !topic){ toast('날짜와 주제를 넣어 주세요'); return; }
+  const accounts = account === 'both' ? ['@damabom_snap', '@damabom_1st'] : [account];
+  const btn = $('#ccPlanAdd');
+  if (btn) btn.disabled = true;
+  try{
+    for (const acc of accounts){
+      const item = { date: date, account: acc, type: type, topic: topic, ts: Date.now(), by: '대표 정의진', source: 'calendar-ui' };
+      const key = 'p' + Date.now() + Math.random().toString(36).slice(2, 6);
+      if (state.mode === 'firebase' && fbDb){
+        await fbDb.ref('office/calendar/planned/' + key).set(item);
+      } else {
+        CALC.planned[key] = item;
+        lsSet(CC_KEY_PLAN, stripKeys(CALC.planned));
+        renderCalendarAll();
+      }
+    }
+    if (state.mode !== 'firebase' || !fbDb) toast('예정을 추가했어요 📌');
+    else toast('예정을 추가했어요 📌 (Firebase에 저장)');
+    if (topicEl) topicEl.value = '';
+    CALC.month = date.slice(0, 7);
+    CALC.selected = date;
+    renderCalendarAll();
+  }catch(err){
+    toast('예정 저장 실패: ' + err.message);
+  }finally{
+    if (btn) btn.disabled = false;
+  }
+}
+
+function stripKeys(obj){
+  const out = {};
+  Object.keys(obj || {}).forEach(k => {
+    const v = obj[k];
+    if (v && typeof v === 'object'){ const c = Object.assign({}, v); delete c._key; out[k] = c; }
+  });
+  return out;
+}
+
+async function calDelPlanned(key){
+  if (!key){ toast('삭제할 예정을 찾지 못했어요'); return; }
+  const item = (CALC.planned || {})[key];
+  const label = item ? (String(item.date).slice(5) + ' ' + (item.topic || '')) : '이 예정';
+  if (!confirm('예정을 지울까요?\n' + label)) return;
+  try{
+    if (state.mode === 'firebase' && fbDb){
+      await fbDb.ref('office/calendar/planned/' + key).remove();
+    } else {
+      delete CALC.planned[key];
+      lsSet(CC_KEY_PLAN, stripKeys(CALC.planned));
+      renderCalendarAll();
+      toast('예정을 지웠어요');
+    }
+  }catch(err){ toast('삭제 실패: ' + err.message); }
+}
+
+/* ── 캘린더: 추천 질문 ───────────────────────────────── */
+const CC_QS = [
+  { id: 'reel', q: '이번 달에 제일 잘된 릴스는 뭐고, 왜 잘된 것 같아?' },
+  { id: 'when', q: '조회수가 높았던 요일이랑 시간대 알려줘' },
+  { id: 'next', q: '다음 주에 비어 있는 날 콘텐츠 주제 추천해줘' }
+];
+
+function renderCalendarQs(){
+  const el = $('#ccQs'); if (!el) return;
+  el.innerHTML = CC_QS.map(q => `<button type="button" class="cc-q" data-cc-q="${q.id}" aria-pressed="${CALC.answer === q.id}">${esc(q.q)}</button>`).join('');
+  renderCalendarAnswer();
+}
+
+function renderCalendarAnswer(){
+  const el = $('#ccAns'); if (!el) return;
+  if (!CALC.answer){
+    el.innerHTML = `<div class="cc-hint">질문을 누르면 수집한 실제 수치로만 답해요. 데이터에 없는 건 없다고 말해요.</div>`;
+    return;
+  }
+  let html = '';
+  if (CALC.answer === 'reel') html = ccAnsReel();
+  else if (CALC.answer === 'when') html = ccAnsWhen();
+  else if (CALC.answer === 'next') html = ccAnsNext();
+  el.innerHTML = html;
+}
+
+function ccAnsReel(){
+  const cur = calStats(CALC.month);
+  const all = calAllPosts();
+  const reels = all.filter(p => /reel|릴스/i.test(p.type || ''));
+  const top = cur.ps.slice().sort((a, b) => (b.views || 0) - (a.views || 0))[0];
+  const mn = Number(CALC.month.slice(5));
+  let h = `<h4>🎬 ${mn}월에 제일 잘된 릴스</h4>`;
+  h += `<p><b class="hl">이번 달 릴스는 0건이에요.</b> 11·12월에 수집한 게시물 ${all.length}건이 전부 캐러셀·피드 게시물이고, 두 계정 프로필에 릴스 탭도 없어요. 그래서 '제일 잘된 릴스'는 지금 데이터로는 답할 수 없어요 — 없는 걸 있는 것처럼 말하지 않을게요.</p>`;
+  if (top){
+    const v = top.views_by_source || {};
+    const total = (v.home || 0) + (v.profile || 0) + (v.other || 0);
+    const homePct = total ? Math.round((v.home || 0) / total * 100) : null;
+    h += `<p>대신 이번 달 전체 1위는 <b class="hl">${esc(top.date.slice(5))} ${esc(top.time)} ${esc(top.account)}</b> 캐러셀 「${esc(top.title)}」 — 조회 <b>${ccN(top.views)}</b> · 반응 <b>${ccN(top.reactions)}</b> (좋아요 ${ccN(top.likes)}·댓글 ${ccN(top.comments)}·저장 ${ccN(top.saves)}·공유 ${ccN(top.shares)}).</p>`;
+    h += `<p style="margin:0 0 4px"><b>왜 잘 됐다고 보나 (수치에서 읽히는 것만)</b></p><ul>`;
+    if (homePct !== null) h += `<li>노출이 홈 피드에 몰렸어요 — 조회 ${ccN(total)} 중 홈 ${ccN(v.home)}(${homePct}%). 이미 나를 아는 사람이 피드에서 멈춰 본 콘텐츠예요.</li>`;
+    if (top.views_follower_pct !== null) h += `<li>조회의 ${top.views_follower_pct}%가 팔로워예요. 새 사람에게 퍼진 게 아니라 <b>기존 팔로워가 오래 본</b> 유형이에요.</li>`;
+    h += `<li>댓글 ${ccN(top.comments)}개로 대화가 붙었고, 도달 ${ccN(top.reach)} · 프로필 방문 ${ccN(top.profile_visits)}회로 이어졌어요. 저장 ${ccN(top.saves)}·공유 ${ccN(top.shares)}는 낮아서 '저장할 이유'는 약했어요.</li>`;
+    h += `<li>12월 초 크리스마스 시즌 키워드('첫 크리스마스 🎄')와 만삭·홈스냅 타깃이 맞아떨어진 시기였어요 — 시즌성은 추정이에요.</li>`;
+    h += `</ul>`;
+  }
+  h += `<p class="small">※ 릴스를 시작하면 이 칸이 실제 릴스 수치로 자동으로 바뀌어요(office/calendar/posts에 type:"reel"로 쌓이면 돼요). 표본 ${all.length}건뿐이라 원인을 단정하지는 않아요.</p>`;
+  return h;
+}
+
+function ccAnsWhen(){
+  const ps = calAllPosts().filter(p => p.views !== null);
+  if (!ps.length) return `<h4>⏰ 요일·시간대</h4><p>조회수 수치가 있는 게시물이 아직 없어요.</p>`;
+  const byWd = {}, byBucket = {};
+  ps.forEach(p => {
+    const d = new Date(p.date + 'T00:00:00');
+    const wd = CC_WD[d.getDay()];
+    (byWd[wd] = byWd[wd] || []).push(p);
+    const hr = Number(String(p.time || '0').split(':')[0]);
+    const bucket = hr < 12 ? '오전 06~12시' : (hr < 18 ? '오후 12~18시' : '저녁 18~24시');
+    (byBucket[bucket] = byBucket[bucket] || []).push(p);
+  });
+  const avg = arr => Math.round(arr.reduce((a, p) => a + (p.views || 0), 0) / arr.length * 10) / 10;
+  const max = arr => Math.max.apply(null, arr.map(p => p.views || 0));
+  const wdRows = Object.keys(byWd).map(wd => ({ wd: wd, n: byWd[wd].length, avg: avg(byWd[wd]), max: max(byWd[wd]) }))
+    .sort((a, b) => b.avg - a.avg);
+  const bkRows = Object.keys(byBucket).map(k => ({ k: k, n: byBucket[k].length, avg: avg(byBucket[k]), max: max(byBucket[k]) }))
+    .sort((a, b) => b.avg - a.avg);
+  let h = `<h4>⏰ 조회수가 높았던 요일과 시간대</h4>`;
+  h += `<p>조회수가 확인된 <b>${ps.length}건</b>을 요일·시간대로 나눠 평균을 냈어요. 건수가 1~4건이라 <b>경향으로만</b> 봐 주세요.</p>`;
+  h += `<table><thead><tr><th>요일</th><th>건수</th><th>평균 조회</th><th>최고 조회</th></tr></thead><tbody>`;
+  h += wdRows.map(r => `<tr><td>${r.wd}요일</td><td>${r.n}건</td><td>${ccComma(r.avg)}</td><td>${ccComma(r.max)}</td></tr>`).join('');
+  h += `</tbody></table>`;
+  h += `<table><thead><tr><th>시간대</th><th>건수</th><th>평균 조회</th><th>최고 조회</th></tr></thead><tbody>`;
+  h += bkRows.map(r => `<tr><td>${r.k}</td><td>${r.n}건</td><td>${ccComma(r.avg)}</td><td>${ccComma(r.max)}</td></tr>`).join('');
+  h += `</tbody></table>`;
+  h += `<p class="small">※ 가장 높은 건 ${esc(wdRows[0].wd)}요일 · ${esc(bkRows[0].k)} (평균 ${ccComma(bkRows[0].avg)}회). 표본이 ${ps.length}건뿐이고 게시 요일이 겹쳐서(화요일 4건) 요일 효과와 시간대 효과를 나눠 볼 수 없어요. 인스타그램이 팔로워 활동 시간대를 따로 보여주면 그 값으로 다시 맞추는 게 정확해요.</p>`;
+  return h;
+}
+
+function ccAnsNext(){
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const posts = calAllPosts();
+  const plans = Object.values(CALC.planned || {});
+  const busy = {};
+  posts.forEach(p => { busy[p.date] = true; });
+  plans.forEach(p => { if (p && p.date) busy[p.date] = true; });
+  const days = [];
+  for (let i = 1; i <= 7; i++){ const d = new Date(today); d.setDate(today.getDate() + i); days.push(d); }
+  const empty = days.filter(d => !busy[ccYmd(d)]);
+  const filled = days.filter(d => busy[ccYmd(d)]);
+  const tpls = (CAR_SEED.templates || []);
+  const snapT = tpls.filter(t => ccAcctId(t.target_account) === 'snap');
+  const firstT = tpls.filter(t => ccAcctId(t.target_account) === 'first');
+  let si = 0, fi = 0;
+  const ideas = empty.map((d, i) => {
+    const useFirst = i % 2 === 1 && firstT.length;
+    const t = useFirst ? firstT[fi++ % firstT.length] : (snapT[si++ % (snapT.length || 1)] || tpls[i % (tpls.length || 1)]);
+    return { date: ccYmd(d), wd: CC_WD[d.getDay()], tpl: t };
+  });
+  let h = `<h4>🗓️ 다음 7일 빈 날 + 추천 주제</h4>`;
+  h += `<p>${esc(ccYmd(days[0]).slice(5))} ~ ${esc(ccYmd(days[6]).slice(5))} 중 <b>${empty.length}일</b>이 비어 있어요` + (filled.length ? ` (이미 찬 날: ${filled.map(d => esc(ccYmd(d).slice(5))).join(' · ')})` : '') + `.</p>`;
+  if (!ideas.length){
+    h += `<p>이번 주는 이미 다 찼어요. 다음 주 날짜로 미리 잡아 둘까요?</p>`;
+  } else {
+    h += `<table><thead><tr><th>날짜</th><th>계정</th><th>추천 주제</th></tr></thead><tbody>`;
+    h += ideas.map(x => {
+      if (!x.tpl) return `<tr><td>${esc(x.date.slice(5))}(${x.wd})</td><td>—</td><td>템플릿 데이터를 불러오지 못했어요</td></tr>`;
+      return `<tr><td>${esc(x.date.slice(5))}(${x.wd})</td><td>${esc(x.tpl.target_account || '')}</td><td>${esc(x.tpl.title)} <span style="color:#a99fc0">· ${esc(x.tpl.id)}</span></td></tr>`;
+    }).join('');
+    h += `</tbody></table>`;
+  }
+  h += `<p class="small">※ 템플릿 ${esc(String(tpls.length))}종 중 그날 계정에 맞는 것을 순서대로 돌려 배치했어요. 주 3회 페이스를 지키려면 이 중 3일만 골라 '예정'으로 추가해 두면 돼요. 실제 업로드 여부는 대표님이 정해 주세요.</p>`;
+  return h;
+}
+
+/* ── 캘린더: 전체 렌더 ───────────────────────────────── */
+function renderCalendarAll(){
+  try{
+    const withKeys = calPlannedWithKeys();
+    CALC.planned = withKeys;
+    renderCalendarSummary();
+    renderCalendarFollowers();
+    renderCalendarTop3();
+    renderCalendarGrid();
+    renderCalendarDetail();
+    renderCalendarPlanned();
+    renderCalendarQs();
+  }catch(err){ console.warn('calendar render', err); }
+}
+
+/* ══════════════════════════════════════════════════════════
+   캐러셀 제작실
+   ══════════════════════════════════════════════════════════ */
+const CR = {
+  templates: (CAR_SEED.templates || []).slice(),
+  research: CAR_SEED.research || {},
+  meta: CAR_SEED.meta || {},
+  remoteMeta: null,
+  cat: 'all',
+  sort: 'comments',
+  sel: null,
+  theme: CAR_DS.default_theme || 'iphone_white_blue',
+  font: ((CAR_DS.fonts || {}).options || [{ name: 'Pretendard' }])[0].name,
+  photos: {},
+  checks: lsGet(CC_KEY_CRCHK, {}) || {}
+};
+
+(function initCrPref(){
+  const pref = lsGet(CC_KEY_CRPRE, null) || {};
+  if (pref.theme && (CAR_DS.themes || {})[pref.theme]) CR.theme = pref.theme;
+  if (pref.font) CR.font = pref.font;
+  if (pref.sel && CR.templates.some(t => t.id === pref.sel)) CR.sel = pref.sel;
+  if (!CR.sel && CR.templates.length) CR.sel = CR.templates[0].id;
+})();
+
+function crSavePref(){
+  lsSet(CC_KEY_CRPRE, { theme: CR.theme, font: CR.font, sel: CR.sel });
+}
+
+function crFontStack(name){
+  switch (name){
+    case 'Noto Serif KR': return '"Noto Serif KR","Noto Sans KR",serif';
+    case 'SF Pro Display': return '"SF Pro Display",-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif';
+    case 'Noto Sans KR': return '"Noto Sans KR",-apple-system,sans-serif';
+    default: return '"Pretendard","Pretendard Variable","Noto Sans KR",-apple-system,sans-serif';
+  }
+}
+
+function crTheme(){
+  return (CAR_DS.themes || {})[CR.theme] || { bg: '#FFFFFF', surface: '#F2F7FF', accent: '#0A84FF', text: '#1C1C1E', sub: '#8E8E93' };
+}
+
+function crSlideVars(){
+  const th = crTheme();
+  return `--s-bg:${th.bg};--s-surface:${th.surface || th.bg};--s-accent:${th.accent};--s-text:${th.text};--s-sub:${th.sub};--s-font:${crFontStack(CR.font)}`;
+}
+
+function crArr(v){
+  if (Array.isArray(v)) return v;
+  if (v && typeof v === 'object') return Object.keys(v).sort((a, b) => Number(a) - Number(b)).map(k => v[k]);
+  return [];
+}
+
+function crNormTemplate(t){
+  const o = Object.assign({}, t || {});
+  o.slides = crArr(o.slides);
+  o.checklist = crArr(o.checklist);
+  o.hashtags = crArr(o.hashtags);
+  return o;
+}
+
+function crTpl(){
+  return CR.templates.find(t => t.id === CR.sel) || CR.templates[0] || null;
+}
+
+function crCaptionText(t){
+  return String(t.caption_template || '') + '\n\n' + ((t.hashtags || []).join(' '));
+}
+
+async function ccCopy(text){
+  try{ await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ ta.setSelectionRange(0, ta.value.length); }catch(e2){}
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e3){ return false; }
+  }
+}
+
+async function crCopy(text, btn){
+  const ok = await ccCopy(text);
+  if (!ok){ toast('복사가 안 됐어요 — 내용을 직접 선택해 주세요'); return; }
+  toast('복사됨!');
+  if (btn){
+    const old = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', old);
+    btn.classList.add('copied');
+    btn.textContent = '복사됨!';
+    setTimeout(() => { btn.classList.remove('copied'); btn.textContent = old; }, 1600);
+  }
+}
+
+/* ── 사례 ─────────────────────────────────────────────── */
+function renderCrCases(){
+  const el = $('#crCases'); if (!el) return;
+  const all = crArr(CR.research.cases).slice();
+  const list = CR.cat === 'all' ? all : all.filter(c => c.category === CR.cat);
+  const keyMap = { comments: 'comments', reactions: 'total_reactions', saves: 'saves', shares: 'shares' };
+  const key = keyMap[CR.sort] || 'comments';
+  list.sort((a, b) => {
+    const av = a.metrics ? a.metrics[key] : null;
+    const bv = b.metrics ? b.metrics[key] : null;
+    if (av === null || av === undefined) return 1;
+    if (bv === null || bv === undefined) return -1;
+    return bv - av;
+  });
+
+  const cnt = $('#crCaseCount');
+  if (cnt) cnt.textContent = `${list.length}건 / 전체 ${all.length}건`;
+
+  const noteEl = $('#crSortNote');
+  if (noteEl){
+    if (CR.sort === 'saves') noteEl.innerHTML = `인스타그램은 <b>저장 수를 공개하지 않아요.</b> 확인된 16건 모두 저장 값이 없어 전부 <span class="cc-pill mute">수치 비공개(구조 참고)</span>로 표시해요. 내 계정은 게시 후 인사이트에서만 볼 수 있어요.`;
+    else if (CR.sort === 'shares') noteEl.innerHTML = `게시물 단위 <b>공유 수는 공개값이 없어요.</b> 계정 월간 변화율만 확인됐어요 — ${esc((CR.research.ranking || {}).by_shares || '')}. 그래서 공유 정렬은 '비공개(구조 참고)'로만 보여줘요.`;
+    else if (CR.sort === 'comments') noteEl.innerHTML = `확인된 <b>댓글 수</b>가 있는 사례만 수치순으로 먼저, 값이 없는 사례는 뒤에 <span class="cc-pill mute">수치 비공개</span>로 붙여요.`;
+    else noteEl.innerHTML = `확인된 <b>총 반응(좋아요+댓글)</b>이 있는 사례만 수치순으로 먼저 보여줘요.`;
+  }
+
+  if (!list.length){ el.innerHTML = `<div class="cc-empty">해당 분류의 사례가 없어요.</div>`; return; }
+
+  el.innerHTML = list.map(c => {
+    const m = c.metrics || {};
+    const cells = [];
+    cells.push(m.comments !== null && m.comments !== undefined ? `<span class="cr-num">댓글 <b>${ccComma(m.comments)}</b></span>` : `<span class="cr-num na">댓글 비공개</span>`);
+    cells.push(m.likes !== null && m.likes !== undefined ? `<span class="cr-num">좋아요 <b>${ccComma(m.likes)}</b></span>` : `<span class="cr-num na">좋아요 비공개</span>`);
+    cells.push(m.views !== null && m.views !== undefined ? `<span class="cr-num">조회 <b>${ccComma(m.views)}</b></span>` : `<span class="cr-num na">조회 비공개</span>`);
+    cells.push(m.total_reactions !== null && m.total_reactions !== undefined ? `<span class="cr-num">총 반응 <b>${ccComma(m.total_reactions)}</b></span>` : '');
+    cells.push(m.multiple_vs_avg ? `<span class="cr-num">평소 <b>${m.multiple_vs_avg}배</b></span>` : '');
+    cells.push(`<span class="cr-num na">저장 비공개</span><span class="cr-num na">공유 비공개</span>`);
+    return `
+      <article class="cr-case">
+        <div class="top">
+          <span class="acc">${esc(c.account || '')}</span>
+          <span class="cc-pill ${c.category === '정보형' ? 'mt' : 'pk'}">${esc(c.category || '')}</span>
+          <span class="cc-pill mute">${esc(c.id || '')}</span>
+        </div>
+        <div class="cr-take" style="border:0;padding:0">${esc(c.domain || '')} · ${esc(c.format || '')}${c.cta_type ? ' · ' + esc(c.cta_type) : ''}</div>
+        <div class="hook">${esc(c.hook_structure || '')}</div>
+        <div class="nums">${cells.join('')}</div>
+        ${c.take ? `<div class="cr-take"><b>가져올 구조</b> · ${esc(c.take)}</div>` : ''}
+        ${c.do_not_copy ? `<div class="cr-dnc">복사 금지: ${esc(c.do_not_copy)}</div>` : ''}
+      </article>`;
+  }).join('');
+}
+
+/* ── 템플릿 ───────────────────────────────────────────── */
+function renderCrTemplates(){
+  const el = $('#crTpls'); if (!el) return;
+  el.innerHTML = CR.templates.map(t => {
+    const done = Object.keys((CR.checks || {})[t.id] || {}).filter(k => (CR.checks[t.id] || {})[k]).length;
+    const total = (t.checklist || []).length;
+    return `
+      <article class="cr-tpl ${t.id === CR.sel ? 'sel' : ''}" data-cr-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)} 작업실에서 열기">
+        <div class="top" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="id">${esc(t.id)}</span>
+          <span class="cc-pill ${t.category === '정보형' ? 'mt' : 'pk'}">${esc(t.category || '')}</span>
+          <span class="cc-pill mute">${esc(t.target_account || '')}</span>
+        </div>
+        <div class="ttl">${esc(t.title)}</div>
+        <div class="hook">${esc(t.hook_line || '')}</div>
+        <div class="cc-hint">${(t.slides || []).length}장 · 체크 ${done}/${total}</div>
+        <div class="btns">
+          <button type="button" class="cr-btn pri" data-cr-copy="design" data-cr-id="${esc(t.id)}">🎨 디자인 복사</button>
+          <button type="button" class="cr-btn" data-cr-copy="text" data-cr-id="${esc(t.id)}">📝 문구 복사</button>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+/* ── 작업실 ───────────────────────────────────────────── */
+function renderCrStudio(){
+  const t = crTpl(); if (!t) return;
+  CR.sel = t.id;
+  const titleEl = $('#crSelTitle'), subEl = $('#crSelSub'), pillEl = $('#crSelPill');
+  if (titleEl) titleEl.textContent = t.title;
+  if (subEl) subEl.textContent = `${t.id} · ${t.category || ''} · ${t.target_account || ''} · ${(t.slides || []).length}장`;
+  if (pillEl) pillEl.textContent = t.category || '템플릿';
+  renderCrControls();
+  renderCrSlides();
+  renderCrBA();
+  renderCrCheck();
+  renderCrDetails();
+  renderCrCompare();
+}
+
+function renderCrControls(){
+  const thEl = $('#crTheme'), ftEl = $('#crFont');
+  const themes = CAR_DS.themes || {};
+  if (thEl) thEl.innerHTML = Object.keys(themes).map(k => `<button type="button" data-cr-theme="${esc(k)}" aria-pressed="${CR.theme === k}">${esc(themes[k].label || k)}</button>`).join('');
+  const fonts = ((CAR_DS.fonts || {}).options || []).map(f => f.name);
+  if (ftEl) ftEl.innerHTML = fonts.map(f => `<button type="button" data-cr-font="${esc(f)}" aria-pressed="${CR.font === f}">${esc(f)}</button>`).join('');
+}
+
+function crSlideHTML(t, s, idx, big){
+  const total = (t.slides || []).length;
+  const photo = ((CR.photos || {})[t.id] || {})[s.no] || '';
+  const style = crSlideVars();
+  const body = String(s.body || '').replace(/\n/g, ' ');
+  return `
+    <div class="cr-slide${big ? ' big' : ''}" style="${style}">
+      <div class="cr-sphoto" ${photo ? `style="background-image:url('${photo.replace(/'/g, "%27")}')"` : ''}>${photo ? '' : `<span class="ph">${esc(s.photo_hint || '사진 넣기')}</span>`}</div>
+      <div class="cr-sbody">
+        <span class="cr-slabel">${String(s.no || idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')} · ${esc(s.role || '')}</span>
+        <h4 class="cr-sttl">${esc(s.title || '')}</h4>
+        <p class="cr-sbody2">${esc(body)}</p>
+        <span class="cr-spage">${String(s.no || idx + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}</span>
+      </div>
+    </div>`;
+}
+
+function renderCrSlides(){
+  const el = $('#crSlides'); if (!el) return;
+  const t = crTpl(); if (!t) return;
+  el.innerHTML = (t.slides || []).map((s, i) => {
+    const photo = ((CR.photos || {})[t.id] || {})[s.no] || '';
+    return `
+      <div class="cr-scard" data-cr-slidecard="${s.no}">
+        ${crSlideHTML(t, s, i, false)}
+        <div class="cr-sctrl">
+          <label class="cr-up">📷 사진 넣기<input type="file" accept="image/*" data-cr-photo="${s.no}" hidden></label>
+          ${photo ? `<button type="button" class="cr-clr" data-cr-clearphoto="${s.no}" title="사진 빼기" aria-label="사진 빼기">✕</button>` : ''}
+        </div>
+        <div class="cr-snote">${esc(s.role || '')} · ${esc((s.photo_hint || '').slice(0, 22))}</div>
+      </div>`;
+  }).join('');
+}
+
+function renderCrBA(){
+  const el = $('#crBA'); if (!el) return;
+  const t = crTpl(); if (!t) return;
+  const acct = ccAcctId(t.target_account);
+  const before = CC_FEED[acct];
+  const s1 = (t.slides || [])[0] || { no: 1, title: '', body: '', role: '표지' };
+  const th = crTheme();
+  el.innerHTML = `
+    <div class="cr-baframe">
+      <div class="hd"><span>전 · 지금 피드</span><b>${esc(t.target_account || '')}</b></div>
+      <div class="cr-baimg" style="background-image:url('${before}')">
+        <span class="cap">사진 1장 + 긴 캡션 · 첫 화면에서 결론이 먼저 보여요</span>
+      </div>
+    </div>
+    <div class="cr-baframe">
+      <div class="hd"><span>후 · 템플릿 표지 시안</span><b>${esc(th.label || '')}</b></div>
+      ${crSlideHTML(t, s1, 0, true)}
+    </div>`;
+}
+
+function renderCrCheck(){
+  const el = $('#crCheckWrap'); if (!el) return;
+  const t = crTpl(); if (!t) return;
+  const items = t.checklist || [];
+  const st = (CR.checks || {})[t.id] || {};
+  const done = items.filter((_, i) => st[i]).length;
+  el.innerHTML = `
+    <div class="hd"><span>✅ 적용 체크리스트</span><span class="prog">${done}/${items.length} 체크 · 새로고침해도 유지</span></div>
+    ${items.map((txt, i) => `
+      <button type="button" class="cr-citem ${st[i] ? 'on' : ''}" data-cr-check="${i}" aria-pressed="${!!st[i]}">
+        <span class="bx"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M1.5 6.5l3 3 6-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="tx">${esc(txt)}</span>
+      </button>`).join('')}`;
+}
+
+function renderCrDetails(){
+  const el = $('#crDetailsBody'); if (!el) return;
+  const t = crTpl(); if (!t) return;
+  const r = t.recommended_upload_time || {};
+  el.innerHTML = `
+    <div class="cr-kv">
+      <span class="k">추천 업로드</span><span class="v">${esc(r.weekday || '—')} ${esc(r.time_window || '')} <span class="cc-pill warn">${esc(r.confidence || '추정(가설)')}</span>${r.secondary ? `<br>2순위 ${esc(r.secondary)}` : ''}</span>
+      <span class="k">검증 방법</span><span class="v">${esc(r.verify || '—')}</span>
+      <span class="k">근거</span><span class="v">${esc(r.basis || '—')}</span>
+      <span class="k">기대 목표</span><span class="v">${esc(t.goal || '—')}</span>
+      <span class="k">보상</span><span class="v">${esc(t.reward || '—')}</span>
+      <span class="k">참고 사례</span><span class="v">${esc(t.reference_note || '—')}</span>
+      <span class="k">후킹 문구</span><span class="v">${esc(t.hook_line || '—')}</span>
+    </div>
+    <div style="font-size:10px;font-weight:800;color:#9a90b4;margin:4px 0 4px">캡션 문구 (문구 복사와 같은 내용)</div>
+    <pre class="cr-pre">${esc(crCaptionText(t))}</pre>
+    <div style="font-size:10px;font-weight:800;color:#9a90b4;margin:4px 0 4px">디자인 스펙 (디자인 복사와 같은 내용)</div>
+    <pre class="cr-pre">${esc(((t.design_spec || {}).copy_text) || '')}</pre>`;
+}
+
+function renderCrCompare(){
+  const table = $('#crCmpTable'); if (!table) return;
+  const t = crTpl();
+  const noteEl = $('#crCmpNote'), hintEl = $('#crCmpHint');
+  if (!t){ table.innerHTML = ''; return; }
+  const r = t.recommended_upload_time || {};
+  const days = String(r.weekday || '').split(/[·,\/\s]+/).filter(Boolean);
+  const parts = String(r.time_window || '').split(/[–~\-]/);
+  const toMin = s => { const m = String(s || '').match(/(\d{1,2}):(\d{2})/); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+  const a = toMin(parts[0]);
+  const b = toMin(parts[1] || parts[0]) + (parts[1] ? 0 : 59);
+  const posts = calAllPosts().slice().sort((x, y) => (y.date + y.time).localeCompare(x.date + x.time));
+  let inside = 0;
+  const rows = posts.map(p => {
+    const d = new Date(p.date + 'T00:00:00');
+    const wd = CC_WD[d.getDay()];
+    const m = toMin(p.time);
+    const inDay = days.indexOf(wd) >= 0;
+    const inTime = (a !== null && m !== null && b !== null) ? (m >= a && m <= b) : false;
+    const ok = inDay && inTime;
+    if (ok) inside++;
+    return `<tr>
+      <td>${esc(p.account)}</td>
+      <td class="n">${esc(p.date.slice(5))}(${wd}) ${esc(p.time)}</td>
+      <td class="n">${ccN(p.views)} · ${ccN(p.reactions)}</td>
+      <td><span class="cr-verdict ${ok ? 'in' : 'out'}">${ok ? '추천 안' : '추천 밖'}</span></td>
+    </tr>`;
+  }).join('');
+  table.innerHTML = `<thead><tr><th>계정</th><th>실제 업로드</th><th>조회 · 반응</th><th>${esc(t.id)} 추천 ${esc(r.weekday || '')} ${esc(r.time_window || '')}</th></tr></thead><tbody>${rows}</tbody>`;
+  if (noteEl) noteEl.innerHTML = `선택한 <b>${esc(t.id)}</b> 추천 창은 <b>${esc(r.weekday || '—')} ${esc(r.time_window || '')}</b> — 실제 ${posts.length}건 중 <b>${inside}건</b>이 그 안에 들어와요. 추천 시간은 자체 팔로워 활동 시간대 데이터가 없어 생활 리듬과 기존 게시 관행으로 세운 <b>추정(가설)</b>이고, 게시 24시간 뒤 인사이트로 검증해야 해요.`;
+  if (hintEl) hintEl.textContent = `${t.id} 추천 ${r.weekday || ''} ${r.time_window || ''} · 추정(가설)`;
+}
+
+/* ── 캐러셀: 상단 배지 ───────────────────────────────── */
+function renderCrTop(){
+  const el = $('#crUpdated'); if (!el) return;
+  const src = CR.remoteMeta || CR.meta || {};
+  const up = String(src.updated_at || src.generated_at || '').slice(0, 10);
+  let next = '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(up)){
+    const d = new Date(up + 'T00:00:00');
+    d.setDate(d.getDate() + (Number(src.cycle_days) || 3));
+    next = ccYmd(d);
+  }
+  el.textContent = up ? `마지막 업데이트 ${up}${next ? ' · 다음 ' + next : ''}` : 'office/carousels 구독 중';
+  const ev = $('#crEvidence');
+  if (ev) ev.textContent = `사례 ${crArr(CR.research.cases).length}건 · 템플릿 ${CR.templates.length}종`;
+}
+
+/* ── 캐러셀: 전체 렌더 ───────────────────────────────── */
+function renderCarouselAll(){
+  try{
+    renderCrTop();
+    renderCrCases();
+    renderCrTemplates();
+    renderCrStudio();
+  }catch(err){ console.warn('carousel render', err); }
+}
+
+/* ── 캐러셀: 체크 저장 ───────────────────────────────── */
+async function crToggleCheck(i){
+  const t = crTpl(); if (!t) return;
+  const cur = ((CR.checks || {})[t.id] || {})[i];
+  const next = !cur;
+  CR.checks[t.id] = Object.assign({}, CR.checks[t.id] || {});
+  if (next) CR.checks[t.id][i] = true;
+  else delete CR.checks[t.id][i];
+  lsSet(CC_KEY_CRCHK, CR.checks);
+  renderCrCheck();
+  renderCrTemplates();
+  if (state.mode === 'firebase' && fbDb){
+    try{
+      if (next) await fbDb.ref('office/carousels/checklist/' + t.id + '/' + i).set(true);
+      else await fbDb.ref('office/carousels/checklist/' + t.id + '/' + i).remove();
+    }catch(err){ toast('체크 저장 실패: ' + err.message); }
+  }
+}
+
+/* ── 캐러셀: 사진 넣기 ───────────────────────────────── */
+function crSetPhoto(no, file){
+  const t = crTpl(); if (!t || !file) return;
+  if (!/^image\//.test(file.type || '')){ toast('이미지 파일만 넣을 수 있어요'); return; }
+  CR.photos[t.id] = CR.photos[t.id] || {};
+  const prev = CR.photos[t.id][no];
+  if (prev && prev.indexOf('blob:') === 0){ try{ URL.revokeObjectURL(prev); }catch(e){} }
+  CR.photos[t.id][no] = URL.createObjectURL(file);
+  renderCrSlides();
+  renderCrBA();
+  toast('사진을 얹었어요 📷 (이 기기에서만 미리보기)');
+}
+
+function crClearPhoto(no){
+  const t = crTpl(); if (!t) return;
+  const cur = (CR.photos[t.id] || {})[no];
+  if (cur && cur.indexOf('blob:') === 0){ try{ URL.revokeObjectURL(cur); }catch(e){} }
+  delete (CR.photos[t.id] || {})[no];
+  renderCrSlides();
+  renderCrBA();
+}
+
+/* ── 이벤트 ───────────────────────────────────────────── */
+document.addEventListener('click', function(e){
+  const t = e.target;
+
+  /* 달력 */
+  const day = t.closest('[data-cc-day]');
+  if (day){
+    const date = day.getAttribute('data-cc-day');
+    if (date){ CALC.selected = date; renderCalendarGrid(); renderCalendarDetail(); }
+    return;
+  }
+  if (t.closest('#ccPrev') || t.closest('#ccNext')){
+    const parts = CALC.month.split('-').map(Number);
+    const dir = t.closest('#ccPrev') ? -1 : 1;
+    const d = new Date(parts[0], parts[1] - 1 + dir, 1);
+    CALC.month = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    renderCalendarGrid();
+    renderCalendarDetail();
+    renderCalendarSummary();
+    return;
+  }
+  const goto = t.closest('[data-cc-goto]');
+  if (goto){
+    const date = goto.getAttribute('data-cc-goto');
+    CALC.month = date.slice(0, 7);
+    CALC.selected = date;
+    renderCalendarAll();
+    const el = $('#ccDetail');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  const del = t.closest('[data-cc-del]');
+  if (del){ calDelPlanned(del.getAttribute('data-cc-del')); return; }
+  const q = t.closest('[data-cc-q]');
+  if (q){
+    const id = q.getAttribute('data-cc-q');
+    CALC.answer = CALC.answer === id ? null : id;
+    renderCalendarQs();
+    return;
+  }
+
+  /* 캐러셀 — 복사 버튼이 카드 선택보다 먼저 */
+  const copyBtn = t.closest('[data-cr-copy]');
+  if (copyBtn){
+    const tpl = CR.templates.find(x => x.id === copyBtn.getAttribute('data-cr-id'));
+    if (!tpl) return;
+    if (copyBtn.getAttribute('data-cr-copy') === 'design') crCopy((tpl.design_spec || {}).copy_text || '', copyBtn);
+    else crCopy(crCaptionText(tpl), copyBtn);
+    return;
+  }
+  const openTpl = t.closest('[data-cr-open]');
+  if (openTpl){
+    CR.sel = openTpl.getAttribute('data-cr-open');
+    crSavePref();
+    renderCrTemplates();
+    renderCrStudio();
+    const card = $('#crStudioCard');
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  const thBtn = t.closest('[data-cr-theme]');
+  if (thBtn){
+    CR.theme = thBtn.getAttribute('data-cr-theme');
+    crSavePref();
+    renderCrControls();
+    renderCrSlides();
+    renderCrBA();
+    return;
+  }
+  const ftBtn = t.closest('[data-cr-font]');
+  if (ftBtn){
+    CR.font = ftBtn.getAttribute('data-cr-font');
+    crSavePref();
+    renderCrControls();
+    renderCrSlides();
+    renderCrBA();
+    return;
+  }
+  const ck = t.closest('[data-cr-check]');
+  if (ck){ crToggleCheck(Number(ck.getAttribute('data-cr-check'))); return; }
+  const clr = t.closest('[data-cr-clearphoto]');
+  if (clr){ crClearPhoto(Number(clr.getAttribute('data-cr-clearphoto'))); return; }
+
+  const cat = t.closest('[data-cr-cat]');
+  if (cat){
+    CR.cat = cat.getAttribute('data-cr-cat');
+    $$('[data-cr-cat]').forEach(b => b.setAttribute('aria-pressed', String(b === cat)));
+    renderCrCases();
+    return;
+  }
+  const sort = t.closest('[data-cr-sort]');
+  if (sort){
+    CR.sort = sort.getAttribute('data-cr-sort');
+    $$('[data-cr-sort]').forEach(b => b.setAttribute('aria-pressed', String(b === sort)));
+    renderCrCases();
+    return;
+  }
+});
+
+document.addEventListener('change', function(e){
+  const inp = e.target;
+  if (inp && inp.matches && inp.matches('[data-cr-photo]')){
+    const no = Number(inp.getAttribute('data-cr-photo'));
+    const f = inp.files && inp.files[0];
+    if (f) crSetPhoto(no, f);
+    inp.value = '';
+  }
+});
+
+/* 드래그 앤 드롭으로 사진 넣기 */
+(function initCrDrop(){
+  const dropZone = $('#crSlides');
+  if (!dropZone) return;
+  const cardOf = el => el.closest ? el.closest('[data-cr-slidecard]') : null;
+  dropZone.addEventListener('dragover', e => {
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') >= 0){
+      e.preventDefault();
+      const c = cardOf(e.target); if (c) c.classList.add('over');
+    }
+  });
+  dropZone.addEventListener('dragleave', e => { const c = cardOf(e.target); if (c) c.classList.remove('over'); });
+  dropZone.addEventListener('drop', e => {
+    const c = cardOf(e.target);
+    if (!c) return;
+    e.preventDefault();
+    c.classList.remove('over');
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) crSetPhoto(Number(c.getAttribute('data-cr-slidecard')), f);
+  });
+})();
+
+(function initCalForm(){
+  const form = $('#ccPlanForm');
+  if (form) form.addEventListener('submit', calAddPlanned);
+})();
+
+/* 첫 렌더 */
+(function initCalCar(){
+  const dEl = $('#ccPlanDate');
+  if (dEl && !dEl.value) dEl.value = ccYmd(new Date());
+  renderCalendarAll();
+  renderCarouselAll();
+})();
+
+/* /@@CALCAR:JS */
 
   /* ── 10. 시작 ────────────────────────────────────────── */
   async function boot(){

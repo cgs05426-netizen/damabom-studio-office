@@ -15,6 +15,8 @@ GitHub Pages로 배포되고, Firebase Realtime Database를 연결하면 두 AI�
 | **대표실** | 브랜드 철학(“보여지는 장면보다, 느껴지는 이야기를 기록합니다”), 스튜디오 기본 정보, 최근 핵심 결정사항 로그 |
 | **콘텐츠팀** | 📊 인사이트 분석 보드(Firebase `/office/insights`) · ✍️ 게시글·릴스 제작 스튜디오(계정·포맷·주제 선택 → 후킹→문제→해결→댓글 유도 대본·카드뉴스·캡션 + 천안·아산 태그 5개 복사) · 🗓️ 30일 콘텐츠 캘린더(2026-12-16~2027-01-13 · 13회) · ✅ 업무 체크리스트(담아봄 12월 보드 · 1st 성장 보드) |
 | **업로드 미리보기** | 두 계정(`@damabom_snap` 9개 · `@damabom_1st` 3개) 실제 최근 게시물 3열 피드 그리드(3:4) · 사진/릴스 커버를 고르면 1번 칸에 미리 배치 · Canvas로 글씨/피부톤 잘림 위험 분석(빨간 배지·빨간 영역) · 세로 위치 Y 슬라이더·드래그·**안 잘리는 위치 추천** · 릴스 9:16 vs 피드 3:4 나란히 비교(캡션·우측 버튼 가이드) · 기존 피드와 색온도·밝기·채도 한 줄 진단. 실제 업로드/예약 기능은 없음 |
+| **📅 콘텐츠 캘린더** | 2026년 12월 월간 달력에 게시물 썸네일 + 조회수 배지 · 날짜를 누르면 게시물별 조회·좋아요·댓글·저장·공유와 인사이트 요약 · 이번 달 성과(총 조회 1,973·좋아요 101·저장 23·공유 7)와 지난달 대비 ▲▼ · 반응 TOP 3 · **업로드 예정('예정') 추가/삭제**(Firebase `office/calendar/planned`) · 실제 수치로만 답하는 추천 질문 3개 |
+| **🎠 캐러셀 제작실** | 인기 캐러셀 사례 16건(댓글 유도형·정보형 필터, 댓글·총 반응 정렬, 저장·공유는 '수치 비공개(구조 참고)') · 템플릿 10종(디자인 복사 / 문구 복사 분리) · 7장 슬라이드 미리보기에 **테마 3종·글씨체 4종·사진 넣기(드래그)** · 기존 피드 전/후 비교 + 바로 아래 적용 체크리스트(Firebase `office/carousels/checklist` + localStorage 저장) · 추천 시간·목표·근거는 접힌 토글 · 실제 업로드 시각 vs 추천 시간대 표 · 3일 자동 업데이트 배지 |
 
 ## 동작 모드
 
@@ -41,7 +43,9 @@ GitHub Pages로 배포되고, Firebase Realtime Database를 연결하면 두 AI�
       "messages": { ".read": true, ".write": true },
       "tasks":    { ".read": true, ".write": true },
       "status":   { ".read": true, ".write": true },
-      "insights": { ".read": true, ".write": true }
+      "insights": { ".read": true, ".write": true },
+      "calendar": { ".read": true, ".write": true },
+      "carousels": { ".read": true, ".write": true }
     }
   }
 }
@@ -87,6 +91,13 @@ office/
   status/{agent}      "working" | "idle" | "done" | "away"   # agent: choyi · muse
   insights/snap|first  점검 인사이트 수치 (reach · followerPct · profileVisits …)
   insights/updated     "2026-12-16"                     # 마지막 점검일
+  calendar/meta        { updated_at, month, source }     # 콘텐츠 캘린더 기준 시점
+  calendar/posts/{YYYYMMDD}_{snap|1st}_{HHMM}  게시물 1건 (date·time·account·type·title·views·likes·comments·saves·shares·reach·views_by_source …)
+  calendar/planned/{pushKey}  { date, account, topic, type, ts }   # '예정' 일정
+  carousels/meta       { updated_at, cycle_days:3, target, note }
+  carousels/templates  7장 캐러셀 템플릿 10종 (slides·caption_template·design_spec·recommended_upload_time·checklist …)
+  carousels/research   { cases(16) · key_findings · ranking · sources }  # 3일마다 갱신
+  carousels/checklist/{templateId}/{index}  true        # 적용 체크 상태
 ```
 
 `taskId`: `snap-01`~`snap-08` (`@damabom_snap`), `first-01`~`first-09` (`@damabom_1st`).
@@ -98,6 +109,8 @@ office/
 index.html          # 앱 전체 (HTML + CSS + JS, 빌드 없음, 외부 의존성은 Firebase SDK뿐)
 assets/feeds/snap/  # @damabom_snap 실제 최근 게시물 9장 (공개 프로필 그리드에서 받은 512/480px 썸네일)
 assets/feeds/1st/   # @damabom_1st 실제 최근 게시물 3장
+assets/calendar_thumbs/  # 콘텐츠 캘린더 썸네일 6장 (2026-11-07 · 12-09 · 12-15 ×4)
+assets/data/        # 내장 데이터 원본 (damabom_calendar_data.json · carousel_templates_10.json)
 README.md
 ```
 
@@ -107,3 +120,14 @@ README.md
 
 이 저장소와 배포 페이지는 **공개**입니다. 전화번호·생년월일·이메일·자택 주소는 코드에도, 메모에도 넣지 않습니다.
 사업 지역(천안·아산)과 공개 인스타그램 계정명처럼 이미 공개된 정보만 사용합니다.
+
+## 콘텐츠 캘린더 · 캐러셀 제작실 데이터 갱신
+
+- **새 게시물 자동 반영**: 매일 10시 점검(또는 채팅)에서 아래처럼 넣으면 페이지를 고치지 않아도 달력에 바로 뜹니다.
+  ```bash
+  curl -X PUT "$DB/office/calendar/posts/20261218_1st_2100.json" -H "Content-Type: application/json" \
+    -d '{"date":"2026-12-18","time":"21:00","account":"@damabom_1st","type":"post","title":"...","views":null,"likes":null}'
+  ```
+- **예정 추가**: 페이지의 `📌 업로드 예정일 추가` 폼 또는 `office/calendar/planned`에 직접 쓰기.
+- **캐러셀 사례 3일 갱신**: `office/carousels/research`(cases·key_findings·ranking)와 `carousels/meta.updated_at`을 교체하면 상단 배지의 '마지막 업데이트 / 다음' 날짜도 함께 바뀝니다.
+- **주의**: 인스타그램이 공개하지 않는 저장·공유 수는 `null`로 두고 화면에서는 `수치 비공개(구조 참고)`로 표시합니다. 추천 업로드 시간은 자체 팔로워 활동 데이터가 없어 세운 **추정(가설)**입니다.
