@@ -383,6 +383,7 @@
   }
   .code .cbtn{position:absolute;right:6px;top:6px;font-family:inherit;font-size:10px;font-weight:800;
     border:1px solid #e0d2fa;background:#fff;color:#7c5cf0;border-radius:8px;padding:3px 8px;cursor:pointer}
+  .code:has(.cbtn){padding-right:60px}
   .sheet-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
   .note-soft{font-size:11px;color:#a294c2;line-height:1.6;margin-top:6px}
   .state-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;background:#f5f2fb;color:#8b7fb0}
@@ -873,7 +874,7 @@
     <p class="note-soft">연결 정보는 이 브라우저(localStorage)에만 저장돼요. 공개 저장소에는 올라가지 않습니다.</p>
 
     <h4>권장 보안 규칙 (office 노드만 열기)</h4>
-    <div class="code" id="rulesCode">{
+    <div class="code"><span id="rulesText">{
   "rules": {
     "office": {
       "messages": { ".read": true, ".write": true },
@@ -881,7 +882,7 @@
       "status":   { ".read": true, ".write": true }
     }
   }
-}<button class="cbtn" data-copy="rulesCode">복사</button></div>
+}</span><button class="cbtn" data-copy="rulesText">복사</button></div>
     <p class="note-soft">공개 페이지라 링크를 아는 사람은 읽고 쓸 수 있어요. 개인정보가 없는 업무 메모만 오가게 해 주세요.</p>
   </div>
 </div>
