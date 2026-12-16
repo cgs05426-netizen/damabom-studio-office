@@ -4860,7 +4860,10 @@ function crEditReset(){
 }
 
 function crCaptionText(t){
-  return String(t.caption_template || '') + '\n\n' + ((t.hashtags || []).join(' '));
+  const cap = String(t.caption_template || '');
+  /* 캡션에 이미 적은 해시태그는 뒤에 또 붙이지 않는다 */
+  const tags = ((t.hashtags || [])).filter(h => h && cap.indexOf(h) < 0);
+  return tags.length ? cap + '\n\n' + tags.join(' ') : cap;
 }
 
 async function ccCopy(text){
