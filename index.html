@@ -88,10 +88,12 @@
   .btn.mini{padding:6px 11px;font-size:11.5px;border-radius:11px}
   .hero-chip{
     position:relative;display:inline-flex;align-items:center;gap:7px;
-    margin-top:16px;padding:7px 14px;border-radius:999px;
+    margin-top:16px;padding:7px 14px;border-radius:18px;
     background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);
     font-size:12px;color:#6b6288;font-weight:600;box-shadow:0 4px 12px rgba(150,110,220,.1);
+    max-width:100%;line-height:1.55;
   }
+  .hero-chip .hc-text{display:block}
   .hero-chip b{color:#7c5cf0}
 
   /* ───────── status ───────── */
@@ -419,6 +421,8 @@
     .hero{padding:18px 17px 15px;border-radius:24px}
     .hero h1{font-size:23px}
     .hero .sub{font-size:12px}
+    .hero h1 .en{font-size:10.5px}
+    .hero-chip{font-size:11.5px;padding:7px 12px}
     .hero-actions{width:100%}
     .hero-actions .btn{flex:1;justify-content:center;text-align:center;padding:9px 8px;font-size:11.5px}
     .card{padding:16px;border-radius:19px}
@@ -453,7 +457,7 @@
         <button class="btn glass" data-open="firebase">⚙️ Firebase 연결</button>
       </div>
     </div>
-    <div class="hero-chip">🌿 근무 중 <b id="staffCount">2</b>명 · 대표 정의진 + 쵸이(피클) · 뮤즈(Muse) 🤍</div>
+    <div class="hero-chip"><span class="hc-text">🌿 근무 중 <b id="staffCount">2</b>명 · 대표 정의진 + 쵸이(피클) · 뮤즈(Muse) 🤍</span></div>
   </header>
 
   <!-- ═════════ STATUS ═════════ -->
