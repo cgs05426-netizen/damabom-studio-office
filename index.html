@@ -200,8 +200,8 @@
     background:#f4eeff;
   }
   .hl .txt{flex:1;min-width:0}
-  .hl .t{font-size:12.5px;font-weight:700;color:#3d3557;line-height:1.4}
-  .hl .s{font-size:10.5px;color:#9a90b0;margin-top:2px;line-height:1.45}
+  .hl .t{display:block;font-size:12.5px;font-weight:700;color:#3d3557;line-height:1.4}
+  .hl .s{display:block;font-size:10.5px;color:#9a90b0;margin-top:2px;line-height:1.45}
   .chip{
     font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;flex:0 0 auto;
     background:#f3f0fa;color:#8b7fb0;align-self:center;
@@ -219,8 +219,8 @@
   .sc:hover{background:#fff;border-color:#e0d2fa;transform:translateX(2px)}
   .sc .ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
   .sc .txt{flex:1;min-width:0}
-  .sc .t{font-size:12.5px;font-weight:700;color:#3d3557}
-  .sc .s{font-size:10.5px;color:#9a90b0;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sc .t{display:block;font-size:12.5px;font-weight:700;color:#3d3557}
+  .sc .s{display:block;font-size:10.5px;color:#9a90b0;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sc .arrow{color:#c9bce6;font-size:14px;font-weight:800}
 
   /* ───────── 대표실 ───────── */
@@ -276,9 +276,9 @@
   .task .box svg{opacity:0;transform:scale(.6);transition:all .16s}
   .task.done .box{background:linear-gradient(135deg,#a78bfa,#f472b6);border-color:transparent}
   .task.done .box svg{opacity:1;transform:scale(1)}
-  .task .t{font-size:12.5px;font-weight:600;color:#463d60;line-height:1.45}
+  .task .t{display:block;font-size:12.5px;font-weight:600;color:#463d60;line-height:1.45}
   .task.done .t{color:#b3aac6;text-decoration:line-through;text-decoration-color:#d9cfee}
-  .task .s{font-size:10.5px;color:#a294c2;margin-top:2px;line-height:1.45}
+  .task .s{display:block;font-size:10.5px;color:#a294c2;margin-top:2px;line-height:1.45}
   .task .tag{
     font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:7px;background:#fff1f7;color:#c8528c;
     flex:0 0 auto;margin-left:auto;align-self:flex-start;
@@ -329,6 +329,7 @@
   .msg .who .mtag.rep{background:#eafaf3;color:#2f7d63}
   .msg .who .tm{font-size:10px;font-weight:600;color:#b3aac6;margin-left:auto}
   .msg .txt{font-size:12.5px;color:#463d60;margin-top:3px;white-space:pre-wrap;word-break:break-word;line-height:1.6}
+  .msg .txt span{display:inline}
   .msg .del{
     position:absolute;right:6px;top:6px;border:0;background:transparent;color:#d5cce8;
     font-size:14px;cursor:pointer;opacity:0;transition:opacity .15s;padding:2px 6px;border-radius:8px;
