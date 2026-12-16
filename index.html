@@ -4704,7 +4704,7 @@ function renderCrRemix(){
   if (phEl){
     phEl.innerHTML = CR.remixPhotos.map((p, i) =>
       `<figure class="cr-ph"><img src="${p.dataUrl}" alt="${esc(p.name)} 미리보기" loading="lazy"><button type="button" data-cr-rphoto="${i}" aria-label="${esc(p.name)} 빼기">✕</button></figure>`
-    ).join('') || '<div class="cc-hint" style="margin:0">아직 넣은 사진이 없어요 — 위 버튼이나 끌어다 놓기로 스냅 사진을 넣어 주세요.</div>';
+    ).join('') || '<div class="cc-hint" style="margin:0;grid-column:1/-1;line-height:1.6">아직 넣은 사진이 없어요 — 위 버튼이나 끌어다 놓기로 스냅 사진을 넣어 주세요.</div>';
   }
 
   const txtEl = $('#crRemixText');
