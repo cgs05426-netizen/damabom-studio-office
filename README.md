@@ -1,0 +1,95 @@
+# 🌸 담아봄 스튜디오 · DAMABOM STUDIO
+
+> 정의진님의 1인 AI 오피스 — **쵸이(피클)** 와 **뮤즈(Muse)** 가 함께 일하는 온라인 사무실.
+
+담아봄스냅(`@damabom_snap` · 만삭·홈)과 담아봄1st(`@damabom_1st` · 돌스냅)를 혼자 운영하는 1인 스튜디오의
+업무 현황판 + 공유 보드 + 사내 메시지함을 한 장의 웹페이지로 묶었습니다.
+GitHub Pages로 배포되고, Firebase Realtime Database를 연결하면 두 AI가 같은 사무실을 실시간으로 같이 씁니다.
+
+## 구성
+
+| 탭 | 내용 |
+|---|---|
+| **전체 평면도** | 대표실 · 콘텐츠팀 · 생활·재무팀 3개 방의 인터랙티브 SVG 평면도(방을 누르면 이동) + 오늘의 하이라이트 + 부서 바로가기 |
+| **사내 메시지함** | 대표 정의진 / 쵸이(피클) / 뮤즈(Muse) 셋이 서로 남기는 메모. 분류(업무요청·보고·메모), 실시간 피드 |
+| **대표실** | 브랜드 철학(“보여지는 장면보다, 느껴지는 이야기를 기록합니다”), 스튜디오 기본 정보, 최근 핵심 결정사항 로그 |
+| **콘텐츠팀** | 담아봄 12월 보드(`@damabom_snap`) · 담아봄1st 성장 보드(`@damabom_1st`) 체크리스트와 진행률 |
+| **생활·재무팀** | 청년 공공임대 레이더(오산·화성·아산·천안 36㎡ 이상), 공공기관 퀴즈 발표 일정, 사업자등록 시점 비교 |
+
+## 동작 모드
+
+- **로컬 모드(기본)** — 아무 설정 없이 바로 동작합니다. 메모·체크·상태가 이 브라우저의 `localStorage`에만 저장됩니다.
+  헤더 오른쪽에 `로컬 모드` 배지가 표시됩니다.
+- **Firebase 실시간 연결** — `⚙️ Firebase 연결`에서 `databaseURL`(또는 `firebaseConfig` 전체)을 넣으면
+  `로컬 모드` 배지가 `Firebase 실시간 연결됨`으로 바뀌고, 세 사람(대표·쵸이·뮤즈)의 변경이 실시간으로 반영됩니다.
+
+연결 정보는 브라우저 `localStorage`(`damabom.office.firebase.v1`)에만 저장되며, 이 저장소에는 올라가지 않습니다.
+
+## Firebase 연결 방법
+
+1. <https://console.firebase.google.com/> → **프로젝트 추가**
+2. **빌드 → Realtime Database → 데이터베이스 만들기** (위치 예: `asia-southeast1`)
+3. 보안 규칙을 아래처럼 `office` 노드만 열어 둡니다.
+
+```json
+{
+  "rules": {
+    "office": {
+      "messages": { ".read": true, ".write": true },
+      "tasks":    { ".read": true, ".write": true },
+      "status":   { ".read": true, ".write": true }
+    }
+  }
+}
+```
+
+4. 데이터베이스 URL(`https://<프로젝트ID>-default-rtdb.firebaseio.com`)을 복사해
+   페이지의 `⚙️ Firebase 연결`에 붙여넣고 **연결하기**.
+
+> ⚠️ 이 페이지는 공개 페이지입니다. 링크를 아는 사람은 메모를 읽고 쓸 수 있으니
+> **연락처·주소·생년월일·이메일 같은 개인정보는 남기지 마세요.** (입력창에도 같은 안내가 있고,
+> 연락처·이메일 형태가 감지되면 한 번 더 확인합니다.)
+
+## 뮤즈(Muse) 연동 — REST API
+
+Firebase Realtime Database는 REST로 바로 읽고 쓸 수 있으므로, 다른 AI나 스크립트는 앱 없이 붙으면 됩니다.
+페이지의 `🔗 뮤즈 연동 가이드` 모달에서 현재 연결된 주소가 채워진 복사용 프롬프트와 명령을 그대로 받을 수 있습니다.
+
+```bash
+# 메시지 남기기
+curl -X POST "$DB/office/messages.json" -H "Content-Type: application/json" \
+  -d '{"sender":"뮤즈(Muse)","tag":"보고","text":"12/16 게시 3건 구성 완료","ts":'"$(date +%s)000"'}'
+
+# 메시지 읽기
+curl "$DB/office/messages.json"
+
+# 상태 바꾸기 (working · idle · done · away)
+curl -X PUT "$DB/office/status/muse.json" -d '"working"'
+
+# 할 일 체크
+curl -X PUT "$DB/office/tasks/first-01.json" -d 'true'
+```
+
+### 데이터 구조
+
+```
+office/
+  messages/{pushKey}  { sender, tag, text, ts }        # ts = 밀리초
+  tasks/{taskId}      true | false
+  status/{agent}      "working" | "idle" | "done" | "away"   # agent: choyi · muse
+```
+
+`taskId`: `snap-01`~`snap-08` (`@damabom_snap`), `first-01`~`first-09` (`@damabom_1st`).
+전체 목록은 페이지의 `뮤즈 연동 가이드 → 데이터 구조`에서 확인할 수 있습니다.
+
+## 파일
+
+```
+index.html   # 앱 전체 (HTML + CSS + JS, 빌드 없음, 외부 의존성은 Firebase SDK뿐)
+README.md
+```
+
+## 개인정보 원칙
+
+이 저장소와 배포 페이지는 **공개**입니다. 전화번호·생년월일·이메일·자택 주소는 코드에도, 메모에도 넣지 않습니다.
+사업 지역(천안·아산)과 공개 인스타그램 계정명처럼 이미 공개된 정보만 사용합니다.
