@@ -978,7 +978,7 @@
 .cr-sctrl{display:flex;gap:4px;align-items:center}
 .cr-up{
   flex:1;text-align:center;border:1px dashed var(--line-2);border-radius:9px;padding:4px 3px;
-  font-size:9px;font-weight:800;color:#8b7fae;cursor:pointer;background:#fbf9ff;line-height:1.4;
+  font-size:9px;font-weight:800;color:#8b7fae;cursor:pointer;background:#fbf9ff;line-height:1.4;font-family:inherit;
 }
 .cr-up:hover{border-color:#c9b0f8;color:#6b4fd0}
 .cr-clr{border:0;background:transparent;color:#b9b0cc;font-size:11px;cursor:pointer;padding:2px}
@@ -4358,7 +4358,8 @@ function renderCrSlides(){
       <div class="cr-scard" data-cr-slidecard="${s.no}">
         ${crSlideHTML(t, s, i, false)}
         <div class="cr-sctrl">
-          <label class="cr-up">📷 사진 넣기<input type="file" accept="image/*" data-cr-photo="${s.no}" hidden></label>
+          <button type="button" class="cr-up" data-cr-pick="${s.no}">📷 사진 넣기</button>
+          <input type="file" accept="image/*" data-cr-photo="${s.no}" hidden>
           ${photo ? `<button type="button" class="cr-clr" data-cr-clearphoto="${s.no}" title="사진 빼기" aria-label="사진 빼기">✕</button>` : ''}
         </div>
         <div class="cr-snote">${esc(s.role || '')} · ${esc((s.photo_hint || '').slice(0, 22))}</div>
@@ -4597,6 +4598,13 @@ document.addEventListener('click', function(e){
     renderCrControls();
     renderCrSlides();
     renderCrBA();
+    return;
+  }
+  const pick = t.closest('[data-cr-pick]');
+  if (pick){
+    const card = pick.closest('.cr-scard');
+    const inp = card ? card.querySelector('input[type="file"]') : null;
+    if (inp) inp.click();
     return;
   }
   const ck = t.closest('[data-cr-check]');
