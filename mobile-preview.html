@@ -16,7 +16,7 @@
 (function(){
   var tab = (new URLSearchParams(location.search)).get('tab') || 'calendar';
   var f = document.getElementById('f');
-  f.src = 'index.html#' + tab;
+  f.src = 'index.html?v=' + Date.now() + '#' + tab;
   f.addEventListener('load', function(){
     try{
       f.style.height = f.contentDocument.documentElement.scrollHeight + 'px';
