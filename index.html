@@ -291,56 +291,166 @@
   .task .tag.goal{background:#eef4ff;color:#5169c0}
   .task .tag.n{background:#f5f2fb;color:#8b7fb0}
 
-  /* ───────── message box ───────── */
-  .msg-card{padding:20px 20px 16px}
-  .composer{
-    background:linear-gradient(180deg,#fcfaff,#faf7ff);border:1px solid var(--line);
-    border-radius:18px;padding:13px;margin-top:4px;
+  /* ───────── 사내 채팅방 (chat room) ───────── */
+  .chat-card{padding:18px 18px 14px}
+  .chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .chat-head .ttl{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:900;letter-spacing:-.02em}
+  .chat-head .ttl .ico{
+    width:31px;height:31px;border-radius:11px;display:grid;place-items:center;font-size:15px;
+    background:linear-gradient(135deg,#efe8ff,#ffe8f4);border:1px solid #f0e2fb;
+    box-shadow:0 4px 10px rgba(150,110,220,.14);
   }
-  .seg{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
-  .seg button{
-    border:1px solid var(--line);background:#fff;color:#7f7599;border-radius:11px;
-    padding:6px 11px;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .14s;
+  .chat-head .sub{font-size:10.5px;color:#b0a7c2;font-weight:600;margin-top:3px}
+  .chat-live{
+    display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;
+    color:#8b82a0;background:#faf7ff;border:1px solid var(--line-2);border-radius:999px;
+    padding:5px 11px;white-space:nowrap;margin-top:2px;
   }
-  .seg button:hover{border-color:#d8c8f6;color:#5b4d80}
-  .seg button[aria-pressed="true"]{background:#f3ecff;border-color:#d9c6fb;color:#6b4fd0}
-  .seg button[aria-pressed="true"].pk{background:#fdeaf3;border-color:#f9cade;color:#bf3f79}
-  .seg button[aria-pressed="true"].mt{background:#e9faf3;border-color:#c8f0e0;color:#2f7d63}
-  .seg-label{font-size:10px;font-weight:800;color:#b3a2d4;letter-spacing:.08em;margin:2px 0 5px}
-  .composer textarea{
-    width:100%;border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:13px;
-    font-family:inherit;resize:vertical;min-height:64px;background:#fff;color:#3d3557;line-height:1.55;
+  .chat-live .d{width:6px;height:6px;border-radius:50%;background:#bfb3d8}
+  .chat-live.on{color:#2f7d63;background:#eafaf3;border-color:#c6efdf}
+  .chat-live.on .d{background:#31a07e;animation:pulse 2.2s infinite}
+
+  .chat-window{
+    margin-top:12px;max-height:480px;min-height:300px;overflow-y:auto;overscroll-behavior:contain;
+    display:flex;flex-direction:column;gap:10px;padding:14px 12px;
+    border:1px solid var(--line-2);border-radius:20px;scroll-behavior:smooth;
+    background:
+      radial-gradient(430px 230px at 100% 0%, rgba(255,231,244,.6), rgba(255,231,244,0) 72%),
+      radial-gradient(430px 250px at 0% 100%, rgba(233,224,255,.6), rgba(233,224,255,0) 72%),
+      linear-gradient(180deg,#fcf9ff,#fff 46%,#fdfaff);
   }
-  .composer textarea::placeholder{color:#bdb4cf}
-  .composer textarea:focus{outline:none;border-color:#d3bdf8;box-shadow:0 0 0 3px rgba(167,139,250,.14)}
-  .composer-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;flex-wrap:wrap}
-  .warn-pii{font-size:10px;color:#c08aa8;font-weight:600}
-  .feed{display:grid;gap:9px;margin-top:16px}
-  .feed-empty{text-align:center;padding:34px 16px;color:#b3aac6;font-size:12px;line-height:1.7}
-  .feed-empty .big{font-size:30px;display:block;margin-bottom:8px;opacity:.7}
-  .msg{display:flex;gap:10px;padding:11px 13px;border-radius:15px;background:#fcfaff;border:1px solid var(--line);position:relative}
-  .msg.me{background:#fdf4f9;border-color:#fbe1ee}
-  .msg .av{
-    width:31px;height:31px;border-radius:11px;display:grid;place-items:center;font-size:14px;
-    flex:0 0 auto;background:#f2ecff;color:#7a5cd0;font-weight:900;
+  .chat-window::-webkit-scrollbar{width:8px}
+  .chat-window::-webkit-scrollbar-thumb{background:#e6dcf7;border-radius:99px}
+  .chat-window::-webkit-scrollbar-track{background:transparent}
+  .chat-day{display:flex;justify-content:center;margin:1px 0 3px}
+  .chat-day span{
+    font-size:10px;font-weight:800;color:#a294c2;background:rgba(255,255,255,.92);
+    border:1px solid var(--line);border-radius:999px;padding:3px 12px;
   }
-  .msg .av.muse{background:#e9f7ff;color:#3d84b5}
-  .msg .av.ceo{background:#fdeaf3;color:#c04a83}
-  .msg .body{flex:1;min-width:0}
-  .msg .who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:#4b4265}
-  .msg .who .mtag{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:#eef4ff;color:#5169c0}
-  .msg .who .mtag.req{background:#ffeceb;color:#c14b46}
-  .msg .who .mtag.rep{background:#eafaf3;color:#2f7d63}
-  .msg .who .tm{font-size:10px;font-weight:600;color:#b3aac6;margin-left:auto}
-  .msg .txt{font-size:12.5px;color:#463d60;margin-top:3px;white-space:pre-wrap;word-break:break-word;line-height:1.6}
-  .msg .txt span{display:inline}
-  .msg .del{
-    position:absolute;right:6px;top:6px;border:0;background:transparent;color:#d5cce8;
-    font-size:14px;cursor:pointer;opacity:0;transition:opacity .15s;padding:2px 6px;border-radius:8px;
+  .chat-empty{text-align:center;margin:auto;padding:28px 16px;color:#b3aac6;font-size:12px;line-height:1.75}
+  .chat-empty .big{display:block;font-size:30px;margin-bottom:8px;opacity:.75}
+
+  .chat-row{display:flex;gap:8px;align-items:flex-end;position:relative}
+  .chat-row:last-of-type{animation:bubbleIn .2s ease}
+  .chat-row.me{flex-direction:row-reverse}
+  @keyframes bubbleIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .ch-av{
+    width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+    font-size:15px;font-weight:900;flex:0 0 auto;line-height:1;
+    box-shadow:0 3px 8px rgba(150,110,220,.13);
   }
-  .msg:hover .del{opacity:1}
-  .msg .del:hover{color:#e0618f;background:#fff0f6}
-  @media(hover:none){.msg .del{opacity:.55}}
+  .ch-av.pk{background:linear-gradient(140deg,#ffe6f1,#ffd1e4);color:#c04a83;border:1px solid #fbd2e4}
+  .ch-av.muse{background:linear-gradient(140deg,#e6faf3,#ece5ff);color:#7a5cd0;border:1px solid #d9f0e6}
+  .ch-av.ceo{background:linear-gradient(140deg,#efe8ff,#ffe8f4);color:#7c5cf0;border:1px solid #e5d9fb}
+  .ch-main{display:flex;flex-direction:column;gap:4px;max-width:min(78%,560px);min-width:0}
+  .me .ch-main{align-items:flex-end}
+  .ch-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10px;font-weight:700;color:#a294c2}
+  .me .ch-meta{justify-content:flex-end}
+  .ch-meta .nm{font-size:10.5px;font-weight:800;color:#7a6b96}
+  .ch-meta .tagx{font-size:9px;font-weight:800;padding:1px 6px;border-radius:6px;background:#eef4ff;color:#5169c0}
+  .ch-meta .tagx.req{background:#ffeceb;color:#c14b46}
+  .ch-meta .tagx.rep{background:#eafaf3;color:#2f7d63}
+  .ch-meta .tm{font-variant-numeric:tabular-nums}
+  .ch-bubble{
+    padding:9px 13px;border-radius:16px 16px 16px 5px;
+    background:#fff;border:1px solid #efe7f9;color:#463d60;
+    font-size:13px;line-height:1.62;white-space:pre-wrap;word-break:break-word;
+    box-shadow:0 3px 12px rgba(124,92,240,.06);
+  }
+  .chat-row.muse .ch-bubble{background:#f5fffb;border-color:#d9f3e7}
+  .me .ch-bubble{
+    border-radius:16px 16px 5px 16px;color:#4a3a63;
+    background:linear-gradient(135deg,#f2e9ff,#ffe9f4);
+    border-color:#f4ddf1;box-shadow:0 6px 18px rgba(214,140,190,.16);
+  }
+  .ch-bubble .at{color:#7c5cf0;font-weight:800}
+  .ch-del{
+    position:absolute;top:-5px;right:-3px;border:0;background:#fff;color:#cfc4e4;
+    width:20px;height:20px;border-radius:50%;font-size:10px;cursor:pointer;padding:0;
+    display:grid;place-items:center;opacity:0;transition:opacity .15s;
+    box-shadow:0 2px 7px rgba(124,92,240,.16);
+  }
+  .me .ch-del{right:auto;left:-3px}
+  .chat-row:hover .ch-del,.chat-row:focus-within .ch-del{opacity:1}
+  .ch-del:hover{color:#e0618f}
+  @media(hover:none){.ch-del{opacity:.5}}
+
+  .chat-composer{
+    margin-top:12px;border:1px solid var(--line);border-radius:18px;padding:10px 12px 11px;
+    background:linear-gradient(180deg,#fcfaff,#faf7ff);
+  }
+  .chat-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .chat-tools .lbl,.mention-row .lbl{
+    font-size:9.5px;font-weight:800;color:#b3a2d4;letter-spacing:.07em;margin-right:1px;white-space:nowrap;
+  }
+  .chat-tools .lbl+.lbl-sep{margin-left:4px}
+  .mini-seg{display:flex;gap:4px;flex-wrap:wrap}
+  .mini-seg button{
+    border:1px solid var(--line);background:#fff;color:#7f7599;border-radius:9px;
+    padding:4px 9px;font-size:10.5px;font-weight:800;cursor:pointer;transition:all .14s;white-space:nowrap;
+  }
+  .mini-seg button:hover{border-color:#d8c8f6;color:#5b4d80}
+  .mini-seg button[aria-pressed="true"]{background:#f3ecff;border-color:#d9c6fb;color:#6b4fd0}
+  .mini-seg button[aria-pressed="true"].pk{background:#fdeaf3;border-color:#f9cade;color:#bf3f79}
+  .mini-seg button[aria-pressed="true"].mt{background:#e9faf3;border-color:#c8f0e0;color:#2f7d63}
+  .mention-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+  .mchip{
+    border:1px dashed #e0d2fa;background:#fff;color:#7c5cf0;border-radius:999px;
+    padding:3px 10px;font-size:10.5px;font-weight:800;cursor:pointer;transition:all .14s;
+  }
+  .mchip:hover{background:#f6f0ff;border-style:solid;border-color:#cdb2f7}
+  .mchip:active{transform:scale(.97)}
+  .chat-input-row{display:flex;gap:8px;align-items:flex-end}
+  .chat-input-row textarea{
+    flex:1;min-width:0;min-height:44px;max-height:140px;border:1px solid var(--line);border-radius:14px;
+    padding:11px 13px;font-size:13px;font-family:inherit;line-height:1.5;resize:none;overflow-y:auto;
+    background:#fff;color:#3d3557;
+  }
+  .chat-input-row textarea::placeholder{color:#bdb4cf}
+  .chat-input-row textarea:focus{outline:none;border-color:#d3bdf8;box-shadow:0 0 0 3px rgba(167,139,250,.14)}
+  .send-btn{
+    flex:0 0 auto;width:44px;height:44px;border-radius:15px;border:0;cursor:pointer;
+    background:linear-gradient(135deg,#9d7bf5,#c07af0 55%,#f07ab6);color:#fff;font-size:15px;
+    display:grid;place-items:center;box-shadow:0 8px 18px rgba(160,110,230,.32);
+    transition:transform .13s, box-shadow .18s;
+  }
+  .send-btn:hover{transform:translateY(-1px);box-shadow:0 12px 22px rgba(160,110,230,.4)}
+  .send-btn:disabled{opacity:.55;cursor:default;transform:none}
+  .composer-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px;flex-wrap:wrap}
+  .warn-pii{font-size:10px;color:#c08aa8;font-weight:600;line-height:1.5}
+  .enter-hint{font-size:9.5px;color:#b3aac6;font-weight:700;white-space:nowrap}
+
+  /* ───────── 평면도 위 미니 채팅 위젯 ───────── */
+  .mini-chat-list{display:grid;gap:7px}
+  .mc-item{
+    display:flex;gap:8px;align-items:flex-start;padding:8px 9px;border-radius:13px;
+    background:#fcfaff;border:1px solid var(--line);cursor:pointer;
+    transition:background .15s, border-color .15s;
+  }
+  .mc-item:hover{background:#faf6ff;border-color:#e7dbf8}
+  .mc-item .ch-av{width:26px;height:26px;border-radius:9px;font-size:12px;box-shadow:none}
+  .mc-item .b{min-width:0;flex:1}
+  .mc-item .n{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#7a6b96}
+  .mc-item .n .tm{margin-left:auto;font-size:9px;font-weight:600;color:#b3aac6}
+  .mc-item .x{
+    margin-top:1px;font-size:11.5px;color:#52496b;line-height:1.5;word-break:break-word;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .mc-empty{font-size:11px;color:#b3aac6;padding:10px 4px;text-align:center;line-height:1.6}
+  .mini-send-row{display:flex;gap:6px;margin-top:9px}
+  .mini-send-row input{
+    flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:9px 11px;
+    font-size:12px;font-family:inherit;background:#fff;color:#3d3557;
+  }
+  .mini-send-row input::placeholder{color:#bdb4cf}
+  .mini-send-row input:focus{outline:none;border-color:#d3bdf8;box-shadow:0 0 0 3px rgba(167,139,250,.14)}
+  .mini-send-row button{
+    flex:0 0 auto;border:1px solid transparent;border-radius:12px;padding:0 14px;cursor:pointer;
+    font-size:11.5px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#9d7bf5,#e87ab8);box-shadow:0 6px 14px rgba(160,110,230,.26);
+  }
+  .mini-send-row button:active{transform:scale(.98)}
+  .mini-chat-more{width:100%;justify-content:center;margin-top:9px}
 
   /* ───────── 생활·재무팀 ───────── */
   .life-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
@@ -433,7 +543,18 @@
     .tab{padding:8px 13px;font-size:11.5px}
     .hl .t{font-size:12px}
     .fact .k{min-width:66px}
-    .composer textarea,.field input,.field textarea{font-size:16px}
+    .chat-input-row textarea,.mini-send-row input,.field input,.field textarea{font-size:16px}
+    .chat-window{max-height:62vh;min-height:270px;padding:12px 10px;gap:9px;border-radius:17px}
+    .ch-main{max-width:82%}
+    .ch-bubble{font-size:12.5px;padding:8px 11px}
+    .ch-av{width:31px;height:31px;border-radius:11px;font-size:14px}
+    .chat-card{padding:14px 13px 12px}
+    .chat-head .ttl{font-size:14px}
+    .chat-live{font-size:10px;padding:4px 9px}
+    .send-btn{width:42px;height:42px;border-radius:14px}
+    .chat-tools{gap:5px}
+    .mini-seg button{padding:4px 8px;font-size:10px}
+    .mchip{padding:3px 9px;font-size:10px}
     .sheet{border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
   }
   @media(prefers-reduced-motion:reduce){
@@ -478,7 +599,7 @@
   <!-- ═════════ TABS ═════════ -->
   <nav class="tabs" role="tablist" aria-label="오피스 섹션">
     <button class="tab" role="tab" data-tab="floor" aria-selected="true">전체 평면도</button>
-    <button class="tab" role="tab" data-tab="msg" aria-selected="false">사내 메시지함 <span class="n" id="tabMsgN"></span></button>
+    <button class="tab" role="tab" data-tab="msg" aria-selected="false">사내 채팅방 <span class="n" id="tabMsgN"></span></button>
     <button class="tab" role="tab" data-tab="ceo" aria-selected="false">대표실</button>
     <button class="tab" role="tab" data-tab="content" aria-selected="false">콘텐츠팀</button>
     <button class="tab" role="tab" data-tab="life" aria-selected="false">생활·재무팀</button>
@@ -708,6 +829,20 @@
           </div>
           <ul class="hl-list" id="hlList"></ul>
         </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>💬 실시간 사내 채팅방</h3>
+            <span class="chat-live" id="chatLiveMini"><span class="d"></span><span id="chatLiveMiniTxt">연결 확인 중…</span></span>
+          </div>
+          <ul class="mini-chat-list" id="miniChatList"></ul>
+          <div class="mini-send-row">
+            <input type="text" id="miniChatInput" maxlength="300" placeholder="대표님으로 한 줄 보내기…" aria-label="채팅방에 한 줄 보내기">
+            <button type="button" id="miniChatSend" aria-label="보내기">전송</button>
+          </div>
+          <button class="btn mini mini-chat-more" data-tab="msg">채팅방 전체 보기 →</button>
+        </article>
+
         <article class="card">
           <div class="card-head">
             <h3>부서 바로가기</h3>
@@ -719,35 +854,49 @@
     </div>
   </section>
 
-  <!-- ═════════ 사내 메시지함 ═════════ -->
-  <section class="panel" id="panel-msg" role="tabpanel" aria-label="사내 메시지함">
-    <article class="card msg-card">
-      <div class="card-head">
-        <h3>사내 메시지함 · 서로 남기는 메모</h3>
-        <span class="hint">피클 · 뮤즈 · 대표님이 함께 봐요</span>
+  <!-- ═════════ 사내 채팅방 ═════════ -->
+  <section class="panel" id="panel-msg" role="tabpanel" aria-label="사내 채팅방">
+    <article class="card chat-card">
+      <div class="chat-head">
+        <div>
+          <div class="ttl"><span class="ico">💬</span>사내 채팅방</div>
+          <div class="sub">대표 정의진 · 쵸이(피클) · 뮤즈(Muse) 셋이 실시간으로 대화해요</div>
+        </div>
+        <span class="chat-live" id="chatLive"><span class="d"></span><span id="chatLiveTxt">연결 확인 중…</span></span>
       </div>
 
-      <div class="composer">
-        <div class="seg-label">보내는 사람</div>
-        <div class="seg" id="segSender" role="group" aria-label="보내는 사람 선택">
-          <button type="button" data-sender="대표 정의진" aria-pressed="true">👩‍💼 대표 정의진</button>
-          <button type="button" data-sender="쵸이(피클)" aria-pressed="false" class="pk">🍪 쵸이(피클)</button>
-          <button type="button" data-sender="뮤즈(Muse)" aria-pressed="false" class="mt">🎧 뮤즈(Muse)</button>
+      <div class="chat-window" id="chatWindow" role="log" aria-live="polite" aria-label="사내 채팅 메시지"></div>
+
+      <div class="chat-composer">
+        <div class="chat-tools">
+          <span class="lbl">보내는 사람</span>
+          <div class="mini-seg" id="segSender" role="group" aria-label="보내는 사람 선택">
+            <button type="button" data-sender="대표 정의진" aria-pressed="true">👩‍💼 대표</button>
+            <button type="button" data-sender="쵸이(피클)" aria-pressed="false" class="pk">🍪 쵸이</button>
+            <button type="button" data-sender="뮤즈(Muse)" aria-pressed="false" class="mt">🎧 뮤즈</button>
+          </div>
+          <span class="lbl" style="margin-left:6px">분류</span>
+          <div class="mini-seg" id="segTag" role="group" aria-label="메시지 분류 선택">
+            <button type="button" data-tag="대화" aria-pressed="true">대화</button>
+            <button type="button" data-tag="업무요청" aria-pressed="false">업무요청</button>
+            <button type="button" data-tag="보고" aria-pressed="false">보고</button>
+          </div>
         </div>
-        <div class="seg-label">분류</div>
-        <div class="seg" id="segTag" role="group" aria-label="메시지 분류 선택">
-          <button type="button" data-tag="업무요청" aria-pressed="false">업무요청</button>
-          <button type="button" data-tag="보고" aria-pressed="false">보고</button>
-          <button type="button" data-tag="메모" aria-pressed="true">메모</button>
+        <div class="mention-row">
+          <span class="lbl">빠른 멘션</span>
+          <button type="button" class="mchip" data-mention="@쵸이 ">@쵸이</button>
+          <button type="button" class="mchip" data-mention="@뮤즈 ">@뮤즈</button>
+          <button type="button" class="mchip" data-mention="@대표님 ">@대표님</button>
         </div>
-        <textarea id="msgInput" rows="3" placeholder="예) 12/16 @damabom_1st 게시 3건으로 갈게요. 1번·2번·4번 순서로 올릴 수 있게 준비해 둘게요." aria-label="메시지 내용"></textarea>
+        <div class="chat-input-row">
+          <textarea id="msgInput" rows="1" placeholder="메시지를 입력하세요" aria-label="메시지 내용"></textarea>
+          <button class="send-btn" id="sendBtn" title="보내기" aria-label="메시지 보내기">➤</button>
+        </div>
         <div class="composer-foot">
           <span class="warn-pii">🔒 공개 페이지예요 · 연락처·주소 같은 개인정보는 남기지 마세요</span>
-          <button class="btn solid" id="sendBtn">메시지 남기기</button>
+          <span class="enter-hint">Enter 전송 · Shift+Enter 줄바꿈</span>
         </div>
       </div>
-
-      <div class="feed" id="feed"></div>
     </article>
   </section>
 
@@ -1018,7 +1167,7 @@
   const SHORTCUTS = [
     { tab:'ceo', icon:'👩‍💼', color:'#fdeaf3', title:'대표실', sub:'브랜드 철학 · 최근 결정사항' },
     { tab:'content', icon:'🎧', color:'#f1ecff', title:'콘텐츠팀', sub:'12월 보드 · 1st 성장 보드' },
-    { tab:'msg', icon:'💌', color:'#eaf7ff', title:'사내 메시지함', sub:'피클 · 뮤즈 · 대표님 메모' },
+    { tab:'msg', icon:'💬', color:'#eaf7ff', title:'사내 채팅방', sub:'피클 · 뮤즈 · 대표님 실시간 대화' },
     { tab:'life', icon:'🏠', color:'#eafaf3', title:'생활·재무팀', sub:'임대공고 · 퀴즈 · 사업자등록' }
   ];
 
@@ -1102,30 +1251,85 @@
     }).join('');
   }
 
+  function chatMeta(sender){
+    const s = String(sender || '메모');
+    if (/뮤즈|muse/i.test(s))   return { cls:'muse', name:'뮤즈 · Muse', av:'♪', side:'them' };
+    if (/쵸이|피클|choyi/i.test(s)) return { cls:'pk',   name:'쵸이 · 피클', av:'ㅊ', side:'them' };
+    if (/대표|정의진/.test(s))  return { cls:'ceo',  name:'대표 정의진', av:'대', side:'me' };
+    return { cls:'ceo', name:s, av:(s.trim().slice(0,1) || '·'), side:'them' };
+  }
+
+  function dayLabel(d){
+    const now = new Date();
+    const key = x => `${x.getFullYear()}-${x.getMonth()}-${x.getDate()}`;
+    if (key(d) === key(now)) return '오늘';
+    const y = new Date(now); y.setDate(now.getDate() - 1);
+    if (key(d) === key(y)) return '어제';
+    const wd = ['일','월','화','수','목','금','토'][d.getDay()];
+    return `${d.getFullYear() !== now.getFullYear() ? d.getFullYear() + '년 ' : ''}${d.getMonth()+1}월 ${d.getDate()}일 ${wd}요일`;
+  }
+
+  let forceScrollChat = false;
+
   function renderMessages(){
-    const feed = $('#feed');
+    const box = $('#chatWindow');
+    if (!box) return;
+    const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 90;
     if (!state.messages.length){
-      feed.innerHTML = `<div class="feed-empty"><span class="big">💌</span>
-        아직 남긴 메모가 없어요.<br>쵸이(피클)와 뮤즈(Muse)가 여기에 서로 메모를 남겨요.</div>`;
+      box.innerHTML = `<div class="chat-empty"><span class="big">💬</span>
+        아직 대화가 없어요.<br>첫 메시지를 남겨 보세요 — 쵸이(피클)와 뮤즈(Muse)도 같은 방에서 봐요.</div>`;
       return;
     }
-    feed.innerHTML = state.messages.map(m => {
-      const sender = m.sender || '메모';
-      const cls = /뮤즈/.test(sender) ? 'muse' : (/쵸이|피클/.test(sender) ? '' : 'ceo');
-      const init = /뮤즈/.test(sender) ? '♪' : (/쵸이|피클/.test(sender) ? 'ㅊ' : '대');
+    let lastDay = '';
+    box.innerHTML = state.messages.map(m => {
+      const meta = chatMeta(m.sender);
+      const d = new Date(Number(m.ts));
+      let sep = '';
+      if (!isNaN(d)){
+        const dk = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        if (dk !== lastDay){ sep = `<div class="chat-day"><span>${esc(dayLabel(d))}</span></div>`; lastDay = dk; }
+      }
       const tagCls = m.tag === '업무요청' ? 'req' : (m.tag === '보고' ? 'rep' : '');
-      return `
-      <div class="msg">
-        <span class="av ${cls}">${init}</span>
-        <span class="body">
-          <span class="who">${esc(sender)}${m.tag ? `<span class="mtag ${tagCls}">${esc(m.tag)}</span>` : ''}<span class="tm">${fmtTime(m.ts)}</span></span>
-          <div class="txt">${esc(m.text)}</div>
-        </span>
-        <button class="del" data-del="${esc(m.id)}" title="삭제" aria-label="메시지 삭제">✕</button>
+      const text = esc(m.text || '').replace(/@(쵸이|뮤즈|대표님)/g, '<span class="at">@$1</span>');
+      const mine = meta.side === 'me';
+      return `${sep}
+      <div class="chat-row${mine ? ' me' : ' ' + meta.cls}" data-mid="${esc(m.id)}">
+        <span class="ch-av ${meta.cls}" aria-hidden="true">${meta.av}</span>
+        <div class="ch-main">
+          <div class="ch-meta">
+            ${mine ? '' : `<span class="nm">${esc(meta.name)}</span>`}
+            ${m.tag ? `<span class="tagx ${tagCls}">${esc(m.tag)}</span>` : ''}
+            <span class="tm">${fmtTime(m.ts)}</span>
+          </div>
+          <div class="ch-bubble">${text}</div>
+        </div>
+        <button class="ch-del" data-del="${esc(m.id)}" title="삭제" aria-label="메시지 삭제">✕</button>
       </div>`;
     }).join('');
-    feed.scrollTop = feed.scrollHeight;
+    if (nearBottom || forceScrollChat){ box.scrollTop = box.scrollHeight; forceScrollChat = false; }
   }
+
+  function renderMiniChat(){
+    const list = $('#miniChatList');
+    if (!list) return;
+    const latest = state.messages.slice(-3);
+    if (!latest.length){
+      list.innerHTML = '<li class="mc-empty">아직 대화가 없어요 · 첫 한 줄을 남겨 보세요</li>';
+      return;
+    }
+    list.innerHTML = latest.map(m => {
+      const meta = chatMeta(m.sender);
+      return `<li class="mc-item" data-tab="msg" tabindex="0" role="button" aria-label="${esc(meta.name)} 메시지 · 채팅방 열기">
+        <span class="ch-av ${meta.cls}" aria-hidden="true">${meta.av}</span>
+        <div class="b">
+          <div class="n">${esc(meta.name)}<span class="tm">${fmtTime(m.ts)}</span></div>
+          <div class="x">${esc(m.text || '')}</div>
+        </div>
+      </li>`;
+    }).join('');
+  }
+
+  function renderChatAll(){ renderMessages(); renderMiniChat(); }
 
   function fmtTime(ts){
     if (!ts) return '';
@@ -1185,9 +1389,20 @@
       $('#fbState').textContent = state.fbError ? '연결 실패 — 로컬 모드' : '로컬 모드';
       $('#fbState').className = 'state-pill';
     }
+
+    const liveTxt = state.mode === 'firebase' ? '실시간 연결됨'
+      : (state.connecting && !state.fbError) ? '연결 중…'
+      : (state.fbError ? '오프라인 · 이 기기에만 저장' : '이 기기에만 저장');
+    ['#chatLive', '#chatLiveMini'].forEach(sel => {
+      const b = $(sel); if (!b) return;
+      b.className = 'chat-live' + (state.mode === 'firebase' ? ' on' : '');
+    });
+    const a = $('#chatLiveTxt'), c = $('#chatLiveMiniTxt');
+    if (a) a.textContent = liveTxt;
+    if (c) c.textContent = liveTxt;
   }
 
-  function renderAll(){ renderHighlights(); renderShortcuts(); renderBoards(); renderMessages(); renderBadges(); renderCounters(); renderSync(); }
+  function renderAll(){ renderHighlights(); renderShortcuts(); renderBoards(); renderChatAll(); renderBadges(); renderCounters(); renderSync(); }
 
   /* ── 4. 로컬 모드 ────────────────────────────────────── */
   function loadLocal(){
@@ -1202,7 +1417,7 @@
 
   window.addEventListener('storage', e => {
     if (state.mode !== 'local') return;
-    if (e.key === KEY.msgs){ state.messages = lsGet(KEY.msgs, []); renderMessages(); renderCounters(); }
+    if (e.key === KEY.msgs){ state.messages = lsGet(KEY.msgs, []); renderChatAll(); renderCounters(); }
     if (e.key === KEY.tasks){ state.tasks = lsGet(KEY.tasks, {}); renderBoards(); renderCounters(); }
     if (e.key === KEY.status){ state.status = lsGet(KEY.status, {}); renderBadges(); }
   });
@@ -1252,7 +1467,7 @@
       const v = snap.val() || {};
       state.messages = Object.entries(v).map(([id, m]) => Object.assign({ id }, m))
         .sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0));
-      renderMessages(); renderCounters();
+      renderChatAll(); renderCounters();
     }, err => { state.fbError = err.message; renderSync(); toast('실시간 동기화 오류: ' + err.message); });
 
     fbDb.ref('office/tasks').on('value', snap => {
@@ -1283,43 +1498,91 @@
 
   /* ── 6. 동작 ─────────────────────────────────────────── */
   let currentSender = '대표 정의진';
-  let currentTag = '메모';
+  let currentTag = '대화';
+
+  function autoGrow(ta){
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(Math.max(ta.scrollHeight, 44), 140) + 'px';
+  }
+
+  function insertMention(txt){
+    const ta = $('#msgInput');
+    if (!ta) return;
+    const start = (typeof ta.selectionStart === 'number') ? ta.selectionStart : ta.value.length;
+    const end = (typeof ta.selectionEnd === 'number') ? ta.selectionEnd : ta.value.length;
+    const before = ta.value.slice(0, start);
+    const after = ta.value.slice(end);
+    const pad = (before && !/\s$/.test(before)) ? ' ' : '';
+    ta.value = before + pad + txt + after;
+    ta.focus();
+    const pos = (before + pad + txt).length;
+    try{ ta.setSelectionRange(pos, pos); }catch(e){}
+    autoGrow(ta);
+  }
+
+  async function postMessage(text, sender, tag){
+    text = String(text || '').trim();
+    if (!text) return false;
+    if (/(01[016789][-\s]?\d{3,4}[-\s]?\d{4})|([\w.+-]+@[\w-]+\.[\w.]+)/.test(text)){
+      if (!confirm('공개 페이지예요. 연락처나 이메일이 들어 있어요.\n그래도 남길까요?')) return false;
+    }
+    const msg = { sender, tag, text, ts: Date.now() };
+    if (state.mode === 'firebase' && fbDb){
+      await fbDb.ref('office/messages').push(msg);      // 실시간 리스너가 그려 줌
+    } else {
+      state.messages.push(Object.assign({ id:'l' + Date.now() + Math.random().toString(36).slice(2,6) }, msg));
+      state.messages.sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0));
+      saveLocalMsgs(); renderChatAll(); renderCounters();
+    }
+    return true;
+  }
 
   async function sendMessage(){
     const ta = $('#msgInput');
+    if (!ta) return;
     const text = ta.value.trim();
     if (!text){ ta.focus(); return; }
-    if (/(01[016789][-\s]?\d{3,4}[-\s]?\d{4})|([\w.+-]+@[\w-]+\.[\w.]+)/.test(text)){
-      if (!confirm('공개 페이지예요. 연락처나 이메일이 들어 있어요.\n그래도 남길까요?')) return;
-    }
-    const msg = { sender: currentSender, tag: currentTag, text, ts: Date.now() };
     const btn = $('#sendBtn');
-    btn.disabled = true;
+    if (btn) btn.disabled = true;
     try{
-      if (state.mode === 'firebase' && fbDb){
-        await fbDb.ref('office/messages').push(msg);
-      } else {
-        state.messages.push(Object.assign({ id:'l' + Date.now() + Math.random().toString(36).slice(2,6) }, msg));
-        saveLocalMsgs();
-        renderMessages(); renderCounters();
+      const ok = await postMessage(text, currentSender, currentTag);
+      if (ok){
+        ta.value = ''; autoGrow(ta); forceScrollChat = true;
+        ta.focus();
       }
-      ta.value = '';
-      toast('메모를 남겼어요 💌');
     }catch(err){
-      toast('저장 실패: ' + err.message);
+      toast('보내기 실패: ' + err.message);
     }finally{
-      btn.disabled = false;
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function sendMiniChat(){
+    const inp = $('#miniChatInput');
+    if (!inp) return;
+    const text = inp.value.trim();
+    if (!text){ inp.focus(); return; }
+    const btn = $('#miniChatSend');
+    if (btn) btn.disabled = true;
+    try{
+      const ok = await postMessage(text, '대표 정의진', '대화');
+      if (ok){ inp.value = ''; forceScrollChat = true; toast('채팅방에 보냈어요 💬'); }
+    }catch(err){
+      toast('보내기 실패: ' + err.message);
+    }finally{
+      if (btn) btn.disabled = false;
     }
   }
 
   async function deleteMessage(id){
-    if (!confirm('이 메모를 지울까요?')) return;
+    if (!confirm('이 메시지를 지울까요?')) return;
     try{
       if (state.mode === 'firebase' && fbDb){
         await fbDb.ref('office/messages/' + id).remove();
       } else {
         state.messages = state.messages.filter(m => String(m.id) !== String(id));
-        saveLocalMsgs(); renderMessages(); renderCounters();
+        saveLocalMsgs(); renderChatAll(); renderCounters();
       }
     }catch(err){ toast('삭제 실패: ' + err.message); }
   }
@@ -1356,6 +1619,14 @@
     $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
     $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + name));
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (name === 'msg'){
+      requestAnimationFrame(() => {
+        const b = $('#chatWindow');
+        if (b) b.scrollTop = b.scrollHeight;
+        const ta = $('#msgInput');
+        if (ta) autoGrow(ta);
+      });
+    }
   }
 
   /* ── 8. 모달 · 복사 ──────────────────────────────────── */
@@ -1417,7 +1688,7 @@
 2. 의미 있는 진행·결과는 office/messages에 남긴다. (sender는 "뮤즈(Muse)")
    POST ${url}/office/messages.json
    body: {"sender":"뮤즈(Muse)","tag":"보고","text":"...","ts":<밀리초 타임스탬프>}
-   tag는 업무요청 / 보고 / 메모 중 하나.
+   tag는 대화 / 업무요청 / 보고 중 하나. (예전 "메모" 태그도 그대로 보인다)
 3. 할 일 체크는 office/tasks/{taskId}.json 에 true/false로 쓴다.
    예: PUT ${url}/office/tasks/first-01.json  body: true
 4. 메시지는 GET ${url}/office/messages.json 으로 읽고, ts 오름차순으로 본다.
@@ -1474,6 +1745,11 @@
     }
 
     if (t.closest('#sendBtn')){ sendMessage(); return; }
+
+    const mention = t.closest('[data-mention]');
+    if (mention){ insertMention(mention.dataset.mention); return; }
+
+    if (t.closest('#miniChatSend')){ sendMiniChat(); return; }
 
     const del = t.closest('[data-del]');
     if (del){ deleteMessage(del.dataset.del); return; }
@@ -1533,7 +1809,7 @@
     if (e.key === 'Escape') closeModals();
     if (e.key === 'Enter' || e.key === ' '){
       const el = document.activeElement;
-      if (el && el.classList && (el.classList.contains('task') || el.classList.contains('hl') || el.classList.contains('sc'))){
+      if (el && el.classList && (el.classList.contains('task') || el.classList.contains('hl') || el.classList.contains('sc') || el.classList.contains('mc-item'))){
         e.preventDefault(); el.click();
       }
     }
@@ -1543,6 +1819,10 @@
   });
   $('#msgInput').addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); }
+  });
+  $('#msgInput').addEventListener('input', e => autoGrow(e.target));
+  $('#miniChatInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendMiniChat(); }
   });
 
   /* ── 10. 시작 ────────────────────────────────────────── */
