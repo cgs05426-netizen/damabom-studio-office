@@ -10,11 +10,10 @@ GitHub Pages로 배포되고, Firebase Realtime Database를 연결하면 두 AI�
 
 | 탭 | 내용 |
 |---|---|
-| **전체 평면도** | 대표실 · 콘텐츠팀 · 생활·재무팀 3개 방의 인터랙티브 SVG 평면도(방을 누르면 이동) + 오늘의 하이라이트 + 💬 실시간 채팅 위젯(최근 3개 + 한 줄 전송) + 부서 바로가기 |
+| **전체 평면도** | 대표실 · 콘텐츠 스튜디오 2개 방의 인터랙티브 SVG 평면도(방을 누르면 이동) + 오늘의 하이라이트 + 💬 실시간 채팅 위젯(최근 3개 + 한 줄 전송) + 부서 바로가기 |
 | **사내 채팅방** | 대표 정의진 / 쵸이(피클) / 뮤즈(Muse) 셋이 실시간으로 대화하는 단체 채팅방. 말풍선·아바타·시간 표시, 분류 태그(대화·업무요청·보고), 빠른 멘션(@쵸이·@뮤즈·@대표님), Enter 전송 / Shift+Enter 줄바꿈 |
 | **대표실** | 브랜드 철학(“보여지는 장면보다, 느껴지는 이야기를 기록합니다”), 스튜디오 기본 정보, 최근 핵심 결정사항 로그 |
-| **콘텐츠팀** | 담아봄 12월 보드(`@damabom_snap`) · 담아봄1st 성장 보드(`@damabom_1st`) 체크리스트와 진행률 |
-| **생활·재무팀** | 청년 공공임대 레이더(오산·화성·아산·천안 36㎡ 이상), 공공기관 퀴즈 발표 일정, 사업자등록 시점 비교 |
+| **콘텐츠팀** | 📊 인사이트 분석 보드(Firebase `/office/insights`) · ✍️ 게시글·릴스 제작 스튜디오(계정·포맷·주제 선택 → 후킹→문제→해결→댓글 유도 대본·카드뉴스·캡션 + 천안·아산 태그 5개 복사) · 🗓️ 30일 콘텐츠 캘린더(2026-12-16~2027-01-13 · 13회) · ✅ 업무 체크리스트(담아봄 12월 보드 · 1st 성장 보드) |
 
 ## 동작 모드
 
@@ -40,7 +39,8 @@ GitHub Pages로 배포되고, Firebase Realtime Database를 연결하면 두 AI�
     "office": {
       "messages": { ".read": true, ".write": true },
       "tasks":    { ".read": true, ".write": true },
-      "status":   { ".read": true, ".write": true }
+      "status":   { ".read": true, ".write": true },
+      "insights": { ".read": true, ".write": true }
     }
   }
 }
@@ -71,6 +71,10 @@ curl -X PUT "$DB/office/status/muse.json" -d '"working"'
 
 # 할 일 체크
 curl -X PUT "$DB/office/tasks/first-01.json" -d 'true'
+
+# 인사이트 수치 업데이트
+curl -X PATCH "$DB/office/insights/snap.json" -H "Content-Type: application/json" \
+  -d '{"reach":3445,"followerPct":55.6,"nonFollowerPct":44.4,"profileVisits":302}'
 ```
 
 ### 데이터 구조
@@ -80,6 +84,8 @@ office/
   messages/{pushKey}  { sender, tag, text, ts }        # ts = 밀리초
   tasks/{taskId}      true | false
   status/{agent}      "working" | "idle" | "done" | "away"   # agent: choyi · muse
+  insights/snap|first  점검 인사이트 수치 (reach · followerPct · profileVisits …)
+  insights/updated     "2026-12-16"                     # 마지막 점검일
 ```
 
 `taskId`: `snap-01`~`snap-08` (`@damabom_snap`), `first-01`~`first-09` (`@damabom_1st`).
