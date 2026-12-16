@@ -1523,7 +1523,7 @@
       <article class="card">
         <div class="card-head">
           <h3>🖼️ 업로드 미리보기</h3>
-          <span class="hint">사진·릴스 커버를 고르면 3열 그리드 맨 앞 칸에 미리 놓여요</span>
+          <span class="hint">사진·릴스 커버를 고르면 3열 그리드의 새 게시물 칸에 미리 놓여요 (고정 게시물이 있으면 그다음 칸)</span>
         </div>
         <div class="uv-top">
           <div class="ctl">
@@ -1557,11 +1557,11 @@
         <div class="uv-warn-list" id="uvWarnList" aria-live="polite"></div>
       </article>
 
-      <!-- 2) 최근 피드 3열 그리드 (새 사진은 1번 칸) -->
+      <!-- 2) 최근 피드 3열 그리드 (새 사진은 고정 게시물 다음 칸) -->
       <article class="card">
         <div class="card-head">
           <h3>📸 최근 피드 3열 그리드 <span class="uv-grid-acct" id="uvGridAcct">@damabom_snap</span></h3>
-          <span class="hint" id="uvGridHint">최근 게시물 9개 · 새 사진은 1번 칸</span>
+          <span class="hint" id="uvGridHint">최근 게시물 · 새 사진 위치</span>
         </div>
         <div class="uv-profilehead" id="uvProfileHead"></div>
         <div class="uv-grid" id="uvGrid"></div>
@@ -2730,10 +2730,10 @@
 
   /* ── 6b. 업로드 미리보기 ─────────────────────────────── */
   const UV_FEEDS = {
-    snap: { name:'@damabom_snap', label:'담아봄 | 천안 홈스냅 만삭스냅', emoji:'📷', cls:'pk', followers:'396', posts:'60', count:9,
+    snap: { name:'@damabom_snap', label:'담아봄 | 천안 홈스냅 만삭스냅', emoji:'📷', cls:'pk', followers:'396', posts:'60', count:9, pinned:1,
       files:[1,2,3,4,5,6,7,8,9].map(n => 'assets/feeds/snap/' + n + '.jpg'),
       dates:['고정','12/15','12/09','11/06','10/26','10/15','10/13','10/12','07/23'] },
-    first: { name:'@damabom_1st', label:'담아봄스냅 | 천안·아산 돌스냅', emoji:'🎈', cls:'mt', followers:'16', posts:'3', count:3,
+    first: { name:'@damabom_1st', label:'담아봄스냅 | 천안·아산 돌스냅', emoji:'🎈', cls:'mt', followers:'16', posts:'3', count:3, pinned:0,
       files:[1,2,3].map(n => 'assets/feeds/1st/' + n + '.jpg'),
       dates:['12/15','12/15','12/15'] }
   };
@@ -3158,24 +3158,42 @@
     const mv = $('#uvMapCanvas'); mv.width = 360; mv.height = 360; mv.getContext('2d').clearRect(0, 0, 360, 360);
   }
 
+  /* 고정(pinned) 게시물이 있으면 그 칸은 그대로 두고, 새 게시물은 고정 바로 다음 칸으로 들어간다. */
+  function uvNewSlot(cfg){ return (cfg.pinned || 0) + 1; }
+  function uvNewTagLabel(cfg){ return cfg.pinned ? 'NEW · 고정 다음 칸' : 'NEW · 1번 칸'; }
+  function uvGridOrder(cfg){
+    const pin = cfg.pinned || 0;
+    const order = [];
+    for (let i = 0; i < pin; i++) order.push({ type:'post', i:i });
+    if (uv.img) order.push({ type:'new' });
+    for (let i = pin; i < cfg.files.length; i++) order.push({ type:'post', i:i });
+    return order;
+  }
+
   function renderUvGrid(){
     const cfg = UV_FEEDS[uv.acct];
+    const slot = uvNewSlot(cfg);
+    const tagLabel = uvNewTagLabel(cfg);
     $('#uvGridAcct').textContent = cfg.name;
-    $('#uvGridHint').textContent = uv.img ? '새 사진 1번 칸 + 최근 게시물 ' + cfg.count + '개' : '최근 게시물 ' + cfg.count + '개 · 새 사진은 1번 칸';
+    $('#uvGridHint').textContent = uv.img
+      ? (cfg.pinned ? '고정 게시물은 1번 칸 유지 · 새 사진은 ' + slot + '번 칸(고정 다음)' : '새 사진 1번 칸') + ' · 최근 게시물 ' + cfg.count + '개'
+      : '최근 게시물 ' + cfg.count + '개 · 새 사진은 ' + (cfg.pinned ? '고정 다음 칸(' + slot + '번 칸)' : '1번 칸');
     $('#uvProfileHead').innerHTML =
       '<span class="uv-avatar ' + cfg.cls + '">' + cfg.emoji + '</span>' +
       '<div><div class="uv-pname">' + esc(cfg.name) + '</div><div class="uv-pmeta">' + esc(cfg.label) + '</div></div>' +
       '<div class="uv-pcounts"><div><b>' + cfg.posts + '</b>게시물</div><div><b>' + cfg.followers + '</b>팔로워</div><div><b>' + cfg.count + '</b>최근 표시</div></div>';
+    const risk = uv.risk && uv.risk.warnAny;
     let html = '';
-    if (uv.img){
-      const risk = uv.risk && uv.risk.warnAny;
-      html += '<figure class="uv-cell uv-new' + (risk ? ' risk' : '') + '" aria-label="새 게시물 미리보기 1번 칸">' +
-        '<img src="' + uv.dataUrl + '" alt="새 게시물 미리보기" style="object-position:' + uv.x + '% ' + uv.y + '%">' +
-        '<span class="uv-cell-tag">NEW · 1번 칸</span>' + (risk ? '<span class="uv-cell-warn" title="잘림 위험">⚠</span>' : '') + '</figure>';
-    }
-    cfg.files.forEach((f, i) => {
-      html += '<figure class="uv-cell"><img src="' + f + '" alt="' + esc(cfg.name) + ' 최근 게시물 ' + (i+1) + '" loading="lazy" style="object-position:50% 50%">' +
-        '<span class="uv-cell-date">' + cfg.dates[i] + '</span></figure>';
+    uvGridOrder(cfg).forEach(item => {
+      if (item.type === 'new'){
+        html += '<figure class="uv-cell uv-new' + (risk ? ' risk' : '') + '" aria-label="새 게시물 미리보기 ' + slot + '번 칸">' +
+          '<img src="' + uv.dataUrl + '" alt="새 게시물 미리보기" style="object-position:' + uv.x + '% ' + uv.y + '%">' +
+          '<span class="uv-cell-tag">' + tagLabel + '</span>' + (risk ? '<span class="uv-cell-warn" title="잘림 위험">⚠</span>' : '') + '</figure>';
+      } else {
+        const i = item.i;
+        html += '<figure class="uv-cell"><img src="' + cfg.files[i] + '" alt="' + esc(cfg.name) + ' 최근 게시물 ' + (i+1) + '" loading="lazy" style="object-position:50% 50%">' +
+          '<span class="uv-cell-date">' + cfg.dates[i] + '</span></figure>';
+      }
     });
     $('#uvGrid').innerHTML = html;
   }
@@ -3244,6 +3262,7 @@
     $('#uvReelEmpty').style.display = has ? 'none' : 'grid';
     $('#uvMapEmpty').style.display = has ? 'none' : 'grid';
     $('#uvFeedNewTag').hidden = !has;
+    $('#uvFeedNewTag').textContent = uvNewTagLabel(UV_FEEDS[uv.acct]);
     if (has) uv.risk = uvEvalRisk(uv.y, uv.x);
     else { uv.risk = null; uvClearPreviews(); }
     $('#uvFeedBadge').hidden = !(has && uv.risk && uv.risk.warnAny);
@@ -3267,7 +3286,7 @@
         uv.w = img.naturalWidth; uv.h = img.naturalHeight; uv.y = 50; uv.x = 50;
         uv.map = uvAnalyze(img);
         renderUpload();
-        toast('3열 그리드 맨 앞 칸에 미리 놓았어요 ✨');
+        toast(UV_FEEDS[uv.acct].pinned ? '3열 그리드 고정 다음 칸에 미리 놓았어요 ✨' : '3열 그리드 맨 앞 칸에 미리 놓았어요 ✨');
       };
       img.onerror = () => toast('이미지를 불러오지 못했어요');
       img.src = fr.result;
