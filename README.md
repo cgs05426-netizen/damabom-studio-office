@@ -18,12 +18,15 @@ GitHub Pages로 배포되고, Firebase Realtime Database를 연결하면 두 AI�
 
 ## 동작 모드
 
-- **로컬 모드(기본)** — 아무 설정 없이 바로 동작합니다. 메모·체크·상태가 이 브라우저의 `localStorage`에만 저장됩니다.
-  헤더 오른쪽에 `로컬 모드` 배지가 표시됩니다.
-- **Firebase 실시간 연결** — `⚙️ Firebase 연결`에서 `databaseURL`(또는 `firebaseConfig` 전체)을 넣으면
-  `로컬 모드` 배지가 `Firebase 실시간 연결됨`으로 바뀌고, 세 사람(대표·쵸이·뮤즈)의 변경이 실시간으로 반영됩니다.
+- **Firebase 실시간 연결(기본값)** — 아무 설정 없이 바로 연결됩니다. 기본 데이터베이스는
+  `https://damabom-studio-office-default-rtdb.firebaseio.com` (Firebase 프로젝트 `damabom-studio-office`, Spark 무료 플랜)이고,
+  헤더 오른쪽에 `Firebase 실시간 연결됨` 배지가 표시됩니다. 쵸이(피클)·뮤즈(Muse)·대표님의 변경이 실시간으로 반영됩니다.
+  보안 규칙은 **테스트 모드**(2027-01-15까지)라, 그 전에 아래 권장 규칙으로 바꿔 주세요.
+- **로컬 모드** — `⚙️ Firebase 연결`에서 **연결 해제**를 누른 브라우저에서만 쓰입니다. 메모·체크·상태가 그 브라우저의 `localStorage`에만 저장되고,
+  헤더에 `로컬 모드` 배지가 표시됩니다. 다시 **연결하기**를 누르면 실시간 연결로 돌아갑니다.
 
-연결 정보는 브라우저 `localStorage`(`damabom.office.firebase.v1`)에만 저장되며, 이 저장소에는 올라가지 않습니다.
+연결 정보를 직접 바꿀 때는 `⚙️ Firebase 연결`에서 `databaseURL`(또는 `firebaseConfig` 전체)을 넣으면 됩니다.
+바꾼 값은 브라우저 `localStorage`(`damabom.office.firebase.v1`)에만 저장되며, 이 저장소에는 올라가지 않습니다.
 
 ## Firebase 연결 방법
 

@@ -857,19 +857,18 @@
       <h3 id="fbTitle">⚙️ Firebase 연결</h3>
       <button class="close" data-close aria-label="닫기">✕</button>
     </div>
-    <p>Firebase Realtime Database를 연결하면 쵸이(피클)와 뮤즈(Muse)가 <b>같은 사무실</b>을 실시간으로 같이 씁니다. 연결 전에는 이 브라우저에만 저장되는 <b>로컬 모드</b>로 동작해요.</p>
+    <p>이 사무실은 <b>담아봄 사무실 데이터베이스</b>에 기본으로 연결돼 있어요. 어떤 기기에서 열어도 쵸이(피클)와 뮤즈(Muse)가 <b>같은 사무실</b>을 실시간으로 같이 씁니다. 아래에서 다른 프로젝트로 바꾸거나 연결을 해제할 수 있어요.</p>
 
     <div style="margin-top:12px"><span class="state-pill" id="fbState">로컬 모드</span></div>
 
-    <h4>1. Firebase 프로젝트 만들기 (한 번만)</h4>
+    <h4>1. 지금 쓰는 기본 프로젝트</h4>
     <ol>
-      <li><a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> 접속 → <b>프로젝트 추가</b></li>
-      <li>왼쪽 메뉴 <b>빌드 → Realtime Database → 데이터베이스 만들기</b> → 위치 선택(예: asia-southeast1)</li>
-      <li>보안 규칙에서 <b>테스트 모드</b>로 시작 (아래 권장 규칙 참고)</li>
-      <li>데이터베이스 URL을 복사: <code>https://프로젝트ID-default-rtdb.firebaseio.com</code></li>
+      <li>Firebase 프로젝트: <b>damabom-studio-office</b> (Spark 무료 플랜)</li>
+      <li>데이터베이스 URL: <code>https://damabom-studio-office-default-rtdb.firebaseio.com</code></li>
+      <li>보안 규칙: <b>테스트 모드</b> — 2027-01-15까지 (그 뒤에는 아래 권장 규칙으로 바꿔 주세요)</li>
     </ol>
 
-    <h4>2. 여기에 붙여넣기</h4>
+    <h4>2. 다른 프로젝트로 바꾸고 싶을 때만</h4>
     <div class="field">
       <label for="dbUrl">Database URL만 넣어도 돼요</label>
       <input id="dbUrl" type="text" placeholder="https://my-office-default-rtdb.firebaseio.com" autocomplete="off" spellcheck="false">
@@ -882,7 +881,7 @@
       <button class="btn solid" id="fbConnect">연결하기</button>
       <button class="btn" id="fbDisconnect">연결 해제</button>
     </div>
-    <p class="note-soft">연결 정보는 이 브라우저(localStorage)에만 저장돼요. 공개 저장소에는 올라가지 않습니다.</p>
+    <p class="note-soft">바꾼 연결 정보는 이 브라우저(localStorage)에만 저장돼요. 공개 저장소에는 올라가지 않습니다. <b>연결 해제</b>를 누르면 이 브라우저는 로컬 모드로 남습니다.</p>
 
     <h4>권장 보안 규칙 (office 노드만 열기)</h4>
     <div class="code"><span id="rulesText">{
@@ -1028,12 +1027,17 @@
   /* ── 2. 저장소 ───────────────────────────────────────── */
   const KEY = {
     fb:'damabom.office.firebase.v1',
+    fbOff:'damabom.office.firebase.off.v1',
     msgs:'damabom.office.messages.v1',
     tasks:'damabom.office.tasks.v1',
     status:'damabom.office.status.v1'
   };
 
-  const state = { mode:'local', messages:[], tasks:{}, status:{}, fbConfig:null, fbError:null };
+  /* 기본값: 담아봄 사무실 데이터베이스 — 설정이 없어도 바로 실시간 연결 */
+  const DEFAULT_FB_URL = 'https://damabom-studio-office-default-rtdb.firebaseio.com';
+  const defaultFbConfig = () => ({ databaseURL: DEFAULT_FB_URL });
+
+  const state = { mode:'local', messages:[], tasks:{}, status:{}, fbConfig:null, fbError:null, connecting:false };
   let fbApp = null, fbDb = null;
 
   const $ = s => document.querySelector(s);
@@ -1170,6 +1174,11 @@
       txt.textContent = 'Firebase 실시간 연결됨';
       $('#fbState').textContent = 'Firebase 실시간 연결됨';
       $('#fbState').className = 'state-pill live';
+    } else if (state.connecting && !state.fbError){
+      el.classList.add('local');
+      txt.textContent = 'Firebase 연결 중…';
+      $('#fbState').textContent = 'Firebase 연결 중…';
+      $('#fbState').className = 'state-pill';
     } else {
       el.classList.add(state.fbError ? 'err' : 'local');
       txt.textContent = state.fbError ? '연결 실패 · 로컬 모드' : '로컬 모드 · 이 브라우저에만 저장';
@@ -1223,8 +1232,9 @@
     return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error(message)), ms))]);
   }
 
-  async function connectFirebase(rawCfg){
+  async function connectFirebase(rawCfg, opts){
     const cfg = normalizeConfig(rawCfg);
+    const persist = !(opts && opts.persist === false);   // 기본값은 저장하지 않아, 나중에 기본 주소가 바뀌어도 따라감
     if (!cfg.databaseURL) throw new Error('databaseURL이 필요해요');
     try{ await withTimeout(ensureSdk(), 15000, 'SDK를 불러오지 못했어요 (네트워크 확인)'); }
     catch(e){ throw e; }
@@ -1235,7 +1245,8 @@
       '10초 안에 응답이 없어요. databaseURL과 보안 규칙(.read: true)을 확인해 주세요');
     state.fbConfig = cfg;
     state.fbError = null;
-    lsSet(KEY.fb, cfg);
+    if (persist) lsSet(KEY.fb, cfg);
+    else { try{ localStorage.removeItem(KEY.fb); }catch(e){} }
 
     fbDb.ref('office/messages').on('value', snap => {
       const v = snap.val() || {};
@@ -1265,7 +1276,8 @@
       fbApp = null; fbDb = null;
     }
     try{ localStorage.removeItem(KEY.fb); }catch(e){}
-    state.mode = 'local'; state.fbConfig = null; state.fbError = null;
+    lsSet(KEY.fbOff, true);            // 이 브라우저는 로컬 모드 유지 (다음 실행에도 자동 연결 안 함)
+    state.mode = 'local'; state.fbConfig = null; state.fbError = null; state.connecting = false;
     loadLocal(); renderAll();
   }
 
@@ -1378,7 +1390,7 @@
   }
 
   function fillFirebaseForm(){
-    const cfg = state.fbConfig || lsGet(KEY.fb, null);
+    const cfg = state.fbConfig || lsGet(KEY.fb, null) || defaultFbConfig();
     if (cfg){
       $('#dbUrl').value = cfg.databaseURL || '';
       $('#fbJson').value = JSON.stringify(cfg, null, 2);
@@ -1386,13 +1398,12 @@
   }
 
   function currentDbUrl(){
-    const cfg = state.fbConfig || lsGet(KEY.fb, null);
-    return (cfg && cfg.databaseURL) ? cfg.databaseURL : 'https://<프로젝트ID>-default-rtdb.firebaseio.com';
+    const cfg = state.fbConfig || lsGet(KEY.fb, null) || defaultFbConfig();
+    return (cfg && cfg.databaseURL) ? cfg.databaseURL : DEFAULT_FB_URL;
   }
 
   function renderMuseGuide(){
     const url = currentDbUrl();
-    const configured = !!(state.fbConfig || lsGet(KEY.fb, null));
 
     const prompt = `너는 담아봄 스튜디오(1인 스냅사진 브랜드)의 콘텐츠 담당 AI '뮤즈(Muse)'야.
 정의진 대표와 쵸이(피클)와 함께 아래 온라인 사무실을 쓴다.
@@ -1431,10 +1442,6 @@
     $('#apiTask').textContent = `curl -X PUT "${url}/office/tasks/first-01.json" -d 'true'`;
 
     $('#taskIds').textContent = ALL_TASKS.map(t => t.id).join('  ·  ');
-
-    if (!configured){
-      $('#musePrompt').textContent = prompt.replace(/\[데이터베이스\][^\n]*/, '[데이터베이스] (아직 연결 전 — ⚙️ Firebase 연결에서 databaseURL을 먼저 넣어 주세요)');
-    }
   }
 
   /* ── 9. 이벤트 ───────────────────────────────────────── */
@@ -1508,6 +1515,7 @@
       const btn = $('#fbConnect');
       btn.disabled = true; btn.textContent = '연결 중…';
       connectFirebase(cfg).then(() => {
+        lsSet(KEY.fbOff, false);
         toast('Firebase에 연결됐어요 ⚡');
         closeModals(); renderAll();
       }).catch(err => {
@@ -1517,7 +1525,7 @@
       return;
     }
     if (t.id === 'fbDisconnect'){
-      disconnectFirebase(); toast('연결을 해제하고 로컬 모드로 돌아왔어요'); fillFirebaseForm(); return;
+      disconnectFirebase(); toast('연결을 해제하고 로컬 모드로 돌아왔어요'); fillFirebaseForm(); renderAll(); return;
     }
   });
 
@@ -1542,11 +1550,14 @@
     loadLocal();
     renderAll();
 
+    if (lsGet(KEY.fbOff, false)) return;          // 사용자가 연결 해제를 고른 브라우저
     const savedCfg = lsGet(KEY.fb, null);
-    if (savedCfg && savedCfg.databaseURL){
-      try{ await connectFirebase(savedCfg); }
-      catch(err){ state.fbError = err.message; state.mode = 'local'; renderSync(); }
-    }
+    const useSaved = !!(savedCfg && savedCfg.databaseURL);
+    const cfg = useSaved ? savedCfg : defaultFbConfig();
+    state.connecting = true; renderSync();
+    try{ await connectFirebase(cfg, { persist: useSaved }); }
+    catch(err){ state.fbError = err.message; state.mode = 'local'; }
+    finally{ state.connecting = false; }
     renderAll();
   }
   boot();
