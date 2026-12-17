@@ -122,6 +122,7 @@ office/
   calendar/meta        { updated_at, month, source }     # 콘텐츠 캘린더 기준 시점
   calendar/posts/{YYYYMMDD}_{snap|1st}_{HHMM}  게시물 1건 (date·time·account·type·title·views·likes·comments·saves·shares·reach·views_by_source …)
   calendar/planned/{pushKey}  { date, account, topic, type, ts }   # '예정' 일정
+  upload_feeds         { updated_at, source, accounts:{ snap{…}, first{…} } }   # 업로드 미리보기 최근 피드 (없으면 내장 UV_FEEDS로 폴백)
   carousels/meta       { updated_at, cycle_days:3, target, note }
   carousels/templates  7장 캐러셀 템플릿 10종 (slides·caption_template·design_spec·recommended_upload_time·checklist …)
   carousels/research   { cases(16) · key_findings · ranking · sources }  # 3일마다 갱신
@@ -140,6 +141,7 @@ office/
 | `office/calendar/posts` | 콘텐츠 캘린더 게시물 `{date, time, account, type, title, views, likes, comments, saves, shares, reach, …}` | `PUT …/office/calendar/posts/{YYYYMMDD}_{snap\|1st}_{HHMM}.json` |
 | `office/calendar/planned` | 업로드 '예정' 일정 `{date, account, topic, type, ts}` | `POST …/office/calendar/planned.json` |
 | `office/calendar/meta` | 캘린더 기준 시점 `{month, source, source_note, updated_at, version}` | `PATCH …/office/calendar/meta.json` |
+| `office/upload_feeds` | 업로드 미리보기 최근 피드 `{updated_at, source, accounts:{snap:{name,label,followers,posts,count,pinned,files[],dates[]}, first:{…}}}` | `PUT …/office/upload_feeds.json` |
 | `office/carousels/templates` | 7장 캐러셀 템플릿 10종(배열) | `PUT …/office/carousels/templates.json` (배열 전체 교체) |
 | `office/carousels/research` | 인기 사례·근거 `{cases, key_findings, ranking, sources}` | `PUT …/office/carousels/research.json` |
 | `office/carousels/checklist` | 템플릿별 적용 체크 상태 | `PUT …/office/carousels/checklist/{templateId}/{index}.json` body `true` |
@@ -154,8 +156,8 @@ office/
 ```
 index.html          # 앱 전체 (HTML + CSS + JS, 빌드 없음, 외부 의존성은 Firebase SDK뿐)
 assets/feeds/snap/  # @damabom_snap 실제 최근 게시물 9장 (공개 프로필 그리드에서 받은 512/480px 썸네일)
-assets/feeds/1st/   # @damabom_1st 실제 최근 게시물 3장
-assets/calendar_thumbs/  # 콘텐츠 캘린더 썸네일 6장 (2026-11-07 · 12-09 · 12-15 ×4)
+assets/feeds/1st/   # @damabom_1st 실제 최근 게시물 6장 (12/15 3장 + 12/16 3장)
+assets/calendar_thumbs/  # 콘텐츠 캘린더 썸네일 9장 (2026-11-07 · 12-09 · 12-15 ×4 · 12-16 ×3)
 assets/data/        # 내장 데이터 원본 (damabom_calendar_data.json · carousel_templates_10.json)
 README.md
 ```
@@ -174,6 +176,7 @@ README.md
   curl -X PUT "$DB/office/calendar/posts/20261218_1st_2100.json" -H "Content-Type: application/json" \
     -d '{"date":"2026-12-18","time":"21:00","account":"@damabom_1st","type":"post","title":"...","views":null,"likes":null}'
   ```
+- **업로드 미리보기 피드 자동 반영**: `office/upload_feeds`에 두 계정의 최근 피드를 쓰면 `#upload`의 3열 그리드·색감 기준이 바로 그 값으로 바뀝니다(값이 없거나 실패하면 내장 `UV_FEEDS`로 폴백). `files`는 `assets/feeds/…` 같은 페이지 안 경로나 https 주소, `dates`는 같은 순서의 표시용 날짜(`12/16`·`고정`)이며 최신 게시물이 앞입니다. 고정 게시물이 있는 계정은 `pinned:1`, 새 사진은 그다음 칸으로 들어갑니다.
 - **예정 추가**: 페이지의 `📌 업로드 예정일 추가` 폼 또는 `office/calendar/planned`에 직접 쓰기.
 - **캐러셀 사례 3일 갱신**: `office/carousels/research`(cases·key_findings·ranking)와 `carousels/meta.updated_at`을 교체하면 상단 배지의 '마지막 업데이트 / 다음' 날짜도 함께 바뀝니다.
 - **주의**: 인스타그램이 공개하지 않는 저장·공유 수는 `null`로 두고 화면에서는 `수치 비공개(구조 참고)`로 표시합니다. 추천 업로드 시간은 자체 팔로워 활동 데이터가 없어 세운 **추정(가설)**입니다.

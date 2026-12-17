@@ -2048,6 +2048,14 @@ office/calendar/planned/{pushKey}
   { "date": "2026-12-20", "account": "@damabom_snap", "topic": "…", "type": "게시물", "ts": 1765850000000 }
 office/calendar/meta
   { "month": "2026-12", "source": "…", "source_note": "…", "updated_at": "2026-12-16T13:20:00+09:00", "version": 1 }</div>
+      <h4>office/upload_feeds — 업로드 미리보기 최근 피드</h4>
+      <div class="code">{ "updated_at": "2026-12-17T12:00:00+09:00", "source": "인스타 공개 프로필",
+  "accounts": {
+    "snap":  { "followers": "394", "posts": "60", "count": 9, "pinned": 1,
+               "files": ["assets/feeds/snap/1.jpg", …], "dates": ["고정", …] },
+    "first": { "followers": "17", "posts": "6", "count": 6, "pinned": 0,
+               "files": ["assets/feeds/1st/4.jpg", …], "dates": ["12/16", …] } } }
+// 최신 게시물이 앞 · files와 dates는 같은 순서·개수 (값이 없으면 내장 피드로 폴백)</div>
       <h4>office/carousels (templates · research · checklist · meta)</h4>
       <div class="code">office/carousels/templates       7장 템플릿 배열 10종 (slides · caption_template · design_spec · recommended_upload_time · checklist …)
 office/carousels/research        { "cases": […], "key_findings": […], "ranking": …, "sources": […] }
@@ -2765,6 +2773,13 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
       CALC.remote = snap.val() || {};
       renderCalendarAll();
     });
+    /* 업로드 미리보기 피드 — 새 게시물이 올라가면 여기(office/upload_feeds)만 갱신하면 화면이 따라온다 */
+    fbDb.ref('office/upload_feeds').on('value', snap => {
+      uvApplyRemoteFeeds(snap.val());
+      renderUpload();
+    }, err => {
+      UV_FEED_STATUS.live = false; UV_FEED_STATUS.error = err.message;
+    });
     fbDb.ref('office/calendar/planned').on('value', snap => {
       CALC.planned = snap.val() || {};
       renderCalendarAll();
@@ -3023,13 +3038,16 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
 
   /* ── 6b. 업로드 미리보기 ─────────────────────────────── */
   const UV_FEEDS = {
-    snap: { name:'@damabom_snap', label:'담아봄 | 천안 홈스냅 만삭스냅', emoji:'📷', cls:'pk', followers:'396', posts:'60', count:9, pinned:1,
+    snap: { name:'@damabom_snap', label:'담아봄 | 천안 홈스냅 만삭스냅', emoji:'📷', cls:'pk', followers:'394', posts:'60', count:9, pinned:1,
       files:[1,2,3,4,5,6,7,8,9].map(n => 'assets/feeds/snap/' + n + '.jpg'),
       dates:['고정','12/15','12/09','11/06','10/26','10/15','10/13','10/12','07/23'] },
-    first: { name:'@damabom_1st', label:'담아봄스냅 | 천안·아산 돌스냅', emoji:'🎈', cls:'mt', followers:'16', posts:'3', count:3, pinned:0,
-      files:[1,2,3].map(n => 'assets/feeds/1st/' + n + '.jpg'),
-      dates:['12/15','12/15','12/15'] }
+    first: { name:'@damabom_1st', label:'담아봄스냅 | 천안·아산 돌스냅', emoji:'🎈', cls:'mt', followers:'17', posts:'6', count:6, pinned:0,
+      files:[4,5,6,1,3,2].map(n => 'assets/feeds/1st/' + n + '.jpg'),
+      dates:['12/16','12/16','12/16','12/15','12/15','12/15'] }
   };
+  /* 내장 기본 피드 사본 — Firebase office/upload_feeds가 없거나 깨졌을 때 되돌릴 원본(폴백) */
+  const UV_FEEDS_BUILTIN = JSON.parse(JSON.stringify(UV_FEEDS));
+  const UV_FEED_STATUS = { live:false, updated_at:'', source:'', error:'' };
   const UV_FRAME_FEED = 0.75, UV_FRAME_REEL = 9/16;
   /* 계정별 독립 상태 — 계정을 바꾸면 uv가 그 계정의 상태를 가리킨다 (사진·Y/X·잘림 분석·색감 진단 공유 금지) */
   function uvNewState(acct){
@@ -3039,6 +3057,55 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
   const UV_STATES = { snap: uvNewState('snap'), first: uvNewState('first') };
   let uv = UV_STATES.snap;
   const UV_BASELINES = { cache:{}, promises:{} };   // 계정별 기존 피드 색감 평균은 두 계정이 함께 쓴다
+
+  /* Firebase office/upload_feeds → 내장 UV_FEEDS 위에 덮어쓰기
+     매일 아침 새 업로드가 쌓이면 쵸이가 여기에 최신 피드를 써 두고, 이 화면은 그것을 그대로 읽는다.
+     값이 없거나 모양이 다르면 내장 UV_FEEDS를 그대로 쓰고, 한 계정만 와도 그 계정만 갱신한다. */
+  function uvIsFileList(list){
+    return Array.isArray(list) && list.length > 0 && list.every(s => typeof s === 'string' && s.length > 3);
+  }
+  function uvFeedStamp(iso){
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    const p = n => String(n).padStart(2,'0');
+    return (d.getMonth()+1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function uvApplyRemoteFeeds(val){
+    const accounts = val && val.accounts;
+    UV_FEED_STATUS.updated_at = (val && (val.updated_at || val.updatedAt)) || '';
+    UV_FEED_STATUS.source = (val && (val.source || val.note)) || '';
+    if (!accounts || typeof accounts !== 'object'){
+      Object.keys(UV_FEEDS_BUILTIN).forEach(acct => { UV_FEEDS[acct] = JSON.parse(JSON.stringify(UV_FEEDS_BUILTIN[acct])); });
+      UV_FEED_STATUS.live = false; UV_FEED_STATUS.error = val ? 'accounts 없음' : '';
+      return false;
+    }
+    let applied = false;
+    Object.keys(UV_FEEDS_BUILTIN).forEach(acct => {
+      const next = JSON.parse(JSON.stringify(UV_FEEDS_BUILTIN[acct]));
+      const src = accounts[acct];
+      if (src && typeof src === 'object'){
+        ['name','label','emoji','cls','followers','posts'].forEach(k => {
+          if (src[k] != null && src[k] !== '') next[k] = String(src[k]);
+        });
+        if (src.pinned != null && isFinite(+src.pinned)) next.pinned = Math.max(0, Math.min(3, Math.round(+src.pinned)));
+        if (uvIsFileList(src.files)){
+          next.files = src.files.map(s => String(s));
+          const ds = Array.isArray(src.dates) ? src.dates : [];
+          next.dates = next.files.map((_, i) => (ds[i] != null && ds[i] !== '') ? String(ds[i]) : (next.dates[i] || ''));
+        }
+        next.count = isFinite(+src.count) && +src.count > 0 ? Math.round(+src.count) : next.files.length;
+        applied = true;
+      }
+      UV_FEEDS[acct] = next;
+      /* 기존 피드 색감 평균은 사진이 바뀌면 다시 계산한다 */
+      delete UV_BASELINES.cache[acct];
+      delete UV_BASELINES.promises[acct];
+    });
+    UV_FEED_STATUS.live = applied;
+    UV_FEED_STATUS.error = applied ? '' : '쓸 수 있는 계정 값 없음';
+    return applied;
+  }
 
   function uvGcd(a,b){ a=Math.abs(Math.round(a)); b=Math.abs(Math.round(b)); while(b){ const t=a%b; a=b; b=t; } return a||1; }
   function uvRatioLabel(w,h){
@@ -3474,9 +3541,10 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
     const slot = uvNewSlot(cfg);
     const tagLabel = uvNewTagLabel(cfg);
     $('#uvGridAcct').textContent = cfg.name;
-    $('#uvGridHint').textContent = uv.img
+    const feedLive = UV_FEED_STATUS.live && UV_FEED_STATUS.updated_at ? ' · 피드 ' + uvFeedStamp(UV_FEED_STATUS.updated_at) + ' 갱신' : '';
+    $('#uvGridHint').textContent = (uv.img
       ? (cfg.pinned ? '고정 게시물은 1번 칸 유지 · 새 사진은 ' + slot + '번 칸(고정 다음)' : '새 사진 1번 칸') + ' · 최근 게시물 ' + cfg.count + '개'
-      : '최근 게시물 ' + cfg.count + '개 · 새 사진은 ' + (cfg.pinned ? '고정 다음 칸(' + slot + '번 칸)' : '1번 칸');
+      : '최근 게시물 ' + cfg.count + '개 · 새 사진은 ' + (cfg.pinned ? '고정 다음 칸(' + slot + '번 칸)' : '1번 칸')) + feedLive;
     $('#uvProfileHead').innerHTML =
       '<span class="uv-avatar ' + cfg.cls + '">' + cfg.emoji + '</span>' +
       '<div><div class="uv-pname">' + esc(cfg.name) + '</div><div class="uv-pmeta">' + esc(cfg.label) + '</div></div>' +
@@ -3710,6 +3778,13 @@ office/carousels/meta           { "updated_at": "2026-12-16", "research_collecte
    · planned: 예정 일정 = {date,account,topic,type,ts}
      POST ${url}/office/calendar/planned.json  body: {"date":"2026-12-20","account":"@damabom_snap","topic":"...","type":"게시물","ts":<밀리초>}
    · meta: {month,source,source_note,updated_at,version} — 수치를 새로 모았을 때만 updated_at을 바꾼다.
+5b. 업로드 미리보기 — office/upload_feeds (두 계정 최근 피드)
+   · PUT ${url}/office/upload_feeds.json
+     body: {"updated_at":"2026-12-17T12:00:00+09:00","source":"인스타 공개 프로필",
+            "accounts":{"snap":{"followers":"394","posts":"60","count":9,"pinned":1,"files":[…],"dates":[…]},
+                      "first":{"followers":"17","posts":"6","count":6,"pinned":0,"files":[…],"dates":[…]}}}
+   · files는 assets/feeds/… 같은 페이지 안 경로나 https 주소, dates는 같은 순서의 표시용 날짜(12/16·고정).
+     새 게시물이 올라오면 이 값을 바꾸면 업로드 미리보기 3열 그리드가 바로 따라온다(값이 없으면 내장 피드로 폴백).
 6. 캐러셀 제작실 — office/carousels (templates · research · checklist · meta)
    · templates: 7장 템플릿 배열 10종 (slides · caption_template · design_spec · recommended_upload_time · checklist …)
      PUT ${url}/office/carousels/templates.json  body: [ … ]  (배열 전체를 교체)
@@ -3765,7 +3840,16 @@ office/calendar/planned    '예정' 일정 (달력에 점선으로 표시)
   body: {"date":"2026-12-20","account":"@damabom_snap","topic":"...","type":"게시물","ts":<밀리초>}
 
 office/calendar/meta       기준 시점·출처 ({month,source,source_note,updated_at,version})
-  PATCH ${url}/office/calendar/meta.json  body: {"updated_at":"2026-12-16T13:20:00+09:00"}`;
+  PATCH ${url}/office/calendar/meta.json  body: {"updated_at":"2026-12-16T13:20:00+09:00"}
+
+office/upload_feeds        업로드 미리보기 최근 피드 (없으면 내장 피드로 폴백)
+  PUT ${url}/office/upload_feeds.json
+  body: {"updated_at":"2026-12-17T12:00:00+09:00","source":"인스타 공개 프로필",
+         "accounts":{"snap":{"followers":"394","posts":"60","count":9,"pinned":1,
+           "files":["assets/feeds/snap/1.jpg"],"dates":["고정"]},
+           "first":{"followers":"17","posts":"6","count":6,"pinned":0,
+           "files":["assets/feeds/1st/4.jpg"],"dates":["12/16"]}}}
+  ※ 최신 게시물이 앞, files와 dates는 같은 순서·같은 개수`;
 
     $('#apiCar').textContent = `office/carousels/templates  7장 템플릿 배열 10종
   PUT ${url}/office/carousels/templates.json   (배열 전체 교체)
